@@ -1,0 +1,12 @@
+{
+  "name": "c11-typographie",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Site pédagogique C11, typographie et correction d’épreuves",
+  "scripts": {
+    "test": "node tests/portal.cjs && node tests/course.cjs && node tests/workshop.cjs && node tests/margin-order.cjs"
+  },
+  "devDependencies": {
+    "playwright": "1.62.1"
+  }
+}
