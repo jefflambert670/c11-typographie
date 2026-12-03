@@ -1,5 +1,7 @@
 # C11, typographie
 
+[Ouvrir le site C11](https://jefflambert670.github.io/c11-typographie/) · [Correction d’épreuves](https://jefflambert670.github.io/c11-typographie/correction-epreuves/)
+
 Site pédagogique de Jeff Lambert pour la compétence 11. Les ressources de couleur et de Photoshop C04 sont dans un projet distinct.
 
 Le site contient un accueil et une section de correction d’épreuves : méthode, lettres, mots, espaces, mise en forme et révision. L’atelier permet de placer les signes dans le texte et les deux marges.
