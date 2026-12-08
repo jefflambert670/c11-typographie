@@ -1,0 +1,345 @@
+(() => {
+  "use strict";
+  const data = JSON.parse(document.getElementById("rp-data").textContent);
+  const el = (tag, cls, text) => {
+    const n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text !== undefined) n.textContent = text;
+    return n;
+  };
+  function control(label, fn, cls = "rp-btn") {
+    const b = el("button", cls, label);
+    b.type = "button";
+    b.addEventListener("click", fn);
+    return b;
+  }
+  function result() {
+    const n = el("div", "rp-result");
+    n.setAttribute("role", "status");
+    return n;
+  }
+  function output(node, message, lines = []) {
+    node.replaceChildren(el("p", "", message));
+    if (lines.length) {
+      const list = el("ol");
+      for (const text of lines) list.append(el("li", "", text));
+      node.append(list);
+    }
+  }
+  function jumpToRule() {
+    if (!/^#(?:regle-\d+|report)$/.test(location.hash)) return;
+    const target = document.getElementById(location.hash.slice(1));
+    const group = document.getElementById("detail");
+    if (!target || !group.contains(target)) return;
+    group.open = true;
+    target.open = true;
+    requestAnimationFrame(() => {
+      target.querySelector("summary").focus({preventScroll: true});
+      target.scrollIntoView({block: "start"});
+    });
+  }
+  window.addEventListener("hashchange", jumpToRule);
+  document.querySelectorAll('a[href^="#regle-"],a[href="#report"]').forEach(a => {
+    a.addEventListener("click", () => { if (location.hash === a.hash) jumpToRule(); });
+  });
+  document.querySelectorAll("[data-rp-back]").forEach(a => a.addEventListener("click", () => {
+    a.closest(".rp-rule").open = false;
+    document.getElementById("detail").open = false;
+    requestAnimationFrame(() => document.getElementById(a.hash.slice(1))?.querySelector("a")?.focus({preventScroll: true}));
+  }));
+  jumpToRule();
+
+  function cards(host, questions) {
+    let index = 0;
+    function show(focus = false) {
+      const [prompt, options, correct, why] = questions[index];
+      const question = el("p", "rp-question", prompt);
+      question.tabIndex = -1;
+      const choices = el("div", "rp-btns rp-options");
+      const actions = el("div", "rp-btns");
+      const note = result();
+      const next = control(index === questions.length - 1 ? "Reprendre" : "Exemple suivant", () => {
+        index = (index + 1) % questions.length;
+        show(true);
+      });
+      next.disabled = true;
+      const buttons = options.map((value, i) => {
+        const b = control(value, () => {
+          buttons.forEach((x, j) => x.setAttribute("aria-pressed", String(j === i)));
+          output(note, (i === correct ? "Oui. " : "Pas tout à fait. ") + why);
+          next.disabled = false;
+        });
+        b.setAttribute("aria-pressed", "false");
+        return b;
+      });
+      choices.append(...buttons);
+      actions.append(next);
+      host.replaceChildren(el("p", "rp-counter", `Exemple ${index + 1} sur ${questions.length}`), question, choices, note, actions);
+      if (focus) question.focus();
+    }
+    show();
+  }
+  cards(document.getElementById("rp-base"), data.base);
+  cards(document.getElementById("rp-advanced"), data.advanced);
+  const middle = document.getElementById("rp-middle");
+  if (data.middle) {
+    const {labels, rows} = data.middle;
+    const grid = el("div", "rp-match");
+    const note = result();
+    const selects = rows.map(([example]) => {
+      const label = el("label", "rp-match-row");
+      label.append(el("span", "", example));
+      const select = el("select", "rp-select");
+      const empty = el("option", "", "Choisir…");
+      empty.value = "";
+      select.append(empty, ...labels.map((value, index) => {
+        const option = el("option", "", value);
+        option.value = String(index);
+        return option;
+      }));
+      select.addEventListener("change", () => {
+        note.replaceChildren();
+        check.disabled = !selects.every(n => n.value !== "");
+      });
+      label.append(select);
+      grid.append(label);
+      return select;
+    });
+    const check = control("Vérifier", () => {
+      const evaluation = rows.map(([example, answer, why], i) => {
+        const ok = selects[i].value === String(answer);
+        return {ok, text: (ok ? "Juste." : "À revoir.") + " " + why};
+      });
+      output(note, evaluation.every(e=>e.ok) ? "Toutes les associations sont justes." : "Compare avec le corrigé.", evaluation.map(e=>e.text));
+    });
+    check.disabled = true;
+    const actions = el("div", "rp-btns");
+    actions.append(check, control("Recommencer", () => {
+      for (const field of selects) field.value = "";
+      check.disabled = true;
+      note.replaceChildren();
+      selects[0].focus();
+    }));
+    middle.append(el("p", "", "Choisis une réponse pour chaque exemple. Vérifie tes choix à la fin."), grid, actions, note);
+  } else {
+    const {items, answer, why} = data.order;
+    const selected = [];
+    const choices = el("div", "rp-btns");
+    const list = el("ol", "rp-order");
+    const note = result();
+    const commands = el("div", "rp-btns");
+    const buttons = items.map((text, i) => control(text, () => {
+      if (selected.includes(i)) return;
+      selected.push(i);
+      refresh();
+      const next = buttons.find(b => !b.disabled);
+      if (next) next.focus(); else check.focus();
+    }));
+    const check = control("Vérifier", () => {
+      const same = selected.length === answer.length && answer.every((n, i) => n === selected[i]);
+      output(note, same ? "Le bloc est dans le bon ordre. " + why : "À revoir. " + why, same ? [] : answer.map(i => items[i]));
+    });
+    function refresh() {
+      list.replaceChildren(...selected.map(i => el("li", "", items[i])));
+      buttons.forEach((b, i) => { b.disabled = selected.includes(i); });
+      check.disabled = selected.length < items.length;
+      note.replaceChildren();
+    }
+    choices.append(...buttons);
+    commands.append(check, control("Recommencer", () => { selected.length = 0; refresh(); buttons[0].focus(); }));
+    middle.append(el("p", "", "Touche les lignes dans le bon ordre."), choices, list, commands, note);
+    refresh();
+  }
+
+  const proof = document.getElementById("rp-proof");
+  const paper = el("div", "rp-paper");
+  const head = el("div", "rp-row rp-head");
+  head.append(el("span", "", "Texte"), el("span", "", "Marge"));
+  paper.append(head);
+  const signs = data.bank;
+  const keys = Object.keys(signs);
+  let mode = "";
+  const models = [];
+  const bar = el("div", "rp-btns");
+  bar.setAttribute("role", "group");
+  bar.setAttribute("aria-label", "Signes de correction DIV");
+  const status = el("p", "rp-proof-status", "Choisis un signe pour commencer.");
+  status.setAttribute("role", "status");
+  const feedback = result();
+  const save = (n, k) => { n.dataset.rpMode = k; };
+  const bank = [...keys, "erase"].map(key => {
+    const b = control(key === "erase" ? "Effacer" : signs[key].label, () => {
+      mode = key;
+      bank.forEach(btn => btn.setAttribute("aria-pressed", String(btn.dataset.rpMode === key)));
+      status.textContent = key === "erase" ? "Touche une annotation à retirer." : signs[key].label + " : choisis où poser le signe.";
+      models.forEach(m => drawCaret(m));
+    });
+    save(b, key);
+    if (key !== "erase") b.insertAdjacentHTML("afterbegin", signs[key].marge);
+    b.setAttribute("aria-pressed", "false");
+    return b;
+  });
+  bar.append(...bank);
+  function charBox(m, from, to) {
+    const range = document.createRange();
+    range.setStart(m.node, from);
+    range.setEnd(m.node, to);
+    return range.getBoundingClientRect();
+  }
+  const letters = /[\p{L}\p{N}]/u;
+  function candidates(m, key) {
+    if (key === "prev" || key === "next") return m.words;
+    if (key === "cap" || key === "lower") return m.chars;
+    return m.gaps;
+  }
+  function placeBox(m, point, key) {
+    if (point.b > point.a) {
+      const box = charBox(m, point.a, point.b);
+      return {x: box.left, y: box.top, width: Math.max(box.width, 2), height: box.height};
+    }
+    const pos = point.a;
+    if (key === "join" && /[\s\u00a0\u202f]/u.test(m.text[pos] ?? "x")) {
+      const box = charBox(m, pos, pos + 1);
+      return {x: box.left, y: box.top, width: box.width, height: box.height};
+    }
+    const back = pos === m.text.length;
+    const box = charBox(m, back ? pos - 1 : pos, back ? pos : pos + 1);
+    return {x: back ? box.right : box.left, y: box.top, width: 0, height: box.height};
+  }
+  function nearest(m, key, x, y) {
+    const points = key === "erase" ? [...m.marks.values()].map(x => x.point) : candidates(m, key);
+    let best = null, bestScore = Infinity;
+    for (const point of points) {
+      const b = placeBox(m, point, key);
+      const dx = x < b.x ? b.x - x : Math.max(0, x - b.x - b.width);
+      const dy = y < b.y ? b.y - y : Math.max(0, y - b.y - b.height);
+      const score = dx + 3 * dy + (b.width ? Math.abs(b.x + b.width / 2 - x) * 0.01 : 0);
+      if (score < bestScore) { best = point; bestScore = score; }
+    }
+    return best;
+  }
+  function drawCaret(m) {
+    if (!m.caret) return;
+    m.caret.remove();
+    m.caret = null;
+    if (document.activeElement !== m.body || !m.keyboard || !mode) return;
+    const points = mode === "erase" ? [...m.marks.values()].map(x => x.point) : candidates(m, mode);
+    const point = points.find(p => p.a === m.cursor) ?? points[0];
+    if (!point) return;
+    const box = placeBox(m, point, mode);
+    const base = m.body.getBoundingClientRect();
+    const caret = el("span", "rp-caret");
+    caret.setAttribute("aria-hidden", "true");
+    Object.assign(caret.style, {left:`${box.x-base.left}px`,top:`${box.y-base.top}px`,height:`${box.height}px`});
+    m.caret = caret;
+    m.body.append(caret);
+  }
+  function drawMarks(m) {
+    m.body.querySelectorAll(".rp-mark").forEach(n => n.remove());
+    const base = m.body.getBoundingClientRect();
+    for (const {point, key} of m.marks.values()) {
+      const box = placeBox(m, point, key);
+      const n = el("span", "rp-mark");
+      n.setAttribute("aria-hidden", "true");
+      n.innerHTML = signs[key].texte;
+      const isReport = key === "prev" || key === "next";
+      const width = isReport ? Math.max(14, box.width + 7) : key === "cap" ? Math.max(12, box.width) : key === "lower" ? 13 : 18;
+      const left = isReport ? box.x-3 : key === "cap" ? box.x : box.x + box.width / 2 - width / 2;
+      const h = isReport || key === "lower" ? box.height + 3 : key === "cap" ? 6 : 20;
+      const top = isReport || key === "lower" ? box.y-1 : key === "cap" ? box.y+box.height-1 : box.y+box.height-4;
+      Object.assign(n.style,{left:`${left-base.left}px`,top:`${top-base.top}px`,width:`${width}px`,height:`${h}px`});
+      m.body.append(n);
+    }
+  }
+  function margin(m) {
+    m.margin.replaceChildren();
+    for (const key of m.side) m.margin.insertAdjacentHTML("beforeend", signs[key].marge);
+    m.margin.setAttribute("aria-label", `Marge, ligne ${m.index+1}${m.side.size ? ": " + [...m.side].map(k => signs[k].label).join(", ") : ""}`);
+  }
+  function change(m, point) {
+    if (!mode) { status.textContent = "Choisis d’abord un signe."; return; }
+    if (!point) return;
+    if (mode === "erase" || m.marks.get(point.a)?.key === mode) m.marks.delete(point.a);
+    else m.marks.set(point.a, {point, key: mode});
+    feedback.replaceChildren();
+    drawMarks(m);
+    drawCaret(m);
+  }
+  data.proof.forEach((line, index) => {
+    const row = el("div", "rp-row");
+    const body = el("div", "rp-line");
+    const label = document.createElement("span");
+    label.className = "rp-text";
+    const node = document.createTextNode(line.text);
+    label.append(node);
+    body.append(label);
+    body.setAttribute("role", "group");
+    body.setAttribute("aria-label", `Ligne ${index + 1} : ${line.text}`);
+    body.tabIndex = 0;
+    const m = {
+      body,node,index,text:line.text,marks:new Map(),side:new Set(),cursor:0,caret:null,keyboard:false,
+      gaps:Array.from({length:line.text.length+1},(_,a)=>({a,b:a})),
+      chars:[...line.text].flatMap((c,a)=>letters.test(c)?[{a,b:a+1}]:[]),
+      words:[...line.text.matchAll(/[\p{L}\p{N}]+(?:[’'-][\p{L}\p{N}]+)*\.?/gu)].map(w=>({a:w.index,b:w.index+w[0].length}))
+    };
+    m.margin = control("", () => {
+      if (!mode) { status.textContent = "Choisis d’abord un signe.";return; }
+      if (mode === "erase") m.side.clear();
+      else if (m.side.has(mode)) m.side.delete(mode);
+      else m.side.add(mode);
+      margin(m);
+      feedback.replaceChildren();
+    }, "rp-margin");
+    body.addEventListener("click", event => {
+      m.keyboard = false;
+      if (!mode) { status.textContent = "Choisis d’abord un signe."; return; }
+      const point = nearest(m, mode, event.clientX, event.clientY);
+      if (point) m.cursor = point.a;
+      change(m, point);
+    });
+    body.addEventListener("keydown", event => {
+      if (!["ArrowLeft","ArrowRight","Home","End","Enter"," "].includes(event.key)) return;
+      if (!mode) { if (event.key === "Enter" || event.key === " ") status.textContent = "Choisis d’abord un signe."; return; }
+      event.preventDefault();
+      const points = mode === "erase" ? [...m.marks.values()].map(x => x.point).sort((a,b)=>a.a-b.a) : candidates(m, mode);
+      if (!points.length) return;
+      const old = points.findIndex(p=>p.a>=m.cursor);
+      const from = old < 0 ? points.length - 1 : old;
+      const offset = event.key==="Home" ? 0 : event.key==="End" ? points.length-1 :
+        Math.max(0,Math.min(points.length-1,from+(event.key==="ArrowLeft"?-1:event.key==="ArrowRight"?1:0)));
+      const point = points[offset];
+      m.cursor=point.a;m.keyboard=true;
+      if (event.key==="Enter" || event.key===" ") change(m, point);
+      else {
+        drawCaret(m);
+        const context = point.b > point.a ? m.text.slice(point.a,point.b) : m.text[point.a] ?? "fin de ligne";
+        status.textContent = `Ligne ${index+1}, ${point.b>point.a?"sur":"avant"} ${context === " " ? "l’espace" : context}.`;
+      }
+    });
+    body.addEventListener("blur", () => { m.keyboard = false; drawCaret(m); });
+    margin(m);
+    models.push(m);
+    row.append(body,m.margin);
+    paper.append(row);
+  });
+  const main = el("div","rp-btns");
+  main.append(control("Vérifier mes annotations", () => {
+    const rows = data.proof.map((line,i)=>{
+      const m = models[i];
+      const mark = !line.key ? !m.marks.size : m.marks.size === 1 && m.marks.get(line.pos)?.key === line.key;
+      const marginOk = !line.key ? !m.side.size : m.side.size === 1 && m.side.has(line.key);
+      return {ok:mark && marginOk, text:`${mark && marginOk ? "Juste" : "À revoir"}. ${line.why}${mark && !marginOk ? " Vérifie le signe en marge." : ""}`};
+    });
+    output(feedback, rows.every(x=>x.ok) ? "Toutes les annotations sont justes." : "Voici le corrigé, une ligne à la fois.", rows.map(x=>x.text));
+  }), control("Recommencer", () => {
+    for (const m of models) {
+      m.marks.clear();m.side.clear();m.cursor=0;m.keyboard=false;
+      drawMarks(m);drawCaret(m);margin(m);
+    }
+    mode="";bank.forEach(b=>b.setAttribute("aria-pressed","false"));
+    status.textContent="Choisis un signe pour commencer.";
+    output(feedback,"Épreuve remise à zéro.");
+  }));
+  proof.append(bar,status,paper,main,feedback);
+  if (typeof ResizeObserver==="function") new ResizeObserver(()=>models.forEach(m=>{drawMarks(m);drawCaret(m);})).observe(paper);
+})();

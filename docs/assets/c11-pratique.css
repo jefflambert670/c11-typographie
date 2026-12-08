@@ -1,0 +1,48 @@
+.rp-jump{display:inline-flex;align-items:center;min-height:44px;font-weight:700}
+.rp-details{margin:1.1rem 0 1.4rem;border:1px solid #b7cadb;border-radius:9px;background:#f5f9fc}
+.rp-details>summary,.rp-rule>summary{padding:.8rem 1rem;color:#16456a;font-weight:700;cursor:pointer}
+.rp-details summary:focus-visible,.rp-workshop :focus-visible{outline:3px solid #186293;outline-offset:2px}
+.rp-rules{padding:0 .8rem .8rem}.rp-rules>p{margin:0 .3rem .8rem}
+.rp-rule{margin:.45rem 0;background:#fff;border:1px solid #c9d8e5;border-radius:7px;scroll-margin-top:1rem}
+.rp-rule-body{padding:0 .95rem .6rem;max-width:74ch}
+.rp-example{background:#edf4fa;border-left:3px solid #4a799f;padding:.5rem .65rem;margin:.7rem 0}
+.rp-example h4,.rp-example p{margin:.15rem 0 .35rem}
+.rp-workshop{border:1px solid #adc3d5;border-radius:14px;background:#edf4fa;overflow:hidden}
+.rp-workshop-head{background:#123d5e;color:#fff;padding:clamp(1rem,4vw,2rem)}
+.rp-workshop-head h2{font-size:clamp(1.85rem,6vw,2.55rem);margin:.15em 0}
+.rp-kicker{margin:0;font-size:.84rem;letter-spacing:.06em;text-transform:uppercase;color:#d3e6f6;font-weight:700}
+.rp-workshop-head nav,.rp-btns{display:flex;flex-wrap:wrap;gap:.5rem}
+.rp-workshop-head nav a{display:inline-flex;align-items:center;min-height:44px;padding:.3rem .7rem;background:#f1f7fc;color:#133e5f;border-radius:7px;font-weight:700}
+.rp-section{padding:clamp(.8rem,3vw,1.4rem);border-top:1px solid #b8cbdc}
+.rp-section h3,.rp-card h4{margin:.15em 0 .65em;color:#123d5e}
+.rp-section h3{font-size:1.4rem}
+.rp-card{background:#fff;border:1px solid #ccd9e5;border-radius:11px;padding:clamp(.7rem,2vw,1rem);margin:14px 0}
+.rp-btn{background:#fff;color:#153b60;border:1px solid #7894ae;border-radius:7px;padding:.55rem .75rem;font:inherit;cursor:pointer;min-height:44px;max-width:100%}
+.rp-btn:hover,.rp-margin:hover{background:#edf5fb}.rp-btn[aria-pressed=true]{background:#164d80;color:#fff}.rp-btn:disabled{opacity:.55;cursor:default}
+.rp-btns{margin:.65rem 0}.rp-btns.rp-options{align-items:stretch}
+.rp-result{border-left:3px solid #608cae;padding:.25rem .7rem;margin:.65rem 0;line-height:1.45}.rp-result:empty{display:none}
+.rp-result p{margin:.23rem 0}.rp-result ol{padding-left:1.2rem}
+.rp-question{font-size:1.12rem;margin:.4em 0 .6em}
+.rp-counter{color:#3b5570;margin:.2em 0;font-size:.93rem}
+.rp-order{padding-left:1.4rem}.rp-order li{padding:.3rem 0}
+.rp-paper{border:1px solid #aebfd0;border-radius:10px;overflow:hidden;background:white}
+.rp-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(62px,20%);align-items:stretch}
+.rp-row+.rp-row{border-top:1px solid #dbe4ee}.rp-head{background:#eaf0f6;font-weight:700}
+.rp-head span,.rp-line{padding:.52rem .62rem;min-width:0}
+.rp-line{position:relative;margin:0;cursor:text;font:1.08rem/2.05 Georgia,serif;min-height:49px}
+.rp-text{user-select:none;-webkit-user-select:none}
+.rp-head span+span,.rp-margin{border-left:1px solid #aebfd0}
+.rp-margin{width:100%;background:none;color:#69203c;border-top:0;border-right:0;border-bottom:0;min-height:44px;cursor:pointer;padding:.25rem}
+.rp-mark{position:absolute;pointer-events:none;display:block;line-height:1;z-index:1}
+.rp-mark svg,.rp-mark img{width:100%;height:100%;overflow:visible;object-fit:contain}
+.rp-mark .source-report{height:100%}
+.rp-btn svg,.rp-btn img,.rp-margin svg,.rp-margin img{width:auto;max-width:31px;height:18px;vertical-align:middle;margin-right:.25em}
+.rp-btn svg{color:inherit}
+.rp-caret{position:absolute;pointer-events:none;width:2px;background:#164d80;z-index:2}
+.rp-line:not(:focus-visible) .rp-caret{display:none}
+.rp-keyboard-help{font-size:.9rem;color:#39536a}.rp-proof-status{margin:.55rem 0}
+@media(max-width:480px){.rp-btns.rp-options>.rp-btn{flex:1 1 auto}.rp-head span,.rp-line{padding:.42rem .45rem;font-size:1rem}.rp-line{line-height:2.05;min-height:49px}}
+.rp-match{display:grid;gap:.5rem}
+.rp-match-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:.45rem .8rem;align-items:center;padding:.48rem .6rem;border:1px solid #c9d8e5;border-radius:8px;background:#f9fbfd}
+.rp-select{width:100%;min-height:42px;color:#183752;background:white;border:1px solid #7894ae;border-radius:6px;padding:.3rem .4rem;font:inherit}
+@media(max-width:480px){.rp-match-row{grid-template-columns:minmax(0,1fr)}}

@@ -5,6 +5,8 @@ import runpy
 import shutil
 import sys
 
+from reference_practice import PRACTICE_CSS, PRACTICE_JS, render_reference
+
 ROOT = Path(__file__).resolve().parent.parent
 SOURCE = ROOT / 'src'
 COURSE = SOURCE / 'correction_epreuves'
@@ -24,11 +26,13 @@ DOCS.mkdir(exist_ok=True)
 for reference in sorted((SOURCE / 'references').glob('*.html')):
     destination = DOCS / reference.stem
     destination.mkdir(exist_ok=True)
-    html = french_quotes(reference.read_text())
+    html = french_quotes(render_reference(reference.stem, reference.read_text()))
     # Emergency wrapping must not break a guillemet from its word.
     html = html.replace('</style></head>', '.num-table td{overflow-wrap:normal}</style></head>', 1)
     (destination / 'index.html').write_text(html)
 shutil.copy2(SOURCE / 'site.css', DOCS / 'assets/site.css')
+for asset in (PRACTICE_CSS, PRACTICE_JS):
+    shutil.copy2(SOURCE / 'practice' / asset, DOCS / 'assets' / asset)
 shutil.copy2(SOURCE / 'favicon.svg', DOCS / 'assets/favicon.svg')
 (DOCS / '.nojekyll').touch()
 sys.path.insert(0, str(COURSE))

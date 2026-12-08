@@ -1,0 +1,96 @@
+"""Build the common, no-hint practice layout for the C11 reference pages."""
+from html import escape
+import json
+from pathlib import Path
+import re
+from practice.lessons import LESSONS
+
+MARKS = {'space': 'Ajouter une espace ordinaire', 'nbsp': 'Ajouter une espace insécable',
+         'fine': 'Ajouter une espace fine', 'join': 'Joindre', 'cap': 'Mettre en capitale',
+         'lower': 'Mettre en minuscule', 'next': 'Sur la ligne suivante',
+         'prev': 'Sur la ligne précédente', 'add_comma': 'Ajouter une virgule'}
+WORD_MARKS = {'cap', 'lower', 'next', 'prev'}
+PRACTICE_CSS = 'c11-pratique.css'
+PRACTICE_JS = 'c11-pratique.js'
+
+def resolve_marks(lesson):
+    result = []
+    for line, key, target, why in lesson['proof']:
+        if key is None:
+            position = None
+        elif '|' in target:
+            left, right = target.split('|')
+            assert line.count(left + right) == 1, (line, target)
+            position = line.index(left + right) + len(left)
+        else:
+            assert key in WORD_MARKS and line.count(target) == 1, (line, target)
+            position = line.index(target)
+        result.append(dict(text=line, key=key, pos=position, why=why))
+    return result
+
+def render_reference(slug, source):
+    if slug not in LESSONS:
+        return source
+    src = LESSONS[slug]
+    signs = json.loads(re.search(r'const signs=(\{.*?\});', source, re.S)[1])
+    practice_start = min(source.index(f'<section id="{key}"') for key in ('signes', 'pratique'))
+    detail_start = source.index('<section aria-labelledby="detail">')
+    before = source[:detail_start]
+    after = source[source.index('</main>', practice_start):]
+    after = re.sub(r'<script>.*?</script>', '', after, flags=re.S)
+    details = source[detail_start:practice_start].rstrip()
+    assert details.endswith('</section>')
+    details = re.sub(r'^<section aria-labelledby="detail">\s*<h2 id="detail">.*?</h2>', '', details, count=1, flags=re.S).removesuffix('</section>')
+    rule_pat = r'<section\b[^>]*\bid="(regle-\d+|report)"[^>]*>\s*<h3[^>]*>(.*?)</h3>(.*?)</section>'
+    def reveal(m):
+        ident, title, inner = m.groups()
+        extra = src['detail'].get(ident, [])
+        assert extra, (slug, ident)
+        body = ''.join(f'<p>{escape(value, quote=False)}</p>' for value in extra)
+        new = f'<aside class="rp-example"><h4>Pour l’appliquer</h4>{body}</aside>'
+        hit = re.search(r'<p class="num-sources">', inner)
+        if hit:
+            inner = inner[:hit.start()] + new + inner[hit.start():]
+        else:
+            inner += new
+        inner = re.sub(r'<a href="(#memo(?:-r\d+|-report))">',r'<a href="\1" data-rp-back>',inner)
+        return f'<details id="{ident}" class="rp-rule" name="rp-rules"><summary>{title}</summary><div class="rp-rule-body">{inner}</div></details>'
+    details, count = re.subn(rule_pat, reveal, details, flags=re.S)
+    assert count == len(src['detail']), (slug, count)
+    details = f'<details class="rp-details" id="detail"><summary>En savoir plus sur les règles</summary><div class="rp-rules"><p>Ouvre une règle pour voir des exemples et des cas à surveiller.</p>{details}</div></details>'
+    before, n = re.subn(r'<p class="num-top"><a href="#(?:signes|pratique)">.*?</p>', '<p class="num-top"><a class="rp-jump" href="#exercices">Aller aux exercices ↓</a></p>', before, count=1, flags=re.S)
+    assert n, slug
+    before = before.replace('</head>', f'<link rel="stylesheet" href="../assets/{PRACTICE_CSS}"></head>', 1)
+    proof = resolve_marks(src)
+    bank = {key: {'label': MARKS[key], 'word': key in WORD_MARKS, **{k: signs[key][k] for k in ['texte','marge']}}
+            for key in dict.fromkeys(line['key'] for line in proof if line['key'])}
+    config = json.dumps({**{k: v for k,v in src.items() if k not in {'detail','proof','proof_intro'}},
+                         'proof':proof,'bank':bank}, ensure_ascii=False).replace('<','\\u003c')
+    # The scoped typography pass in build.py also normalizes the examples and feedback in this JSON.
+    title2 = escape(src['middle_title'])
+    additional = escape(src.get('proof_intro',''))
+    practice = f'''
+<div class="rp-workshop" aria-labelledby="exercices">
+<header class="rp-workshop-head">
+<p class="rp-kicker">Pratique · C11</p>
+<h2 id="exercices">Exercices</h2>
+<p>Commence par les cas simples, puis essaie l’épreuve sans indices.</p>
+<nav aria-label="Accès rapide aux exercices"><a href="#pratique">L’essentiel</a><a href="#signes">Épreuve sans indices</a><a href="#aller-plus-loin">Pour aller plus loin</a></nav>
+</header>
+<section class="rp-section" id="pratique" aria-labelledby="rp-essential"><h3 id="rp-essential">L’essentiel</h3>
+<div class="rp-card"><h4>1. Choisis la bonne réponse</h4><p>Fais un choix. Lis l’explication avant de passer au suivant.</p><div id="rp-base"></div></div>
+<div class="rp-card"><h4>2. {title2}</h4><div id="rp-middle"></div></div></section>
+<section class="rp-section" id="signes" aria-labelledby="rp-proof-title"><h3 id="rp-proof-title">Épreuve sans indices</h3>
+<p>Lis l’épreuve. Certaines lignes sont déjà correctes.</p>
+{f'<p>{additional}</p>' if additional else ''}
+<ol><li>Choisis un signe.</li><li>Touche le mot ou l’endroit à corriger dans le texte.</li><li>Reporte le signe en marge de la même ligne.</li></ol>
+<p class="rp-keyboard-help">Au clavier : Tab pour aller à une ligne, ← ou → pour te déplacer, Entrée pour poser le signe.</p>
+<div id="rp-proof"></div><p class="num-sources"><a href="../correction-epreuves/">Revoir la méthode et les signes DIV</a></p></section>
+<section class="rp-section" id="aller-plus-loin" aria-labelledby="rp-advanced-title"><h3 id="rp-advanced-title">Pour aller plus loin</h3>
+<div class="rp-card"><h4>Décide dans un contexte de travail</h4><p>Lis la situation et compare les options. Tu peux recommencer.</p><div id="rp-advanced"></div></div></section>
+<noscript><p>Active JavaScript pour faire les activités. Le mémo et ses détails restent accessibles.</p></noscript></div>
+<p class="num-top"><a href="#memo">Revenir au tableau mémo</a></p>
+<script type="application/json" id="rp-data">{config}</script>
+<script defer src="../assets/{PRACTICE_JS}"></script>
+'''
+    return before+details+practice+after
