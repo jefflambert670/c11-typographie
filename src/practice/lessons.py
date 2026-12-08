@@ -11,7 +11,7 @@ LESSONS = {
  'base':[
  q('Relisle devis. Quelle espace manque entre Relis et le ?', ['Sécable','Insécable'],0,'Deux mots ordinaires se séparent avec une espace sécable.'),
  q('La marge est de 8cm. Quelle espace lie 8 et cm ?', ['Sécable','Insécable'],1,'Le nombre et le symbole de l’unité doivent rester sur la même ligne.'),
- q('Le devis indique 20%. Quelle espace convient avant % en DIV imprimé ?', ['Fine insécable','Sécable','Aucune'],0,'La fine garde le nombre et le symbole ensemble avec un blanc étroit.'),
+ q('Le devis d’impression demande un blanc étroit avant %. Quelle espace choisis-tu ?', ['Fine insécable','Sécable','Aucune'],0,'La fine garde le nombre et le symbole ensemble avec un blanc étroit.'),
  q('La fiche est prête , on l’imprime. Que fais-tu avant la virgule ?', ['Joindre','Ajouter une espace'],0,'La virgule se colle au mot qui précède.')],
  'middle_title':'Ajouter, joindre ou laisser ?',
  'middle':pair(['Ajouter une espace sécable','Joindre','Ne rien changer'],[
@@ -20,17 +20,22 @@ LESSONS = {
   ['Plie la feuille.',2,'Les espaces sont déjà correctes.']]),
  'advanced':[
  q('Le symbole % se retrouve seul en début de ligne. Que fais-tu ?', ['Insérer une fine insécable avant %','Forcer un retour avant %'],0,'La fine garde le nombre et le symbole ensemble sans imposer un retour.'),
- q('Le nombre est correct, mais cm tombe à la ligne. Que fais-tu ?', ['Garder l’espace sécable','Mettre une espace insécable'],1,'Si la ligne est trop courte, le groupe entier passe à la suivante.')],
+ q('Le nombre est correct, mais cm tombe à la ligne. Que fais-tu ?', ['Garder l’espace sécable','Mettre une espace insécable'],1,'Si la ligne est trop courte, le groupe entier passe à la suivante.'),
+ q('Tu prépares une affiche pour l’impression dans InDesign. Que mets-tu avant ! ?', ['Rien','Une fine insécable'],1,'En mise en page pour l’impression, utilise une fine insécable avant !, ? et ;.'),
+ q('Tu prépares une diapo et tu ne peux pas insérer une fine. Que mets-tu avant le point d’interrogation ?', ['Rien','Une espace sécable'],0,'Colle le point d’interrogation au mot. Une espace sécable peut rejeter le signe à la ligne suivante.'),
+ q('Tu écris un texte pour le Web. Que mets-tu avant le point-virgule ?', ['Une fine insécable','Rien'],1,'Dans ce cours, on colle le point-virgule au mot sur le Web.')],
+ 'proof_intro':'Cette épreuve est destinée à l’impression. Le devis demande une fine insécable avant le symbole %.',
  'proof':[
  row('Pliela fiche.','space','Plie|la','Ajoute une espace sécable entre Plie et la.'),
  row('La bande mesure 6mm.','nbsp','6|mm','Ajoute une insécable entre 6 et mm.'),
- row('Le réglage est à 35%.','fine','35|%','En DIV imprimé, ajoute une fine insécable avant %.'),
+ row('Le réglage est à 35%.','fine','35|%','Le devis demande une fine insécable avant %.'),
+ row('Tout est prêt?','fine','prêt|?','Pour l’impression, ajoute une fine insécable avant le point d’interrogation.'),
  row('Le papier, lui, est prêt.',why='Les espaces sont déjà correctes.')],
  'detail':{
   'regle-1':['« Relisle devis » devient « Relis le devis ». Une espace déjà correcte ne reçoit aucun signe.'],
   'regle-2':['Dans 7,5 cm, le symbole reste avec le nombre entier. Dans 9 $ CA, garde aussi CA avec le symbole.'],
   'regle-3':['Compare « 19 $ » et « 19 $ » : les deux blancs lient le montant au symbole, mais la fine est plus étroite. Suis le devis.'],
-  'regle-4':['Si l’espace fine n’est pas prévue dans le travail, ne la remplace pas par une espace sécable avant le point d’interrogation.'],
+  'regle-4':['Compare « Tout est prêt ? » en mise en page pour l’impression et « Tout est prêt? » sur le Web ou dans un logiciel sans fine.'],
   'regle-5':['Dans « (version 2), puis… », la virgule se colle à la parenthèse fermante. L’espace sécable vient après la virgule.'],
   'regle-6':['Dans « Pliela fiche », pose le signe entre e et l, puis précise le type d’espace dans la marge.'],
   'regle-7':['Distingue un tiret qui ouvre une réplique et un tiret d’incise au milieu d’un paragraphe : la convention enseignée ici vise le second.']}},
@@ -78,9 +83,10 @@ LESSONS = {
  q('Deux ateliers tirent entre six et douze affiches. Quelle forme facilite la comparaison ?', ['de six à 12 affiches','de 6 à 12 affiches'],1,'Quand une comparaison chevauche le seuil du cours, utilise les chiffres pour les deux.'),
  q('La fiche indique une rotation et une température. Quelle ligne est juste ?', ['Tourner de 90°. Conserver à 20 °C.','Tourner de 90 °. Conserver à 20°C.'],0,'Le degré d’angle se colle au nombre. On sépare °C du nombre par une insécable.'),
  q('Quel passage respecte les dates et les titres ?', ['Le 1ᵉʳ juin, le roman paraît.','Le 1 juin, le roman paraît.'],0,'Le premier jour prend l’ordinal. Les autres jours du mois n’en prennent pas.')],
+ 'proof_intro':'Le devis d’impression demande une fine insécable avant les symboles % et $.',
  'proof':[
  row('Le carton pèse 8kg.','nbsp','8|kg','Insère une insécable entre 8 et kg.'),
- row('Le devis prévoit 15% de perte.','fine','15|%','Insère la fine insécable avant % selon le devis DIV imprimé.'),
+ row('Le devis prévoit 15% de perte.','fine','15|%','Insère la fine insécable avant % selon le devis d’impression.'),
  row('Le gabarit tourne de 90 °.','join','90| °','Retire l’espace avant le degré d’angle.'),
  row('Le tirage coûte 25,50 $.',why='Montant, virgule et fine insécable sont déjà corrects.')],
  'detail':{
