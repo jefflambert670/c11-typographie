@@ -10,7 +10,7 @@
 .pilot-action:focus-visible,.pilot-word:focus-visible,.pilot-margin:focus-visible{outline:2px solid #164d80;outline-offset:2px}
 .pilot-sentence,.pilot-line-body{font:1.15rem/1.85 Georgia,serif}
 .pilot-word{position:relative;display:inline-block;vertical-align:baseline;background:none;border:0;border-radius:2px;padding:0;margin:0;color:inherit;font:inherit;cursor:pointer}
-.pilot-token{white-space:nowrap}.pilot-word:hover,.pilot-margin:hover{background:#e7f0f9}
+.pilot-token{white-space:nowrap}.pilot-word{white-space:nowrap}.pilot-word:hover,.pilot-margin:hover{background:#e7f0f9}
 .pilot-word[data-look=italic]{font-style:italic}
 .pilot-word[data-ink]{box-shadow:inset 0 -2px #b41d38}
 .pilot-ink{position:absolute;pointer-events:none;bottom:2px;left:0;width:100%;height:8px;display:grid;place-items:center;background:inherit}
@@ -49,15 +49,20 @@
 <section id="pratique" class="num-section pilot" aria-labelledby="pilot-title">
   <h2 id="pilot-title">L’essentiel</h2>
   <p><strong>Italique</strong> : le mot est incliné. <strong>Romain</strong> : le mot est droit.</p>
-  <section class="pilot-card" aria-labelledby="duo-title">
-    <h3 id="duo-title">Même mot, deux rôles</h3>
-    <p>Choisis la bonne forme du mot. Lis l’explication, puis passe à la phrase suivante.</p>
-    <div id="pilot-duo"></div>
+  <section class="pilot-card" aria-labelledby="simple-title">
+    <h3 id="simple-title">1. Italique ou romain ?</h3>
+    <p>Regarde le passage en gras. Choisis s’il doit être droit ou incliné.</p>
+    <div id="pilot-simple"></div>
   </section>
   <section class="pilot-card" aria-labelledby="mini-title">
-    <h3 id="mini-title">Mets le titre en italique</h3>
-    <p>Touche les mots à mettre en italique. Pour annuler, touche-les de nouveau.</p>
+    <h3 id="mini-title">2. Mets en italique ce qui doit l’être</h3>
+    <p>Touche les mots à mettre en italique. Si tout est correct, ne touche à rien.</p>
     <div id="pilot-mini"></div>
+  </section>
+  <section class="pilot-card" aria-labelledby="duo-title">
+    <h3 id="duo-title">3. Même mot, deux rôles</h3>
+    <p>Le même mot peut rester droit ou passer en italique. Lis chaque phrase, puis choisis.</p>
+    <div id="pilot-duo"></div>
   </section>
 </section>
 <section id="signes" class="num-section pilot" aria-labelledby="pilot-proof-title">
@@ -85,35 +90,47 @@ const create=(tag,cls,text)=>{const n=document.createElement(tag);if(cls)n.class
 const control=(label,fn)=>{const e=create("button","pilot-action",label);e.type="button";e.addEventListener("click",fn);return e;};
 const feedback=()=>{const e=create("div","pilot-result");e.setAttribute("role","status");return e;};
 const renderFeedback=(e,title,rows=[])=>{e.replaceChildren(create("p","",title));if(rows.length){const ol=create("ol");for(const row of rows)ol.append(create("li","",row));e.append(ol);}};
+const simple=[
+ {a:"Titre d’un livre : ",w:"La route du lac",z:".",answer:true,why:"Mets le titre du livre en italique."},
+ {a:"Marque d’un camion : ",w:"Ford",z:".",answer:false,why:"Le nom de la marque reste en romain."},
+ {a:"Nom d’un voilier : ",w:"Écume bleue",z:".",answer:true,why:"Mets le nom donné au voilier en italique."},
+ {a:"Note de musique : ",w:"sol",z:".",answer:true,why:"Mets le nom de la note en italique."},
+ {a:"Unité de mesure : ",w:"kg",z:".",answer:false,why:"Le symbole de kilogramme reste en romain."}
+];
 const duo=[
  {a:"J’ai mangé un ",w:"sandwich",z:".",answer:false,why:"Ici, sandwich désigne ce qu’on mange. Laisse-le en romain."},
  {a:"Le mot ",w:"sandwich",z:" compte huit lettres.",answer:true,why:"Ici, on parle du mot lui-même. Mets sandwich en italique."},
- {a:"Je lis ",w:"La route du lac",z:".",answer:true,why:"La route du lac est le titre du livre. Mets le titre en italique."},
- {a:"Le camion est un ",w:"Ford",z:".",answer:false,why:"Ford est la marque du camion. Laisse Ford en romain."}
+ {a:"Je coupe du ",w:"papier",z:".",answer:false,why:"Ici, papier désigne la matière. Laisse-le en romain."},
+ {a:"Le mot ",w:"papier",z:" commence par un p.",answer:true,why:"Ici, on parle du mot lui-même. Mets papier en italique."},
+ {a:"",w:"Si",z:" tu veux, on commence.",answer:false,why:"Ici, si introduit une condition. Laisse-le en romain."},
+ {a:"Elle joue un ",w:"si",z:".",answer:true,why:"Ici, si est une note de musique. Mets-le en italique."}
 ];
-const mountDuo=document.querySelector("#pilot-duo");
-let qi=0;
-function duoView(focus=false){
- const q=duo[qi], block=create("div"), line=create("p","pilot-sentence");
- line.tabIndex=-1;
- line.append(q.a,create("strong","",q.w),q.z);
- const result=feedback(),bar=create("div","pilot-actions");
- const next=control(qi===duo.length-1?"Reprendre":"Phrase suivante",()=>{qi=(qi+1)%duo.length;duoView(true);});
- next.disabled=true;
- const options=[false,true].map(v=>{
-  const b=control(v?"Italique":"Romain",()=>{
-   next.disabled=false;
-   for(const[other,btn]of options)btn.setAttribute("aria-pressed",String(v===other));
-   line.querySelector("strong").style.fontStyle=v?"italic":"normal";
-   renderFeedback(result,(v===q.answer?"Oui. ":"Pas tout à fait. ")+q.why);
+function mountChoices(host,questions){
+ let qi=0;
+ function view(focus=false){
+  const q=questions[qi], block=create("div"), line=create("p","pilot-sentence");
+  line.tabIndex=-1;
+  line.append(q.a,create("strong","",q.w),q.z);
+  const result=feedback(),bar=create("div","pilot-actions");
+  const next=control(qi===questions.length-1?"Reprendre":"Phrase suivante",()=>{qi=(qi+1)%questions.length;view(true);});
+  next.disabled=true;
+  const options=[false,true].map(v=>{
+   const b=control(v?"Italique":"Romain",()=>{
+    next.disabled=false;
+    for(const[other,btn]of options)btn.setAttribute("aria-pressed",String(v===other));
+    line.querySelector("strong").style.fontStyle=v?"italic":"normal";
+    renderFeedback(result,(v===q.answer?"Oui. ":"Pas tout à fait. ")+q.why);
+   });
+   b.setAttribute("aria-pressed","false");if(v)b.style.fontStyle="italic";return [v,b];
   });
-  b.setAttribute("aria-pressed","false");if(v)b.style.fontStyle="italic";return [v,b];
- });
- for(const[,button]of options)bar.append(button);bar.append(next);
- block.append(create("p","pilot-progress",`Phrase ${qi+1} sur ${duo.length}`),line,bar,result);
- mountDuo.replaceChildren(block);if(focus)line.focus();
+  for(const[,button]of options)bar.append(button);bar.append(next);
+  block.append(create("p","pilot-progress",`Exemple ${qi+1} sur ${questions.length}`),line,bar,result);
+  host.replaceChildren(block);if(focus)line.focus();
+ }
+ view();
 }
-duoView();
+mountChoices(document.querySelector("#pilot-simple"),simple);
+mountChoices(document.querySelector("#pilot-duo"),duo);
 function tokens(text){return text.match(/[^ \t\r\n]+|[ \t\r\n]+/gu)||[];}
 function splitWord(part){return part.match(/^([«“(]*[  ]*)(.*?)([  ]*[»”.,!?;:…)]+)?$/u).slice(1).map(v=>v||"");}
 function placeWord(p,lead,w,tail){
@@ -162,7 +179,11 @@ function exercise(host,lines){
 }
 exercise(document.querySelector("#pilot-mini"),[
  {text:"J’ai lu La route du lac hier.",ital:[2,3,4,5],why:"Mets La route du lac en italique : c’est le titre du livre."},
- {text:"Le camion est un Ford.",ital:[],why:"Laisse Ford en romain : c’est une marque."}
+ {text:"Le voilier se nomme Écume.",ital:[4],why:"Mets Écume en italique : c’est le nom du voilier."},
+ {text:"Elle chante un sol.",ital:[3],why:"Mets sol en italique : c’est une note de musique."},
+ {text:"Le camion est un Ford.",ital:[],why:"Laisse Ford en romain : c’est une marque."},
+ {text:"Le film Les matins clairs commence.",ital:[2,3,4],why:"Mets Les matins clairs en italique : c’est le titre du film."},
+ {text:"La boîte pèse 2 kg.",ital:[],why:"Laisse kg en romain : c’est un symbole d’unité."}
 ]);
 exercise(document.querySelector("#pilot-advanced"),[
  {text:"Dans le roman Les cartes du jardin, le chapitre « Le départ » ouvre le récit.",ital:[3,4,5,6],why:"Mets Les cartes du jardin en italique. Le titre du chapitre, « Le départ », reste en romain entre guillemets."},
