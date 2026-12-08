@@ -28,45 +28,94 @@
 .pilot-result:empty{display:none}.pilot-result p{margin:.2rem 0}.pilot-result ol{padding-left:1.4em;margin:.45rem 0}
 .pilot-help{margin:.3rem 0}.pilot-progress{margin:.25rem 0;color:#3b5570;font-size:.92rem}
 @media(max-width:450px){.pilot-card{padding:12px}.pilot-line-body,.pilot-head span{padding:.4rem .45rem}.pilot-line-body,.pilot-sentence{font-size:1.05rem}}
+
+.ital-jump{display:inline-flex;min-height:44px;align-items:center;font-weight:700}
+.ital-details{margin:1.1rem 0 1.4rem;border:1px solid #b7cadb;border-radius:9px;background:#f5f9fc}
+.ital-details>summary,.ital-rule>summary{padding:.8rem 1rem;color:#16456a;font-weight:700;cursor:pointer}
+.ital-details>summary:focus-visible,.ital-rule>summary:focus-visible,.ital-workshop-head a:focus-visible{outline:3px solid #14709d;outline-offset:3px}
+.ital-rules{padding:0 .8rem .8rem}.ital-rules>p{margin:0 .3rem .8rem}
+.ital-rule{margin:.45rem 0;background:#fff;border:1px solid #c9d8e5;border-radius:7px;scroll-margin-top:1rem}
+.ital-rule-body{padding:0 .95rem .6rem;max-width:74ch}
+.ital-examples{display:grid;gap:.55rem}.ital-examples div{background:#edf4fa;border-left:3px solid #4a799f;padding:.5rem .65rem}
+.ital-examples dt{font-weight:700}.ital-examples dd{margin:.2rem 0 0}
+.ital-workshop{border:1px solid #adc3d5;border-radius:14px;background:#edf4fa;overflow:hidden}
+.ital-workshop-head{background:#123d5e;color:#fff;padding:clamp(1rem,4vw,2rem)}
+.ital-workshop-head h2{font-size:clamp(1.85rem,6vw,2.55rem);margin:.15em 0}
+.ital-eyebrow{margin:0;font-size:.84rem;letter-spacing:.06em;text-transform:uppercase;color:#d3e6f6;font-weight:700}
+.ital-workshop-head nav{display:flex;flex-wrap:wrap;gap:.5rem}
+.ital-workshop-head nav a{display:inline-flex;align-items:center;min-height:44px;padding:.3rem .7rem;background:#f1f7fc;color:#133e5f;border-radius:7px;font-weight:700}
+.ital-workshop>section{margin:0;padding:clamp(.8rem,3vw,1.4rem);border-top:1px solid #b8cbdc;background:transparent;border-radius:0}
+.ital-workshop>section>h3{margin:.15em 0 .65em;font-size:1.4rem;color:#123d5e}
+.ital-workshop .pilot-card{background:#fff}.ital-workshop .pilot-card h4{font-size:1.1rem;margin:0 0 .55em;color:#123d5e}
+.ital-workshop .pilot-paper{background:white}
+@media print{.ital-workshop-head{color:#111;background:#fff}.ital-workshop-head nav{display:none}.ital-eyebrow{color:#111}}
 </style></head>
 <body class="c11-home"><a class="portal-skip" href="#contenu">Aller au contenu</a>
 <header class="portal-chrome portal-header"><a class="portal-brand" href="../index.html" aria-label="C11, accueil de typographie"><span class="portal-brand-code">C11</span><span><span class="portal-brand-name">Typographie</span><span class="portal-brand-sub">Apprendre et pratiquer</span></span></a><nav class="portal-links" aria-label="Navigation du site C11"><a href="../index.html">Accueil</a><a href="../correction-epreuves/index.html">Correction d’épreuves</a><a href="../espacements/index.html">Espacements</a><a href="../coupures/index.html">Coupures et césures</a><a href="index.html" aria-current="page">Italiques</a><a href="../nombres/index.html">Nombres</a><a href="../abreviations/index.html">Abréviations</a><a href="../capitales/index.html">Capitales</a><a href="../adressage/index.html">Adressage</a></nav></header>
-<main id="contenu" class="num-main"><p class="portal-kicker">Compétence 11 · Référence</p><h1>Italiques</h1><p class="num-lead">Révise quand il faut mettre un mot en italique ou le remettre en romain, puis pratique les signes dans un texte.</p><p class="num-top"><a href="#pratique">L’essentiel</a> · <a href="#signes">Épreuve sans indices</a> · <a href="#aller-plus-loin">Pour aller plus loin</a></p>
+<main id="contenu" class="num-main"><p class="portal-kicker">Compétence 11 · Référence</p><h1>Italiques</h1><p class="num-lead">Révise quand il faut mettre un mot en italique ou le remettre en romain, puis pratique les signes dans un texte.</p><p class="num-top"><a class="ital-jump" href="#exercices">Aller aux exercices ↓</a></p>
 <section aria-labelledby="memo"><h2 id="memo">À pratiquer en priorité</h2><p>Avant de corriger, distingue le romain, qui est droit, de l’italique. Dans une même phrase, les deux ont souvent un rôle précis.</p><table class="num-table" aria-labelledby="memo"><thead><tr><th scope="col">Cas</th><th scope="col">À retenir</th><th scope="col">Exemple</th></tr></thead><tbody><tr id="memo-r1"><th scope="row">Titres complets</th><td>Mets en italique le titre d’un livre, d’un film, d’une pièce ou d’un journal.<br><a href="#regle-1" aria-label="En savoir plus : Titres complets">En savoir plus ↓</a></td><td>le film <em>Les chambres du jour</em>; le journal <em>Le Soleil</em></td></tr>
 <tr id="memo-r2"><th scope="row">Titre d’une partie</th><td>Quand tu cites la partie et l’ouvrage ensemble, mets la partie entre guillemets et l’ouvrage en italique.<br><a href="#regle-2" aria-label="En savoir plus : Titre d’une partie">En savoir plus ↓</a></td><td>le chapitre « Au bord du fleuve » dans <em>Les cartes du nord</em></td></tr>
 <tr id="memo-r3"><th scope="row">Mots étrangers et latin</th><td>Mets en italique ce qui n’est pas intégré au français; laisse en romain les emprunts usuels.<br><a href="#regle-3" aria-label="En savoir plus : Mots étrangers et latin">En savoir plus ↓</a></td><td>la formule <em>carpe diem</em>; un sandwich</td></tr>
 <tr id="memo-r4"><th scope="row">Nom donné à un véhicule</th><td>On compose généralement en italique le nom de baptême individuel, pas la marque ni le modèle.<br><a href="#regle-4" aria-label="En savoir plus : Nom donné à un véhicule">En savoir plus ↓</a></td><td>le voilier <em>Vent du large</em>; une Toyota Corolla</td></tr>
 <tr id="memo-r5"><th scope="row">Un mot ou une lettre qu’on cite</th><td>Mets en italique le mot qu’on nomme plutôt que celui qu’on emploie.<br><a href="#regle-5" aria-label="En savoir plus : Un mot ou une lettre qu’on cite">En savoir plus ↓</a></td><td>Le mot <em>papier</em> compte six lettres.</td></tr>
 <tr id="memo-r6"><th scope="row">Notes de musique et variables</th><td>Mets les noms de notes et les variables scientifiques en italique; pas les mots ni les unités qui les accompagnent.<br><a href="#regle-6" aria-label="En savoir plus : Notes de musique et variables">En savoir plus ↓</a></td><td>un <em>si</em> bémol; la masse <em>m</em> en kg</td></tr></tbody></table></section><section aria-labelledby="suite"><h2 id="suite">Autres emplois utiles</h2><table class="num-table" aria-labelledby="suite"><thead><tr><th scope="col">Cas</th><th scope="col">À retenir</th><th scope="col">Exemple</th></tr></thead><tbody><tr id="memo-r7"><th scope="row">Didascalies et textes d’accompagnement</th><td>L’italique distingue souvent une indication scénique ou une mention à part.<br><a href="#regle-7" aria-label="En savoir plus : Didascalies et textes d’accompagnement">En savoir plus ↓</a></td><td><em>Elle referme la porte.</em></td></tr>
-<tr id="memo-r8"><th scope="row">Citations et mise en relief</th><td>Ne mets pas toute citation française en italique. Réserve la mise en relief aux passages qui en ont besoin.<br><a href="#regle-8" aria-label="En savoir plus : Citations et mise en relief">En savoir plus ↓</a></td><td>Elle répond : « Je reviendrai demain. »</td></tr></tbody></table></section><section aria-labelledby="detail"><h2 id="detail">En savoir plus</h2><section id="regle-1" class="num-section num-rule"><h3>Titres complets</h3><p>L’italique porte sur le titre complet, pas sur le mot qui l’introduit. Si le titre lui-même contient un signe de ponctuation, celui-ci suit le titre. La ponctuation de ta phrase reste en romain.</p><p class="num-sources"><a href="https://vitrinelinguistique.oqlf.gouv.qc.ca/24371/la-typographie/mise-en-relief/italique/emploi-de-litalique-pour-les-titres-doeuvres-et-de-publications-periodiques">OQLF : titres complets</a></p><p><a href="#memo-r1">Retour au mémo</a></p></section>
-<section id="regle-2" class="num-section num-rule"><h3>Titre d’une partie</h3><p>Le titre de la partie reste en romain dans ses guillemets quand on nomme aussi l’œuvre complète. Quand une chanson ou une autre partie est citée seule comme titre, elle peut se traiter comme un titre autonome selon le contexte.</p><p class="num-sources"><a href="https://vitrinelinguistique.oqlf.gouv.qc.ca/24371/la-typographie/mise-en-relief/italique/emploi-de-litalique-pour-les-titres-doeuvres-et-de-publications-periodiques">OQLF : titre d’une partie</a></p><p><a href="#memo-r2">Retour au mémo</a></p></section>
-<section id="regle-3" class="num-section num-rule"><h3>Mots étrangers et latin</h3><p>Ce n’est pas l’origine seule qui compte : sandwich est entré dans l’usage français. Les locutions latines varient selon leur degré d’intégration. En cas de doute, vérifie l’usage de la locution dans ton dictionnaire ou la consigne du travail.</p><p class="num-sources"><a href="https://vitrinelinguistique.oqlf.gouv.qc.ca/24351/la-typographie/mise-en-relief/italique/emploi-de-litalique-ou-du-romain-pour-les-mots-en-langue-etrangere">OQLF : mots étrangers et latin</a></p><p><a href="#memo-r3">Retour au mémo</a></p></section>
-<section id="regle-4" class="num-section num-rule"><h3>Nom donné à un véhicule</h3><p>Demande-toi si le nom identifie un véhicule particulier ou toute une série. Sur une maquette, garde le nom de la marque et le modèle en romain.</p><p class="num-sources"><a href="https://vitrinelinguistique.oqlf.gouv.qc.ca/25363/la-typographie/mise-en-relief/italique/tableau-synthese-composition-en-italique">OQLF : nom donné à un véhicule</a></p><p><a href="#memo-r4">Retour au mémo</a></p></section>
-<section id="regle-5" class="num-section num-rule"><h3>Un mot ou une lettre qu’on cite</h3><p>Dans « ce papier est épais », papier désigne la matière et reste en romain. Dans « le mot papier », on parle du mot lui-même. Dans une explication sur la forme des lettres, on peut aussi écrire « distinguer le <em>p</em> du <em>b</em> ».</p><p class="num-sources"><a href="https://vitrinelinguistique.oqlf.gouv.qc.ca/24379/la-typographie/mise-en-relief/italique/emploi-de-litalique-pour-les-autonymes-et-les-mots-de-registres-differents">OQLF : un mot ou une lettre qu’on cite</a></p><p><a href="#memo-r5">Retour au mémo</a></p></section>
-<section id="regle-6" class="num-section num-rule"><h3>Notes de musique et variables</h3><p>Dans « un si bémol », seul si est le nom de la note. Dans une formule, m peut représenter une grandeur et prendre l’italique; le symbole d’unité kg reste droit. Dans le titre complet d’une œuvre musicale, applique l’italique à tout le titre.</p><p class="num-sources"><a href="https://vitrinelinguistique.oqlf.gouv.qc.ca/25363/la-typographie/mise-en-relief/italique/tableau-synthese-composition-en-italique">OQLF : notes de musique et variables</a></p><p><a href="#memo-r6">Retour au mémo</a></p></section>
-<section id="regle-7" class="num-section num-rule"><h3>Didascalies et textes d’accompagnement</h3><p>L’italique aide à distinguer une didascalie des répliques. Dans une préface, une dédicace ou un avant-propos, la présentation peut varier selon le devis : ne transforme pas une préférence de composition en faute automatique.</p><p class="num-sources"><a href="https://vitrinelinguistique.oqlf.gouv.qc.ca/25363/la-typographie/mise-en-relief/italique/tableau-synthese-composition-en-italique">OQLF : didascalies et textes d’accompagnement</a></p><p><a href="#memo-r7">Retour au mémo</a></p></section>
-<section id="regle-8" class="num-section num-rule"><h3>Citations et mise en relief</h3><p>Les guillemets suffisent normalement à distinguer une citation française. Une citation dans une autre langue peut s’écrire en italique dans les guillemets. L’auteur peut aussi choisir de faire ressortir un mot, mais si tout ressort, plus rien ne ressort.</p><p class="num-sources"><a href="https://vitrinelinguistique.oqlf.gouv.qc.ca/23363/la-ponctuation/guillemets/generalites-sur-les-guillemets">OQLF : citations et mise en relief</a></p><p><a href="#memo-r8">Retour au mémo</a></p></section></section>
+<tr id="memo-r8"><th scope="row">Citations et mise en relief</th><td>Ne mets pas toute citation française en italique. Réserve la mise en relief aux passages qui en ont besoin.<br><a href="#regle-8" aria-label="En savoir plus : Citations et mise en relief">En savoir plus ↓</a></td><td>Elle répond : « Je reviendrai demain. »</td></tr></tbody></table></section><details class="ital-details" id="detail"><summary>En savoir plus sur les règles</summary>
+<div class="ital-rules"><p>Ouvre la règle qui t’intéresse pour voir des exemples et des pièges à éviter.</p>
+<details class="ital-rule" id="regle-1" name="italique-regles"><summary>Titres complets</summary>
+<div class="ital-rule-body"><p>Trouve d’abord les limites du titre. Le mot qui indique le type d’œuvre, par exemple « film » ou « roman », reste droit s’il ne fait pas partie du titre officiel. Le sous-titre publié fait partie du titre complet.</p><dl class="ital-examples"><div><dt>Livre et sous-titre</dt><dd>J’ai lu <em>Encres de nuit : carnet d’atelier</em>. Le deux-points appartient au titre; le point ferme ma phrase.</dd></div><div><dt>Film</dt><dd>As-tu vu le film <em>Nos jours de pluie</em> ? Le point d’interrogation appartient à ma question, pas au titre.</dd></div></dl><p><strong>À surveiller :</strong> Si le titre lui-même contient le point d’interrogation, compose aussi ce signe en italique.</p><p class="num-sources"><a href="https://vitrinelinguistique.oqlf.gouv.qc.ca/24371/la-typographie/mise-en-relief/italique/emploi-de-litalique-pour-les-titres-doeuvres-et-de-publications-periodiques">OQLF : titres complets</a></p>
+<p><a href="#memo-r1" data-back-memo>Fermer et revenir au mémo</a></p></div></details>
+<details class="ital-rule" id="regle-2" name="italique-regles"><summary>Titre d’une partie</summary>
+<div class="ital-rule-body"><p>Demande-toi si tu nommes l’œuvre complète, une partie, ou les deux. Quand la partie et l’œuvre sont nommées ensemble, le contraste aide le lecteur à savoir laquelle contient l’autre.</p><dl class="ital-examples"><div><dt>Chapitre et roman</dt><dd>J’ai lu le chapitre « La porte bleue » dans <em>Les chambres du nord</em>.</dd></div><div><dt>Article et revue</dt><dd>L’article « Réparer une reliure » paraît dans <em>Le Cahier de l’atelier</em>.</dd></div></dl><p><strong>À surveiller :</strong> Les mots chapitre, article et revue restent droits. Si la partie est citée seule, vérifie la convention du document plutôt que d’appliquer automatiquement le modèle à deux titres.</p><p class="num-sources"><a href="https://vitrinelinguistique.oqlf.gouv.qc.ca/24371/la-typographie/mise-en-relief/italique/emploi-de-litalique-pour-les-titres-doeuvres-et-de-publications-periodiques">OQLF : titre d’une partie</a></p>
+<p><a href="#memo-r2" data-back-memo>Fermer et revenir au mémo</a></p></div></details>
+<details class="ital-rule" id="regle-3" name="italique-regles"><summary>Mots étrangers et latin</summary>
+<div class="ital-rule-body"><p>Regarde l’usage du mot en français, pas seulement son origine. Le dictionnaire aide à savoir si c’est un emprunt installé ou une expression encore perçue comme étrangère.</p><dl class="ital-examples"><div><dt>Emprunt courant</dt><dd>On commande un sandwich pour dîner. Le mot est intégré au français et reste droit.</dd></div><div><dt>Mot cité en anglais</dt><dd>Le document anglais utilise <em>proofreading</em> pour parler de la correction d’épreuves.</dd></div></dl><p><strong>À surveiller :</strong> Si un mot étranger risque de bloquer la lecture, introduis une traduction. L’italique ne remplace pas l’explication.</p><p class="num-sources"><a href="https://vitrinelinguistique.oqlf.gouv.qc.ca/24351/la-typographie/mise-en-relief/italique/emploi-de-litalique-ou-du-romain-pour-les-mots-en-langue-etrangere">OQLF : mots étrangers et latin</a></p>
+<p><a href="#memo-r3" data-back-memo>Fermer et revenir au mémo</a></p></div></details>
+<details class="ital-rule" id="regle-4" name="italique-regles"><summary>Nom donné à un véhicule</summary>
+<div class="ital-rule-body"><p>Le nom donné à un véhicule précis et le nom commercial d’un modèle ne jouent pas le même rôle. Un modèle peut désigner plusieurs véhicules; un nom de baptême identifie celui dont tu parles.</p><dl class="ital-examples"><div><dt>Nom individuel</dt><dd>Le voilier <em>Écume bleue</em> entre au port.</dd></div><div><dt>Marque et modèle</dt><dd>Un camion Ford Transit attend sur le quai.</dd></div></dl><p><strong>À surveiller :</strong> Ne mets pas le mot voilier en italique : c’est le type de véhicule, pas son nom.</p><p class="num-sources"><a href="https://vitrinelinguistique.oqlf.gouv.qc.ca/25363/la-typographie/mise-en-relief/italique/tableau-synthese-composition-en-italique">OQLF : nom donné à un véhicule</a></p>
+<p><a href="#memo-r4" data-back-memo>Fermer et revenir au mémo</a></p></div></details>
+<details class="ital-rule" id="regle-5" name="italique-regles"><summary>Un mot ou une lettre qu’on cite</summary>
+<div class="ital-rule-body"><p>Essaie de remplacer le mot par « ce mot ». Si c’est de son orthographe, de sa prononciation ou de la forme de ses lettres qu’on parle, c’est le mot lui-même qu’on désigne.</p><dl class="ital-examples"><div><dt>La chose</dt><dd>L’encre sèche vite. On parle du produit.</dd></div><div><dt>Le mot</dt><dd>Le mot <em>encre</em> commence par un <em>e</em>. On parle de son orthographe.</dd></div></dl><p><strong>À surveiller :</strong> Dans l’exemple, seuls le mot et la lettre sont en italique, pas « Le mot » ni « un ».</p><p class="num-sources"><a href="https://vitrinelinguistique.oqlf.gouv.qc.ca/24379/la-typographie/mise-en-relief/italique/emploi-de-litalique-pour-les-autonymes-et-les-mots-de-registres-differents">OQLF : un mot ou une lettre qu’on cite</a></p>
+<p><a href="#memo-r5" data-back-memo>Fermer et revenir au mémo</a></p></div></details>
+<details class="ital-rule" id="regle-6" name="italique-regles"><summary>Notes de musique et variables</summary>
+<div class="ital-rule-body"><p>Dans une partition ou un texte sur la musique, distingue la note du qualificatif. Dans un texte scientifique, distingue la lettre qui représente une valeur du symbole d’unité.</p><dl class="ital-examples"><div><dt>Musique</dt><dd>Elle joue un <em>si</em> bémol. Seul le nom de la note est en italique.</dd></div><div><dt>Mesure</dt><dd>La variable <em>m</em> représente la masse. On l’exprime en kg : kg est un symbole d’unité et reste droit.</dd></div></dl><p><strong>À surveiller :</strong> Dans un titre d’œuvre comme <em>Suite en sol majeur</em>, c’est la règle du titre complet qui s’applique à l’ensemble.</p><p class="num-sources"><a href="https://vitrinelinguistique.oqlf.gouv.qc.ca/25363/la-typographie/mise-en-relief/italique/tableau-synthese-composition-en-italique">OQLF : notes de musique et variables</a></p>
+<p><a href="#memo-r6" data-back-memo>Fermer et revenir au mémo</a></p></div></details>
+<details class="ital-rule" id="regle-7" name="italique-regles"><summary>Didascalies et textes d’accompagnement</summary>
+<div class="ital-rule-body"><p>Dans un script, la didascalie indique un geste, un ton ou un déplacement. Le personnage ne la prononce pas. Contraste-la avec la réplique pour qu’on reconnaisse tout de suite quoi lire à voix haute.</p><dl class="ital-examples"><div><dt>Didascalie puis réplique</dt><dd><em>(Elle ferme la porte.)</em> Je reviens bientôt.</dd></div><div><dt>Texte d’accompagnement</dt><dd>Une dédicace peut être en italique si le devis le demande. Ne transforme pas une préférence de mise en page en règle absolue.</dd></div></dl><p><strong>À surveiller :</strong> Dans une suite de répliques, garde la même convention du début à la fin.</p><p class="num-sources"><a href="https://vitrinelinguistique.oqlf.gouv.qc.ca/25363/la-typographie/mise-en-relief/italique/tableau-synthese-composition-en-italique">OQLF : didascalies et textes d’accompagnement</a></p>
+<p><a href="#memo-r7" data-back-memo>Fermer et revenir au mémo</a></p></div></details>
+<details class="ital-rule" id="regle-8" name="italique-regles"><summary>Citations et mise en relief</summary>
+<div class="ital-rule-body"><p>Distingue une citation, qui rapporte les mots de quelqu’un, d’une mise en relief, qui attire l’attention sur un élément de ta propre phrase.</p><dl class="ital-examples"><div><dt>Citation française</dt><dd>Elle répond : « Le fichier est prêt. » Les guillemets suffisent; la citation reste droite.</dd></div><div><dt>Mise en relief</dt><dd>Envoie la <em>version finale</em>, pas le brouillon. L’italique attire l’attention sur ce qui change l’action à faire.</dd></div></dl><p><strong>À surveiller :</strong> Ne mets pas une citation française en italique juste parce qu’elle est citée. Si la citation est dans une autre langue, consulte la règle sur les mots étrangers.</p><p class="num-sources"><a href="https://vitrinelinguistique.oqlf.gouv.qc.ca/23363/la-ponctuation/guillemets/generalites-sur-les-guillemets">OQLF : citations et mise en relief</a></p>
+<p><a href="#memo-r8" data-back-memo>Fermer et revenir au mémo</a></p></div></details>
+</div></details>
+<div class="ital-workshop" aria-labelledby="exercices">
+<header class="ital-workshop-head">
+  <p class="ital-eyebrow">Pratique · Italique et romain</p>
+  <h2 id="exercices">Exercices</h2>
+  <p>Commence par les cas simples, puis essaie l’épreuve sans indices.</p>
+  <nav aria-label="Accès rapide aux exercices">
+    <a href="#pratique">L’essentiel</a><a href="#signes">Épreuve sans indices</a><a href="#aller-plus-loin">Pour aller plus loin</a>
+  </nav>
+</header>
 <section id="pratique" class="num-section pilot" aria-labelledby="pilot-title">
-  <h2 id="pilot-title">L’essentiel</h2>
+  <h3 id="pilot-title">L’essentiel</h3>
   <p><strong>Italique</strong> : le mot est incliné. <strong>Romain</strong> : le mot est droit.</p>
   <section class="pilot-card" aria-labelledby="simple-title">
-    <h3 id="simple-title">1. Italique ou romain ?</h3>
+    <h4 id="simple-title">1. Italique ou romain ?</h4>
     <p>Regarde le passage en gras. Choisis s’il doit être droit ou incliné.</p>
     <div id="pilot-simple"></div>
   </section>
   <section class="pilot-card" aria-labelledby="mini-title">
-    <h3 id="mini-title">2. Mets en italique ce qui doit l’être</h3>
+    <h4 id="mini-title">2. Mets en italique ce qui doit l’être</h4>
     <p>Touche les mots à mettre en italique. Si tout est correct, ne touche à rien.</p>
     <div id="pilot-mini"></div>
   </section>
   <section class="pilot-card" aria-labelledby="duo-title">
-    <h3 id="duo-title">3. Même mot, deux rôles</h3>
+    <h4 id="duo-title">3. Même mot, deux rôles</h4>
     <p>Le même mot peut rester droit ou passer en italique. Lis chaque phrase, puis choisis.</p>
     <div id="pilot-duo"></div>
   </section>
 </section>
 <section id="signes" class="num-section pilot" aria-labelledby="pilot-proof-title">
-  <h2 id="pilot-proof-title">Épreuve sans indices</h2>
+  <h3 id="pilot-proof-title">Épreuve sans indices</h3>
   <p>Lis le texte. Certaines lignes sont déjà correctes.</p>
   <ol class="pilot-steps">
     <li>Choisis un signe.</li>
@@ -77,15 +126,40 @@
   <p class="num-sources"><a href="../correction-epreuves/#mise-en-forme">Revoir la démonstration des signes</a></p>
 </section>
 <section id="aller-plus-loin" class="num-section pilot" aria-labelledby="pilot-bonus-title">
-  <h2 id="pilot-bonus-title">Pour aller plus loin</h2>
+  <h3 id="pilot-bonus-title">Pour aller plus loin</h3>
   <div class="pilot-card">
-    <h3>Compose une notice de lecture</h3>
+    <h4>Compose une notice de lecture</h4>
     <p>Le texte est fourni. Mets en italique ce qui doit l’être. Garde les guillemets déjà en place.</p>
     <div id="pilot-advanced"></div>
   </div>
 </section>
 <noscript><p>Active JavaScript pour faire les exercices interactifs. Le mémo et les explications restent accessibles.</p></noscript>
-<p class="num-top"><a href="#memo">Revenir au tableau mémo</a></p></main><footer class="portal-chrome portal-footer"><span>C11 · Typographie</span><a href="../index.html">Retour à l’accueil C11</a></footer><script>(()=>{
+</div>
+<p class="num-top"><a href="#memo">Revenir au tableau mémo</a></p></main><footer class="portal-chrome portal-footer"><span>C11 · Typographie</span><a href="../index.html">Retour à l’accueil C11</a></footer><script>(() => {
+ const box = document.getElementById("detail");
+ function revealRule() {
+  if (!/^#regle-\d+$/.test(location.hash)) return;
+  const rule = document.getElementById(location.hash.slice(1));
+  if (!rule || !box.contains(rule)) return;
+  box.open = true;
+  rule.open = true;
+  requestAnimationFrame(() => {
+   rule.querySelector("summary").focus({preventScroll:true});
+   rule.scrollIntoView({block:"start"});
+  });
+ }
+ window.addEventListener("hashchange", revealRule);
+ document.querySelectorAll('a[href^="#regle-"]').forEach(link => link.addEventListener("click", () => {
+  if (link.hash === location.hash) revealRule();
+ }));
+ box.querySelectorAll("[data-back-memo]").forEach(link => link.addEventListener("click", () => {
+  box.querySelectorAll("details[open]").forEach(rule => rule.open = false);
+  box.open = false;
+  requestAnimationFrame(() => document.getElementById(link.hash.slice(1))?.querySelector('a[href^="#regle-"]')?.focus({preventScroll:true}));
+ }));
+ revealRule();
+})();
+(()=>{
 const create=(tag,cls,text)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text!==undefined)n.textContent=text;return n;};
 const control=(label,fn)=>{const e=create("button","pilot-action",label);e.type="button";e.addEventListener("click",fn);return e;};
 const feedback=()=>{const e=create("div","pilot-result");e.setAttribute("role","status");return e;};
