@@ -14,6 +14,10 @@ DOCS.mkdir(exist_ok=True)
 (DOCS / 'assets').mkdir(exist_ok=True)
 (DOCS / 'correction-epreuves').mkdir(exist_ok=True)
 shutil.copy2(SOURCE / 'accueil.html', DOCS / 'index.html')
+for reference in sorted((SOURCE / 'references').glob('*.html')):
+    destination = DOCS / reference.stem
+    destination.mkdir(exist_ok=True)
+    shutil.copy2(reference, destination / 'index.html')
 shutil.copy2(SOURCE / 'site.css', DOCS / 'assets/site.css')
 shutil.copy2(SOURCE / 'favicon.svg', DOCS / 'assets/favicon.svg')
 (DOCS / '.nojekyll').touch()

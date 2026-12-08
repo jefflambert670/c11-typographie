@@ -10,6 +10,7 @@ Le site contient un accueil et une section de correction d’épreuves : méthod
 
 - `docs/` : site prêt à publier sur GitHub Pages.
 - `src/accueil.html` : accueil modifiable.
+- `src/references/` : fiches et exercices autonomes par notion, copiés dans `docs/` lors de la reconstruction.
 - `src/site.css` : présentation commune.
 - `src/correction_epreuves/` : sources des démonstrations, quiz et atelier.
 - `src/correction_epreuves/reference/` : document C10 de 2025 et visuels utilisés pour vérifier les tracés.
