@@ -10,14 +10,24 @@ SOURCE = ROOT / 'src'
 COURSE = SOURCE / 'correction_epreuves'
 DOCS = ROOT / 'docs'
 
+
+def french_quotes(html):
+    # The references preserve deliberate fine nonbreaking spaces (U+202F).
+    # Convert any ordinary interior spaces, including those in exercise feedback.
+    html = re.sub(r'« +', '«\u00a0', html)
+    return re.sub(r' +»', '\u00a0»', html)
+
 DOCS.mkdir(exist_ok=True)
 (DOCS / 'assets').mkdir(exist_ok=True)
 (DOCS / 'correction-epreuves').mkdir(exist_ok=True)
-shutil.copy2(SOURCE / 'accueil.html', DOCS / 'index.html')
+(DOCS / 'index.html').write_text(french_quotes((SOURCE / 'accueil.html').read_text()))
 for reference in sorted((SOURCE / 'references').glob('*.html')):
     destination = DOCS / reference.stem
     destination.mkdir(exist_ok=True)
-    shutil.copy2(reference, destination / 'index.html')
+    html = french_quotes(reference.read_text())
+    # Emergency wrapping must not break a guillemet from its word.
+    html = html.replace('</style></head>', '.num-table td{overflow-wrap:normal}</style></head>', 1)
+    (destination / 'index.html').write_text(html)
 shutil.copy2(SOURCE / 'site.css', DOCS / 'assets/site.css')
 shutil.copy2(SOURCE / 'favicon.svg', DOCS / 'assets/favicon.svg')
 (DOCS / '.nojekyll').touch()
@@ -37,5 +47,5 @@ html = html.replace('<h1>C11 | Correction d’épreuves</h1>', '<p class="portal
 html = html.replace('</body>', '<footer class="portal-chrome portal-footer"><span>C11 · Typographie</span><a href="../index.html">Retour à l’accueil C11</a></footer></body>', 1)
 assert chr(0x2014) not in html
 assert 'C10-correction-et-signes-DIV-2024.pdf' not in html
-activity.write_text(html)
+activity.write_text(french_quotes(html))
 print('Built docs/index.html and docs/correction-epreuves/index.html')
