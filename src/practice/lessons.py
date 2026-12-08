@@ -9,20 +9,20 @@ def pair(labels, rows):
 LESSONS = {
 'espacements': {
  'base':[
- q('Relisle devis. Quelle espace manque entre Relis et le ?', ['Ordinaire','Insécable'],0,'Deux mots ordinaires se séparent avec une espace sécable.'),
- q('La marge est de 8cm. Quelle espace lie 8 et cm ?', ['Ordinaire','Insécable'],1,'Le nombre et le symbole de l’unité doivent rester sur la même ligne.'),
- q('Le devis indique 20%. Quelle espace convient avant % en DIV imprimé ?', ['Fine insécable','Ordinaire','Aucune'],0,'La fine garde le nombre et le symbole ensemble avec un blanc étroit.'),
+ q('Relisle devis. Quelle espace manque entre Relis et le ?', ['Sécable','Insécable'],0,'Deux mots ordinaires se séparent avec une espace sécable.'),
+ q('La marge est de 8cm. Quelle espace lie 8 et cm ?', ['Sécable','Insécable'],1,'Le nombre et le symbole de l’unité doivent rester sur la même ligne.'),
+ q('Le devis indique 20%. Quelle espace convient avant % en DIV imprimé ?', ['Fine insécable','Sécable','Aucune'],0,'La fine garde le nombre et le symbole ensemble avec un blanc étroit.'),
  q('La fiche est prête , on l’imprime. Que fais-tu avant la virgule ?', ['Joindre','Ajouter une espace'],0,'La virgule se colle au mot qui précède.')],
  'middle_title':'Ajouter, joindre ou laisser ?',
- 'middle':pair(['Ajouter une espace ordinaire','Joindre','Ne rien changer'],[
+ 'middle':pair(['Ajouter une espace sécable','Joindre','Ne rien changer'],[
   ['Imprimela fiche.',0,'Imprime et la sont deux mots.'],
   ['Bois , carton et papier.',1,'Il n’y a pas d’espace avant la virgule.'],
   ['Plie la feuille.',2,'Les espaces sont déjà correctes.']]),
  'advanced':[
  q('Le symbole % se retrouve seul en début de ligne. Que fais-tu ?', ['Insérer une fine insécable avant %','Forcer un retour avant %'],0,'La fine garde le nombre et le symbole ensemble sans imposer un retour.'),
- q('Le nombre est correct, mais cm tombe à la ligne. Que fais-tu ?', ['Garder l’espace ordinaire','Mettre une espace insécable'],1,'Si la ligne est trop courte, le groupe entier passe à la suivante.')],
+ q('Le nombre est correct, mais cm tombe à la ligne. Que fais-tu ?', ['Garder l’espace sécable','Mettre une espace insécable'],1,'Si la ligne est trop courte, le groupe entier passe à la suivante.')],
  'proof':[
- row('Pliela fiche.','space','Plie|la','Ajoute une espace ordinaire entre Plie et la.'),
+ row('Pliela fiche.','space','Plie|la','Ajoute une espace sécable entre Plie et la.'),
  row('La bande mesure 6mm.','nbsp','6|mm','Ajoute une insécable entre 6 et mm.'),
  row('Le réglage est à 35%.','fine','35|%','En DIV imprimé, ajoute une fine insécable avant %.'),
  row('Le papier, lui, est prêt.',why='Les espaces sont déjà correctes.')],
@@ -30,8 +30,8 @@ LESSONS = {
   'regle-1':['« Relisle devis » devient « Relis le devis ». Une espace déjà correcte ne reçoit aucun signe.'],
   'regle-2':['Dans 7,5 cm, le symbole reste avec le nombre entier. Dans 9 $ CA, garde aussi CA avec le symbole.'],
   'regle-3':['Compare « 19 $ » et « 19 $ » : les deux blancs lient le montant au symbole, mais la fine est plus étroite. Suis le devis.'],
-  'regle-4':['Si l’espace fine n’est pas prévue dans le travail, ne la remplace pas par une espace ordinaire avant le point d’interrogation.'],
-  'regle-5':['Dans « (version 2), puis… », la virgule se colle à la parenthèse fermante. L’espace ordinaire vient après la virgule.'],
+  'regle-4':['Si l’espace fine n’est pas prévue dans le travail, ne la remplace pas par une espace sécable avant le point d’interrogation.'],
+  'regle-5':['Dans « (version 2), puis… », la virgule se colle à la parenthèse fermante. L’espace sécable vient après la virgule.'],
   'regle-6':['Dans « Pliela fiche », pose le signe entre e et l, puis précise le type d’espace dans la marge.'],
   'regle-7':['Distingue un tiret qui ouvre une réplique et un tiret d’incise au milieu d’un paragraphe : la convention enseignée ici vise le second.']}},
 'coupures': {
@@ -179,7 +179,7 @@ LESSONS = {
  'order':{'items':['LAVAL (Québec) H7N 1A1','ATELIER DES RIVES','25 RUE DES ÉRABLES'],'answer':[1,2,0],'why':'Place le destinataire en haut, le numéro et la voie au milieu, puis la ville, la province et le code postal.'},
  'advanced':[
  q('Le bureau est dans le local 4. Quelle ligne suit le modèle du bloc postal du cours ?', ['4-25 RUE DES ÉRABLES','APP. 4-25 RUE DES ÉRABLES'],0,'Si l’unité précède le numéro, le trait d’union suffit. N’ajoute pas APP.'),
- q('Quelle espace sépare la province du code postal dans le cours ?', ['Une espace fine','Une espace demi-cadratin','Deux espaces ordinaires'],1,'Écris « (Québec) H7N 1A1 », avec une seule espace demi-cadratin après la parenthèse.')],
+ q('Quelle espace sépare la province du code postal dans le cours ?', ['Une espace fine','Une espace demi-cadratin','Deux espaces sécables'],1,'Écris « (Québec) H7N 1A1 », avec une seule espace demi-cadratin après la parenthèse.')],
  'proof':[
  row('L’atelier est au 25 rue des Érables.','add_comma','25| rue','Dans un texte courant, ajoute la virgule après le numéro d’immeuble.'),
  row('La boutique donne sur la 8ᵉAvenue.','nbsp','8ᵉ|Avenue','L’insécable garde l’ordinal et Avenue ensemble.'),

@@ -17,7 +17,7 @@ def add_practical_workshop(html, letter_sign, delete_sign):
         dict(id='fine', label='Ajouter une espace fine', kind='insert', glyph=INSERT_SIGN, note=INSERT_SIGN+a['fine']),
         dict(id='italic', label='Mettre un mot en italique', kind='italic', glyph=a['italic'], note='<img class="source-label" alt="Consigne italique encerclée" src="'+a['labels']['italic']+'">'),
         dict(id='delete_letter', label='Enlever une lettre', kind='letter', glyph=mark, note=delete_sign),
-        dict(id='space', label='Ajouter une espace', kind='insert', glyph=INSERT_SIGN, note=INSERT_SIGN+a['hash']),
+        dict(id='space', label='Ajouter une espace sécable', kind='insert', glyph=INSERT_SIGN, note=INSERT_SIGN+a['hash']),
         dict(id='insert_r', label='Ajouter la lettre r', kind='insert', glyph=INSERT_SIGN, note=INSERT_SIGN+'<span>r</span>'),
         dict(id='nbsp', label='Ajouter une espace insécable', kind='insert', glyph=INSERT_SIGN, note=INSERT_SIGN+a['nbsp']),
         dict(id='caps', label='Mettre un mot en capitales', kind='caps', glyph=a['caps'], note='<img class="source-label" alt="Consigne capitales encerclée" src="'+a['labels']['caps']+'">'),

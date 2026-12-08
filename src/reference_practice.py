@@ -5,7 +5,7 @@ from pathlib import Path
 import re
 from practice.lessons import LESSONS
 
-MARKS = {'space': 'Ajouter une espace ordinaire', 'nbsp': 'Ajouter une espace insécable',
+MARKS = {'space': 'Ajouter une espace sécable', 'nbsp': 'Ajouter une espace insécable',
          'fine': 'Ajouter une espace fine', 'join': 'Joindre', 'cap': 'Mettre en capitale',
          'lower': 'Mettre en minuscule', 'next': 'Sur la ligne suivante',
          'prev': 'Sur la ligne précédente', 'add_comma': 'Ajouter une virgule'}
