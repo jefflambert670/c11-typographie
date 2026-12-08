@@ -10,7 +10,7 @@
 .pilot-action:focus-visible,.pilot-word:focus-visible,.pilot-margin:focus-visible{outline:2px solid #164d80;outline-offset:2px}
 .pilot-sentence,.pilot-line-body{font:1.15rem/1.85 Georgia,serif}
 .pilot-word{position:relative;display:inline-block;vertical-align:baseline;background:none;border:0;border-radius:2px;padding:0;margin:0;color:inherit;font:inherit;cursor:pointer}
-.pilot-word:hover,.pilot-margin:hover{background:#e7f0f9}
+.pilot-token{white-space:nowrap}.pilot-word:hover,.pilot-margin:hover{background:#e7f0f9}
 .pilot-word[data-look=italic]{font-style:italic}
 .pilot-word[data-ink]{box-shadow:inset 0 -2px #b41d38}
 .pilot-ink{position:absolute;pointer-events:none;bottom:2px;left:0;width:100%;height:8px;display:grid;place-items:center;background:inherit}
@@ -114,8 +114,12 @@ function duoView(focus=false){
  mountDuo.replaceChildren(block);if(focus)line.focus();
 }
 duoView();
-function tokens(text){return text.match(/[^\s]+|[\s\u00a0\u202f]+/gu)||[];}
-function splitWord(part){return part.match(/^([«“(]*)(.*?)([»”.,!?;:…)]+)?$/u).slice(1).map(v=>v||"");}
+function tokens(text){return text.match(/[^ \t\r\n]+|[ \t\r\n]+/gu)||[];}
+function splitWord(part){return part.match(/^([«“(]*[  ]*)(.*?)([  ]*[»”.,!?;:…)]+)?$/u).slice(1).map(v=>v||"");}
+function placeWord(p,lead,w,tail){
+ if(lead||tail){const wrap=create("span","pilot-token");wrap.append(lead,w,tail);p.append(wrap);}
+ else p.append(w);
+}
 function word(label,index,handler){
  const w=create("button","pilot-word",label);w.type="button";
  w.setAttribute("aria-pressed","false");
@@ -130,15 +134,16 @@ function exercise(host,lines){
   let n=0;
   for(const part of tokens(line.text)){
    if(/^\s+$/u.test(part)){p.append(part);continue;}
-   const j=n++;
    const [lead,label,tail]=splitWord(part);
-   const w=word(label||part,j,(k,w)=>{
+   if(!label){p.append(part);continue;}
+   const j=n++;
+   const w=word(label,j,(k,w)=>{
     if(current[i].has(k))current[i].delete(k);else current[i].add(k);
     w.dataset.look=current[i].has(k)?"italic":"roman";
     w.setAttribute("aria-pressed",String(current[i].has(k)));
     result.replaceChildren();
    });
-   nodes[i].push(w);p.append(lead,w,label?tail:"");
+   nodes[i].push(w);placeWord(p,lead,w,tail);
   }
   host.append(p);
  }
@@ -160,7 +165,7 @@ exercise(document.querySelector("#pilot-mini"),[
  {text:"Le camion est un Ford.",ital:[],why:"Laisse Ford en romain : c’est une marque."}
 ]);
 exercise(document.querySelector("#pilot-advanced"),[
- {text:"Dans le roman Les cartes du jardin, le chapitre « Le départ » ouvre le récit.",ital:[3,4,5,6],why:"Mets Les cartes du jardin en italique. Le titre du chapitre, « Le départ », reste en romain entre guillemets."},
+ {text:"Dans le roman Les cartes du jardin, le chapitre « Le départ » ouvre le récit.",ital:[3,4,5,6],why:"Mets Les cartes du jardin en italique. Le titre du chapitre, « Le départ », reste en romain entre guillemets."},
  {text:"Le récit parle du voilier Écume bleue et d’un camion Ford.",ital:[5,6],why:"Mets Écume bleue en italique : c’est le nom du voilier. Laisse Ford en romain : c’est une marque."},
  {text:"Le mot papier revient souvent dans cette notice.",ital:[2],why:"Mets papier en italique : la phrase parle du mot, pas de la matière."}
 ]);
@@ -205,9 +210,10 @@ for(const [i,line]of steps.entries()){
  proofWords[i]=[];let tick=0;
  for(const part of tokens(line.text)){
   if(/^\s+$/u.test(part)){p.append(part);continue;}
-  const j=tick++;
   const [lead,label,tail]=splitWord(part);
-  const w=word(label||part,j,(k,w)=>{
+  if(!label){p.append(part);continue;}
+  const j=tick++;
+  const w=word(label,j,(k,w)=>{
    if(!mode){alert.textContent="Choisis d’abord un signe dans la banque.";return;}
    if(mode==="erase"||state[i].words.get(k)===mode)state[i].words.delete(k);
    else state[i].words.set(k,mode);
@@ -215,7 +221,7 @@ for(const [i,line]of steps.entries()){
   });
   if(line.start.includes(j))w.dataset.look="italic";
   const ink=create("span","pilot-ink");ink.setAttribute("aria-hidden","true");w.append(ink);
-  proofWords[i].push(w);p.append(lead,w,label?tail:"");
+  proofWords[i].push(w);placeWord(p,lead,w,tail);
  }
  const m=control("",()=>{
   if(!mode){alert.textContent="Choisis d’abord un signe dans la banque.";return;}
