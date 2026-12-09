@@ -55,14 +55,14 @@ LESSONS = {
  'advanced':[
  q('Un mot ne doit jamais se couper dans InDesign. Où mets-tu le tiret conditionnel ?', ['Au début du mot','Au milieu du mot'],0,'Juste avant la première lettre, le tiret conditionnel empêche la césure.'),
  q('On demande de remonter km, mais 30 km ne tient pas sur la ligne du haut. Que fais-tu ?', ['Laisser km seul','Faire passer 30 km ensemble'],1,'L’infographe suit l’annotation si possible. Sinon, il garde le groupe ensemble.')],
- 'proof_intro':'Dans cette épreuve, fais remonter l’unité avec le nombre et descendre l’abréviation avec le numéro. Les lignes sont celles de l’épreuve.',
+ 'proof_intro':'Tu relis le guide d’un festival de randonnée. Quand deux éléments doivent rester ensemble, ramène le groupe sur celle des deux lignes où il y a le plus de place. Une même ligne de l’épreuve peut s’afficher sur plusieurs rangées à l’écran : fie-toi à sa marge.',
  'proof':[
- row('Le ruban mesure 30',why='Le report s’annote sur la ligne de départ de cm, juste en dessous.'),
- row('cm.','prev','cm','Fais remonter cm pour le garder avec 30.'),
- row('Consulte la p.','next','p.','Fais descendre p. pour le garder avec 18.'),
- row('18 dans le guide.',why='Le report s’annote sur la ligne de départ de p., juste au-dessus.'),
- row('La re liure est prête.','join','re| liure','Joins re et liure : il s’agit d’un seul mot.'),
- row('Le colis pèse 4 kg.',why='Le nombre et l’unité sont déjà sur la même ligne.')],
+ row('Le parcours du festival fait 12',why='Ici, la ligne peut accueillir km. Pose le signe de report sur la ligne où se trouve km.'),
+ row('km et longe le fleuve jusqu’à l’ancien quai.','prev','km','Fais remonter km pour le garder avec 12 sur la ligne la moins chargée.'),
+ row('Pour repérer les points d’eau et les aires de repos, consultez la p.','next','p.','Fais descendre p. pour le garder avec 18 sur la ligne la moins chargée.'),
+ row('18, où figure la carte.',why='Le report s’annote sur la ligne où se trouve p., juste au-dessus.'),
+ row('Le bali sage est revu chaque matin. Les béné-','join','bali| sage','Joins bali et sage : balisage est un seul mot. La césure béné-voles, elle, est correcte.'),
+ row('voles répondent aux questions près du point de départ.',why='Ne change rien : voles termine le mot bénévoles, coupé correctement à la fin de la ligne précédente.')],
  'detail':{
   'regle-1':['« Ma quette » au milieu d’une ligne n’est pas une césure : aucun changement de ligne ne justifie l’espace.'],
   'regle-2':['Compare « com- / position », une césure qui peut se lire, et « a- / romate », qui laisse une seule lettre avant le trait.'],
