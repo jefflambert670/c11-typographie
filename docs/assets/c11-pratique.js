@@ -13,6 +13,11 @@
     b.addEventListener("click", fn);
     return b;
   }
+  function steps(...items) {
+    const list = el("ol", "c11-instructions");
+    for (const item of items) list.append(el("li", "", item));
+    return list;
+  }
   function result() {
     const n = el("div", "rp-result");
     n.setAttribute("role", "status");
@@ -120,7 +125,7 @@
       note.replaceChildren();
       selects[0].focus();
     }));
-    middle.append(el("p", "", "Choisis une réponse pour chaque exemple. Vérifie tes choix à la fin."), grid, actions, note);
+    middle.append(steps("Choisis une réponse pour chaque exemple.", "Touche « Vérifier » à la fin."), grid, actions, note);
   } else {
     const {items, answer, why} = data.order;
     const selected = [];
@@ -147,7 +152,7 @@
     }
     choices.append(...buttons);
     commands.append(check, control("Recommencer", () => { selected.length = 0; refresh(); buttons[0].focus(); }));
-    middle.append(el("p", "", "Touche les lignes dans le bon ordre."), choices, list, commands, note);
+    middle.append(steps("Touche les lignes une à une dans le bon ordre.", "Touche « Vérifier »."), choices, list, commands, note);
     refresh();
   }
 

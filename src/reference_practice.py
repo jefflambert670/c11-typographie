@@ -78,16 +78,16 @@ def render_reference(slug, source):
 <nav aria-label="Accès rapide aux exercices"><a href="#pratique">L’essentiel</a><a href="#signes">Épreuve sans indices</a><a href="#aller-plus-loin">Pour aller plus loin</a></nav>
 </header>
 <section class="rp-section" id="pratique" aria-labelledby="rp-essential"><h3 id="rp-essential">L’essentiel</h3>
-<div class="rp-card"><h4>1. Choisis la bonne réponse</h4><p>Fais un choix. Lis l’explication avant de passer au suivant.</p><div id="rp-base"></div></div>
+<div class="rp-card"><h4>1. Choisis la bonne réponse</h4><ol class="c11-instructions"><li>Choisis une réponse.</li><li>Lis l’explication.</li><li>Touche « Exemple suivant ».</li></ol><div id="rp-base"></div></div>
 <div class="rp-card"><h4>2. {title2}</h4><div id="rp-middle"></div></div></section>
 <section class="rp-section" id="signes" aria-labelledby="rp-proof-title"><h3 id="rp-proof-title">Épreuve sans indices</h3>
-<p>Lis l’épreuve. Certaines lignes sont déjà correctes.</p>
+<p>Certaines lignes sont déjà correctes.</p>
 {f'<p>{additional}</p>' if additional else ''}
-<ol><li>Choisis un signe.</li><li>Touche le mot ou l’endroit à corriger dans le texte.</li><li>Reporte le signe en marge de la même ligne.</li></ol>
-<p class="rp-keyboard-help">Au clavier : Tab pour aller à une ligne, ← ou → pour te déplacer, Entrée pour poser le signe.</p>
+<ol class="c11-instructions"><li>Lis l’épreuve et repère ce qui doit être corrigé.</li><li>Choisis un signe de correction.</li><li>Touche l’endroit à corriger dans le texte.</li><li>Reporte le même signe dans la marge de cette ligne.</li><li>Quand tu as terminé, touche « Vérifier mes annotations ».</li></ol>
+<details class="c11-instruction-help"><summary>Au clavier</summary><ul class="c11-instructions"><li>Tab pour atteindre une ligne ou sa marge.</li><li>← et → pour te déplacer dans la ligne.</li><li>Entrée pour poser le signe.</li></ul></details>
 <div id="rp-proof"></div><p class="num-sources"><a href="../correction-epreuves/">Revoir la méthode et les signes DIV</a></p></section>
 <section class="rp-section" id="aller-plus-loin" aria-labelledby="rp-advanced-title"><h3 id="rp-advanced-title">Pour aller plus loin</h3>
-<div class="rp-card"><h4>Décide dans un contexte de travail</h4><p>Lis la situation et compare les options. Tu peux recommencer.</p><div id="rp-advanced"></div></div></section>
+<div class="rp-card"><h4>Décide dans un contexte de travail</h4><ol class="c11-instructions"><li>Lis la situation.</li><li>Compare les options et choisis ta réponse.</li><li>Lis l’explication avant de passer à la suite.</li></ol><div id="rp-advanced"></div></div></section>
 <noscript><p>Active JavaScript pour faire les activités. Le mémo et ses détails restent accessibles.</p></noscript></div>
 <p class="num-top"><a href="#memo">Revenir au tableau mémo</a></p>
 <script type="application/json" id="rp-data">{config}</script>

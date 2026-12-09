@@ -29,3 +29,10 @@
 @media(max-width:730px){.portal-header{padding:19px 22px;gap:14px;flex-wrap:wrap}.portal-home-main{padding:38px 22px 40px}.portal-hero{grid-template-columns:1fr;gap:32px;padding-bottom:42px}.portal-hero h1{font-size:clamp(3.2rem,11vw,4.5rem)}.portal-proof{max-width:480px;width:100%;padding:23px}.portal-proof-copy{font-size:clamp(1.25rem,5.5vw,1.9rem)}.portal-module{grid-template-columns:1fr}.portal-module-intro{border-right:0;border-bottom:1px solid var(--portal-line);padding:25px}.portal-sequence{padding:25px}.portal-section-heading{display:block}.portal-section-heading p{margin-top:7px}.portal-footer{padding:21px 22px}.portal-links{gap:3px}.portal-links a{padding:10px 12px}.portal-activity .portal-header{margin-bottom:25px}.portal-brand-code{width:42px;height:42px}.portal-map{row-gap:8px}}
 @media(max-width:380px){.portal-hero h1{font-size:clamp(2.75rem,13vw,3.2rem)}.portal-header{padding-inline:18px}.portal-home-main{padding-inline:18px}.portal-links{width:100%;justify-content:flex-start}.portal-links a{font-size:.8125rem;padding:9px 10px}.portal-proof{padding:19px 16px}.portal-proof-line{grid-template-columns:1fr 44px;gap:8px}.portal-proof-note{font-size:1.35rem}.portal-proof-copy{font-size:1.25rem}.portal-proof-labels{font-size:.75rem;gap:8px}.portal-module-intro{padding:22px}.portal-module-intro h3{font-size:1.65rem}.portal-sequence{padding:22px}.portal-module-actions{display:grid}.portal-map li:not(:last-child)::after{margin:0 8px}}
 @media(prefers-reduced-motion:reduce){.c11-home *{scroll-behavior:auto!important;transition:none!important}}
+
+/* Une consigne par ligne, sans traverser toute la page. */
+.c11-instructions,.c11-instruction-help{box-sizing:border-box;max-inline-size:56ch;margin-block:.65rem .9rem;line-height:1.5}
+.c11-instructions{padding-inline-start:1.5rem}
+.c11-instructions li+li{margin-block-start:.28rem}
+.c11-instruction-help summary{cursor:pointer;font-weight:650;width:fit-content;max-inline-size:100%}
+.c11-instruction-help p{margin:.65rem 0 .25rem}
