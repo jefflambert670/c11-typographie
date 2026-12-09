@@ -16,7 +16,7 @@ fs.mkdirSync('test-results/screenshots',{recursive:true});
  // Text-to-margin copying retains the original repérage.
  await letter('c:0:2:3').dragTo(margin('m:0:left:0'));assert.equal(await p.locator('[data-wp-placement]').count(),2);
  // Click-and-place, then keyboard Enter on a margin, requires no mouse dragging.
- await bank('delete_letter').click();await letter('c:0:4:4').click();await margin('m:0:left:1').focus();await p.keyboard.press('Enter');
+ await bank('delete_letter').click();await letter('c:0:4:3').click();await margin('m:0:left:1').focus();await p.keyboard.press('Enter');
  await bank('word_noir').dragTo(letter('c:0:5:2'));assert.equal(await word('w:0:5').getAttribute('data-placed-card'),'word_noir');await bank('word_noir').dragTo(margin('m:0:left:2'));
  await bank('insert_r').click();await bank('insert_r').dragTo(gap('g:1:3:2'));await bank('insert_r').dragTo(margin('m:1:right:0'));
  await bank('italic').dragTo(letter('c:1:6:2'));await bank('italic').dragTo(margin('m:1:right:1'));
@@ -25,10 +25,10 @@ fs.mkdirSync('test-results/screenshots',{recursive:true});
  assert.equal(await p.locator('[data-wp-placement]').count(),14);
  await p.locator('#wp-check').click();assert.equal(await p.locator('#c11-practical-workshop').getAttribute('data-result'),'success');assert.equal(await p.locator('#wp-corrected').isVisible(),true);
  assert.match(await p.locator('#wp-feedback').textContent(),/7 \/ 7 repérages/);assert.equal(await p.locator('#wp-corrected').textContent().then(s=>s.includes('10\u00a0kg')),true);
- // Either identical t can be removed, but the deletion is still one correction.
- await letter('c:0:4:4').focus();await p.keyboard.press('Delete');await bank('delete_letter').dragTo(letter('c:0:4:3'));assert.equal(await letter('c:0:4:3').getAttribute('data-placed-card'),'delete_letter');assert.equal(await letter('c:0:4:4').getAttribute('data-placed-card'),null);await p.locator('#wp-check').click();assert.equal(await p.locator('#c11-practical-workshop').getAttribute('data-result'),'success');assert.match(await p.locator('#wp-feedback').textContent(),/7 \/ 7 repérages/);
- await bank('delete_letter').click();await letter('c:0:4:4').click();assert.equal(await p.locator('[data-wp-placement]').count(),15);await p.locator('#wp-check').click();assert.equal(await p.locator('#c11-practical-workshop').getAttribute('data-result'),'checked');assert.match(await p.locator('#wp-feedback').textContent(),/garde un seul signe/);assert.match(await p.locator('#wp-feedback').textContent(),/7 \/ 7 repérages/);assert.equal(await letter('c:0:4:4').evaluate(e=>e.classList.contains('wp-wrong')),true);
- await p.locator('#wp-undo').click();await letter('c:0:4:3').focus();await p.keyboard.press('Delete');await bank('delete_letter').dragTo(letter('c:0:4:4'));await p.locator('#wp-check').click();assert.equal(await p.locator('#c11-practical-workshop').getAttribute('data-result'),'success');
+ // Either identical p can be removed, but the deletion is still one correction.
+ await letter('c:0:4:3').focus();await p.keyboard.press('Delete');await bank('delete_letter').dragTo(letter('c:0:4:2'));assert.equal(await letter('c:0:4:2').getAttribute('data-placed-card'),'delete_letter');assert.equal(await letter('c:0:4:3').getAttribute('data-placed-card'),null);await p.locator('#wp-check').click();assert.equal(await p.locator('#c11-practical-workshop').getAttribute('data-result'),'success');assert.match(await p.locator('#wp-feedback').textContent(),/7 \/ 7 repérages/);
+ await bank('delete_letter').click();await letter('c:0:4:3').click();assert.equal(await p.locator('[data-wp-placement]').count(),15);await p.locator('#wp-check').click();assert.equal(await p.locator('#c11-practical-workshop').getAttribute('data-result'),'checked');assert.match(await p.locator('#wp-feedback').textContent(),/garde un seul signe/);assert.match(await p.locator('#wp-feedback').textContent(),/7 \/ 7 repérages/);assert.equal(await letter('c:0:4:3').evaluate(e=>e.classList.contains('wp-wrong')),true);
+ await p.locator('#wp-undo').click();await letter('c:0:4:2').focus();await p.keyboard.press('Delete');await bank('delete_letter').dragTo(letter('c:0:4:3'));await p.locator('#wp-check').click();assert.equal(await p.locator('#c11-practical-workshop').getAttribute('data-result'),'success');
  // Margins extend away from the paragraph. Their text baselines match the line.
  const alignment=await p.evaluate(()=>{
   const text=document.querySelector('[data-letter-target="c:0:2:3"]'),note=document.querySelector('[data-margin-target="m:0:left:0"] .wp-note span');

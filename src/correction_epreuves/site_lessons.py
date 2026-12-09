@@ -58,29 +58,30 @@ def build_site(html, sign):
         return f'''<div class="c11-exercise" role="img" aria-label="{label}"><div class="c11-exercise-grid" aria-hidden="true"><p class="c11-exercise-line">{before}<span class="c11-exercise-letter{kind}">{letter}{over_sign}</span>{after}</p><div class="c11-exercise-margin"><span class="c11-exercise-label">Marge</span><div class="c11-exercise-replacement">{margin}</div></div></div></div>'''
 
     replace = scene('La for', 'e', 't est calme.', static_sign+'<span>ê</span>', 'La foret est calme. Le e est marqué. Dans la marge, le même trait est suivi de ê.')
-    remove = scene('Le chat', 't', ' dort.', DELETE_SIGN, 'Le chatt dort. Le deuxième t est marqué. Dans la marge, le même trait est suivi du signe d’enlèvement.', True)
-    alone = scene('Le chat', 't', ' dort.', '', 'Le chatt dort. Le deuxième t est marqué. La marge est vide.', True)
-    transfer = scene('Le ch', 'u', 't dort.', static_sign+'<span>a</span>', 'Le chut dort. Le u est marqué. Dans la marge, le même trait est suivi de a.')
+    remove = scene('La vitr', 'r', 'ine attire les passants.', DELETE_SIGN, 'La vitrrine attire les passants. Le deuxième r est marqué. Dans la marge, le même trait est suivi du signe d’enlèvement.')
+    alone = scene('La ram', 'm', 'pe est glissante.', '', 'La rammpe est glissante. Le deuxième m est marqué. La marge est vide.')
+    transfer = scene('Le f', 'u', 'cteur dépose une lettre.', static_sign+'<span>a</span>', 'Le fucteur dépose une lettre. Le u est marqué. Dans la marge, le même trait est suivi de a.')
+    apply_remove = scene('Le vill', 'l', 'age organise une fête.', DELETE_SIGN, 'Le villlage organise une fête. Un l est marqué et la marge demande de l’enlever.')
     questions = [
         dict(q='Que demande cette annotation dans la marge?', visual=replace,
              a=['Remplacer le e marqué par ê', 'Enlever le e marqué', 'Ajouter ê après le e'], ok=0,
              why='Le trait repère le e et la marge donne ê comme lettre de remplacement.',
              hints=['', 'La marge contient une lettre de remplacement, ê, et non le signe d’enlèvement.', 'La lettre ê remplace le e marqué. Elle ne s’ajoute pas après.']),
         dict(q='Quelle intervention cette annotation demande-t-elle?', visual=remove,
-             a=['Remplacer le t marqué par un e', 'Enlever le t marqué', 'Ajouter un autre t'], ok=1,
-             why='La boucle dans la marge est le signe d’enlèvement. Il faut enlever le t marqué.',
+             a=['Remplacer le r marqué par un e', 'Enlever le r marqué', 'Ajouter un autre r'], ok=1,
+             why='La boucle dans la marge est le signe d’enlèvement. Il faut enlever le r marqué.',
              hints=['Aucune lettre de remplacement n’est indiquée. La boucle demande un enlèvement.', '', 'La boucle dans la marge demande d’enlever la lettre marquée.']),
-        dict(q='Quel texte obtient-on après cet enlèvement?', visual=remove,
-             a=['Le chatt dort.', 'Le cha dort.', 'Le chat dort.'], ok=2,
-             why='On enlève seulement le t marqué. Il reste un seul t dans « chat ».',
-             hints=['Le t marqué est encore présent dans cette proposition.', 'Cette proposition enlève les deux t. Un seul t est marqué.', '']),
+        dict(q='Quel texte obtient-on après cet enlèvement?', visual=apply_remove,
+             a=['Le villlage organise une fête.', 'Le vilage organise une fête.', 'Le village organise une fête.'], ok=2,
+             why='On enlève seulement le l marqué. Il reste deux l dans « village ».',
+             hints=['La lettre marquée est encore présente.', 'Cette proposition enlève un l de trop.', '']),
         dict(q='Le trait dans le texte suffit-il à distinguer remplacement et enlèvement?', visual=alone,
              a=['Oui, ce trait veut toujours dire enlever', 'Non, il faut aussi lire l’indication dans la marge', 'Oui, ce trait veut toujours dire remplacer'], ok=1,
              why='Le trait indique la lettre concernée. La marge précise s’il faut la remplacer ou l’enlever.',
              hints=['Le même trait sert aussi à repérer une lettre à remplacer.', '', 'Le même trait sert aussi à repérer une lettre à enlever.']),
         dict(q='Applique la même méthode à ce nouvel exemple. Quel texte est demandé?', visual=transfer,
-             a=['Le chaut dort.', 'Le cht dort.', 'Le chat dort.'], ok=2,
-             why='La marge demande de remplacer le u marqué par a. Le texte devient « Le chat dort. ».',
+             a=['Le faucteur dépose une lettre.', 'Le fcteur dépose une lettre.', 'Le facteur dépose une lettre.'], ok=2,
+             why='La marge demande de remplacer le u marqué par a. Le texte devient « Le facteur dépose une lettre. ».',
              hints=['Le a remplace le u; il ne s’ajoute pas à côté du u.', 'La marge contient a : il faut remplacer le u, et non seulement l’enlever.', ''])
     ]
 
@@ -108,7 +109,7 @@ def build_site(html, sign):
     <div class="c11-bottom"><p>Observe les deux exemples, puis vérifie si tu sais les distinguer.</p><button id="l2-start" class="c11-start">Passer aux exercices</button></div>
     <details class="c11-source"><summary>Référence des signes</summary><p>Tracés extraits de la page 1 de <cite>C10-correction-et-signes-DIV-2025.pdf</cite>, Département d’infographie de Verdun, 2025, rubriques « changer une lettre ou un caractère » et « enlever une lettre ». L’exemple utilise la première variante du signe d’enlèvement présentée dans le PDF.</p></details>
   </div>
-  <div id="l2-quiz" class="c11-quiz" hidden><button id="l2-review" class="c11-review">Revoir les exemples</button><p class="c11-quiz-intro">Lis le signe dans le texte et l’indication dans la marge. Les premières questions reprennent les exemples; la dernière te fait appliquer la méthode à une autre lettre.</p><div class="panel"><div class="progress"><div id="l2-bar" style="width:0%"></div></div><p id="l2-count" class="small"></p><div id="l2-question"></div><div id="l2-options"></div><p id="l2-feedback" class="l2-feedback" aria-live="polite"></p><button id="l2-question-next" class="primary" disabled>Question suivante</button></div></div>
+  <div id="l2-quiz" class="c11-quiz" hidden><button id="l2-review" class="c11-review">Revoir les exemples</button><p class="c11-quiz-intro">Lis le signe dans le texte et l’indication dans la marge. Commence par reconnaître les signes déjà vus, puis applique-les à de nouvelles phrases.</p><div class="panel"><div class="progress"><div id="l2-bar" style="width:0%"></div></div><p id="l2-count" class="small"></p><div id="l2-question"></div><div id="l2-options"></div><p id="l2-feedback" class="l2-feedback" aria-live="polite"></p><button id="l2-question-next" class="primary" disabled>Question suivante</button></div></div>
   <div class="c11-lesson-footer"><button class="c11-control" data-lesson-link="method">Revoir la méthode</button><span class="muted small">Les onglets conservent ta place pendant cette visite.</span></div>
 </section>
 '''
@@ -130,14 +131,13 @@ def build_site(html, sign):
  const data=LESSON_DATA;
  const root=document.getElementById('c11-lesson-letters');
  const el=id=>document.getElementById('l2-'+id);
- const states={replace:{before:'La for',letter:'e',after:'t est calme.',corrected:'ê',label:'remplacement',sentence:'La foret est calme.',final:'La forêt est calme.',steps:[['Repérer l’erreur','Dans « foret », il faut remplacer e par ê.'],['Marquer la lettre','Le trait repère le e à corriger. À lui seul, il ne dit pas encore quelle correction appliquer.'],['Lire l’indication dans la marge','Le même trait est suivi de ê dans la marge. Cette lettre indique le remplacement demandé.'],['Lire le résultat','On remplace e par ê : « La forêt est calme. » Les annotations ne font pas partie du texte final.']]},remove:{before:'Le chat',letter:'t',after:' dort.',corrected:'',label:'enlèvement',sentence:'Le chatt dort.',final:'Le chat dort.',steps:[['Repérer l’erreur','Le mot « chatt » contient un t en trop. Il faut enlever le deuxième t.'],['Marquer la lettre','Le trait repère le deuxième t, celui qu’il faut enlever. Le premier t doit rester.'],['Lire l’indication dans la marge','On reprend le trait dans la marge, suivi du signe d’enlèvement avec une boucle. Il indique de supprimer la lettre marquée.'],['Lire le résultat','On enlève seulement le t marqué : « Le chat dort. » Le mot garde un seul t.']]}};
+ const states={replace:{before:'La for',letter:'e',after:'t est calme.',corrected:'ê',label:'remplacement',sentence:'La foret est calme.',final:'La forêt est calme.',steps:[['Repérer l’erreur','Dans « foret », il faut remplacer e par ê.'],['Marquer la lettre','Le trait repère le e à corriger. À lui seul, il ne dit pas encore quelle correction appliquer.'],['Lire l’indication dans la marge','Le même trait est suivi de ê dans la marge. Cette lettre indique le remplacement demandé.'],['Lire le résultat','On remplace e par ê : « La forêt est calme. » Les annotations ne font pas partie du texte final.']]},remove:{before:'La vitr',letter:'r',after:'ine attire les passants.',corrected:'',label:'enlèvement',sentence:'La vitrrine attire les passants.',final:'La vitrine attire les passants.',steps:[['Repérer l’erreur','Le mot « vitrrine » contient un r en trop. Il faut enlever le deuxième r.'],['Marquer la lettre','Le trait repère le deuxième r, celui qu’il faut enlever. Le premier r doit rester.'],['Lire l’indication dans la marge','On reprend le trait dans la marge, suivi du signe d’enlèvement avec une boucle. Il indique de supprimer la lettre marquée.'],['Lire le résultat','On enlève seulement le r marqué : « La vitrine attire les passants. » Le mot garde un seul r.']]}};
  let which='replace',stage=0,timer=null,playing=false,quizIndex=0,score=0,tries=0,answered=false;
  function stop(){clearTimeout(timer);timer=null;playing=false;el('pause').hidden=true;}
  function render(){
   const state=states[which];root.dataset.stage=String(stage);
   el('before').textContent=state.before;el('after').textContent=state.after;
   el('character').textContent=stage===3?state.corrected:state.letter;
-  el('letter').classList.toggle('is-t',which==='remove');
   el('paper-case').textContent=which==='replace'?'Épreuve · Remplacement':'Épreuve · Enlèvement';
   el('paper-status').textContent=stage===3?'Texte corrigé':stage===2?'Épreuve annotée':'Texte erroné';
   const marginLabel=which==='replace'?'le même trait suivi de ê':'le même trait suivi du signe d’enlèvement';

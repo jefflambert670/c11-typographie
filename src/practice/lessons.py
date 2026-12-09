@@ -19,7 +19,7 @@ LESSONS = {
   ['Dans son parcours sonore , l’artiste mêle des bruits de rue et des voix.',1,'Il n’y a pas d’espace avant la virgule.'],
   ['À la fin de la rencontre, les familles pourront poser leurs questions.',2,'La virgule est collée au mot qui la précède et suivie d’une espace.']]),
  'advanced':[
- q('Dans une affiche annonçant une réduction de 25 %, le symbole % se retrouve seul au début d’une ligne. Que fais-tu ?', ['Insérer une fine insécable avant %','Forcer un retour avant %'],0,'La fine garde le nombre et le symbole ensemble sans imposer un retour.'),
+ q('Sur l’affiche imprimée du festival, le symbole % se retrouve seul au début d’une ligne. Une espace sécable le sépare du nombre. Le devis demande un blanc étroit. Que fais-tu?', ['Remplacer l’espace sécable par une fine insécable','Forcer un retour avant le symbole'],0,'La fine garde le nombre et le symbole ensemble sans imposer un retour.'),
  q('Un cartel indique la largeur d’une sculpture, mais cm tombe seul à la ligne. Que fais-tu ?', ['Garder l’espace sécable','Mettre une espace insécable'],1,'Si la ligne est trop courte, la mesure entière passe à la suivante.'),
  q('Une affiche imprimée invite les passants à entrer : « Venez découvrir le marché de nuit! » Que mets-tu avant le point d’exclamation dans InDesign ?', ['Rien','Une fine insécable'],1,'En mise en page pour l’impression, utilise une fine insécable avant le point d’exclamation, le point d’interrogation et le point-virgule.'),
  q('La dernière diapo demande « Qui souhaite prendre la parole? » Ton logiciel ne permet pas la fine. Que mets-tu avant le point d’interrogation ?', ['Rien','Une espace sécable'],0,'Colle le point d’interrogation au mot. Une espace sécable peut rejeter le signe à la ligne suivante.'),

@@ -41,7 +41,7 @@ fs.mkdirSync('test-results/screenshots',{recursive:true});
   if(kind==='caps')assert.equal(await page.locator('#study-format-scene .source-caps path').count(),3);
   await page.locator('#c11-lesson-format [data-study-step="3"]').click();
   if(kind==='caps')assert.equal(await page.locator('#study-format-scene .study-text').textContent(),'Lis PARIS.');
-  if(kind==='italic')assert.equal(await page.locator('#study-format-scene em').textContent(),'Horizon');
+  if(kind==='italic')assert.equal(await page.locator('#study-format-scene em').textContent(),'Roméo et Juliette');
   if(kind==='bold')assert.equal(await page.locator('#study-format-scene strong').textContent(),'important');
  }
  await page.locator('#study-format-start').click();for(const a of [0,1,2,2,1,2]){await page.locator('#study-format-options .course-option').nth(a).click();await page.locator('#study-format-question-next').click();}assert.match(await page.locator('#study-format-question').textContent(),/Résultat : 6 \/ 6/);
