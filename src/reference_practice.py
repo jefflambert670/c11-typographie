@@ -4,7 +4,13 @@ import json
 from pathlib import Path
 import re
 from practice.lessons import LESSONS
-from practice.number_series import RULES as SERIES_RULES, SERIES as NUMBER_SERIES
+from practice.number_series import RULES as NUMBER_RULES, SERIES as NUMBER_SERIES
+from practice.abbreviation_series import RULES as ABBR_RULES, SERIES as ABBR_SERIES
+
+SERIES_BY_SECTION = {
+    "nombres": (NUMBER_RULES, NUMBER_SERIES, "Touche un nombre pour modifier sa graphie. Laisse les nombres justes tels quels."),
+    "abreviations": (ABBR_RULES, ABBR_SERIES, "Touche une forme pour la modifier. Laisse les abréviations, sigles et symboles justes tels quels."),
+}
 
 MARKS = {'space': 'Ajouter une espace sécable', 'nbsp': 'Ajouter une espace insécable',
          'fine': 'Ajouter une espace fine', 'join': 'Joindre', 'cap': 'Mettre en capitale',
@@ -72,14 +78,15 @@ def render_reference(slug, source):
     additional = escape(src.get('proof_intro',''))
     series_link = ''
     series = ''
-    if slug == 'nombres':
+    if slug in SERIES_BY_SECTION:
+        rules, rows, instruction = SERIES_BY_SECTION[slug]
         series_link = '<a href="#series">Séries de 10 phrases</a>'
-        series_data = json.dumps({'rules': SERIES_RULES, 'series': NUMBER_SERIES}, ensure_ascii=False).replace('<', '\\u003c')
+        series_data = json.dumps({'rules': rules, 'series': rows}, ensure_ascii=False).replace('<', '\\u003c')
         before = before.replace('</head>', '<link rel="stylesheet" href="../assets/c11-series.css"></head>', 1)
         series = f'''<section class="rp-section" id="series" aria-labelledby="series-title">
 <h3 id="series-title">Séries de 10 phrases</h3>
 <p>Relis dix phrases à la fois. Certaines sont déjà justes.</p>
-<ol class="c11-instructions"><li>Choisis une série.</li><li>Touche un nombre pour modifier sa graphie. Laisse les nombres justes tels quels.</li><li>Vérifie la série. Le corrigé et les références apparaissent sous chaque phrase.</li></ol>
+<ol class="c11-instructions"><li>Choisis une série.</li><li>{instruction}</li><li>Vérifie la série. Le corrigé et les références apparaissent sous chaque phrase.</li></ol>
 <div class="rp-btns cs-lots" role="group" aria-label="Choisir une série"></div>
 <p class="cs-status" role="status" tabindex="-1"></p><div class="cs-host"></div>
 <noscript>Active JavaScript pour faire les séries.</noscript></section>

@@ -8,9 +8,9 @@ const path=require('node:path');
  try {
   const p=await b.newPage(),errors=[];
   p.on('pageerror',e=>errors.push(e.message));
-  for(const width of [320,1440]){
+  for(const section of ['nombres','abreviations']) for(const width of [320,1440]){
    await p.setViewportSize({width,height:920});
-   await p.goto(pathToFileURL(path.resolve(__dirname,'../docs/nombres/index.html')).href+'#series');
+   await p.goto(pathToFileURL(path.resolve(__dirname,'../docs',section,'index.html')).href+'#series');
    const root=p.locator('#series'),status=root.locator('[role=status]');
    const data=await p.locator('#series-data').evaluate(e=>JSON.parse(e.textContent));
    assert.equal(new Set(data.series.flatMap(([,rows])=>rows.map(row=>row.text))).size,40);
@@ -26,9 +26,10 @@ const path=require('node:path');
      await root.getByRole('button',{name:'Vérifier la série'}).click();
      assert.match(await status.textContent(),new RegExp('^'+clean+' phrases justes'));
      const note=cards.first().locator('.cs-feedback li');
-     assert.match(await note.textContent(),/2 012 → 2012.*Modulo, p. 258/);
-     await note.getByRole('link',{name:'Règle 12 du site'}).click();
-     await p.locator('#regle-12[open] .rp-rule-body').waitFor({state:'visible',timeout:5000});
+     const [pattern,rule]=section==='nombres'?[/2 012 → 2012.*Modulo, p. 258/,12]:[/fig → fig\..*Modulo, p. 118/,1];
+     assert.match(await note.textContent(),pattern);
+     await note.getByRole('link',{name:`Règle ${rule} du site`}).click();
+     await p.locator(`#regle-${rule}[open] .rp-rule-body`).waitFor({state:'visible',timeout:5000});
      await root.getByRole('button',{name:'Recommencer cette série'}).click();
      assert.equal(await root.locator('.cs-feedback:visible').count(),0);
      const t=cards.first().locator('.cs-token');
@@ -47,7 +48,11 @@ const path=require('node:path');
     assert.match(await status.textContent(),/^10 phrases justes sur 10/);
     assert.equal(await root.locator('.cs-feedback:visible').count(),10);
     assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+    if(section==='abreviations'&&i===1){
+     assert.match(await cards.nth(2).locator('.cs-feedback').textContent(),/inc\.\?.*Modulo, p. 119/);
+    }
    }
+   console.log(section,width,'OK');
   }
   assert.deepEqual(errors,[]);
  }finally{await b.close();}
