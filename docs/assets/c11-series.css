@@ -14,3 +14,26 @@
 .cs-space-symbol{position:absolute;transform:translate(-50%,-50%);color:#164d80;line-height:1;font-weight:700}
 .cs-mark-entry{display:flex;flex-wrap:wrap;align-items:center;gap:.3rem .6rem;max-width:100%;padding:.16rem .4rem;border-inline-start:2px solid #ad223e}
 .cs-mark-entry span{min-width:0}
+.cs-bank .rp-btn,.cs-margin-list .rp-btn{display:inline-flex;gap:.38rem;align-items:center;white-space:normal;text-align:left}
+.cs-bank{gap:.35rem}.cs-choice{margin:.48rem 0;font-size:.93em}
+.cs-proof-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(10rem,28%);gap:.6rem;align-items:start}
+.cs-proof-margin{min-width:0;border-inline-start:1px solid #b7c8d9;padding-inline-start:.5rem}
+.cs-margin-label{display:block;font-size:.83rem;color:#425b70}
+.cs-proof-margin .rp-btn{white-space:normal}
+.cs-margin-list{display:flex;gap:.2rem;flex-wrap:wrap;margin-top:.25rem}
+.cs-glyph{display:inline-flex;align-items:center;gap:.14rem;flex:none;vertical-align:middle}
+.cs-glyph svg,.cs-glyph img{display:block;width:1rem;height:1.14rem;object-fit:contain}
+.cs-glyph img{width:1.6rem;height:1.16rem}
+.cs-proof-mark{position:absolute;display:block}
+.cs-proof-mark svg{width:100%;height:100%;display:block}
+.cs-proof-mark:is([data-kind=ital],[data-kind=roman],[data-kind=cap],[data-kind=replace],[data-kind=delete_word]) svg{overflow:visible}
+.cs-proof-mark:is([data-kind=prev],[data-kind=next]) svg{overflow:visible}
+.cs-sentence{line-height:2.15;padding-block:.18rem .4rem}
+.cs-selection.cs-caret-line{width:0;border-radius:0}
+.cs-solution-signs{display:flex;align-items:start;flex-wrap:wrap;gap:.2rem .65rem;margin-block:.35rem}
+.cs-solution-signs>span{font-size:.9em;display:inline-flex;align-items:center;gap:.25rem}
+.cs-marks:not(:empty){margin-top:.45rem;display:flex;gap:.25rem;flex-wrap:wrap}
+.cs-mark-entry .rp-btn{font-size:.86em}
+@media (max-width:600px){.cs-proof-layout{grid-template-columns:minmax(0,1fr);gap:.1rem}.cs-proof-margin{margin-top:.2rem}.cs-margin-label{display:inline;margin-inline-end:.35rem}.cs-margin-list{display:inline-flex;margin-inline-start:.3rem}}
+
+.cs-no-wrap{white-space:nowrap}

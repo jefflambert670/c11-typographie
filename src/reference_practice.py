@@ -4,6 +4,7 @@ import json
 from pathlib import Path
 import re
 from practice.lessons import LESSONS
+from practice.series_signs import actions
 from practice.paragraph_spacing import render_paragraph_spacing
 from practice.number_series import RULES as NUMBER_RULES, SERIES as NUMBER_SERIES
 from practice.abbreviation_series import RULES as ABBR_RULES, SERIES as ABBR_SERIES
@@ -51,20 +52,22 @@ def render_series(slug):
         return '', '', ''
     rules, rows = SERIES_BY_SECTION[slug]
     series_link = '<a href="#series">Séries de 10 phrases</a>'
+    rows = [[title,[{**row, 'parts':[{**part,'actions':actions(part,slug)}
+                                     for part in row['parts']]} for row in items]] for title,items in rows]
     series_data = json.dumps({'rules': rules, 'series': rows, 'slug': slug}, ensure_ascii=False).replace('<', '\\u003c')
-    script_version = '?v=5'
+    script_version = '?v=6'
     orientation = '<p>Séries 1 à 4 : les cas courants. Séries 5 à 8 : des cas plus variés, puis un mélange de règles.</p>' if slug == 'capitales' else ''
     if slug == 'coupures':
         orientation = '<p>Le repère ⏎ montre la fin de ligne dans l’épreuve. Il ne fait pas partie du texte imprimé.</p>'
-    action = ('Choisis romain ou italique pour le passage sélectionné.' if slug == 'italiques' else
-              'Saisis la correction, puis touche « Annoter ».')
-    shared = '' if slug == "espacements" else '<script defer src="../assets/c11-annotation.js?v=1"></script>'
+    shared = '' if slug == "espacements" else ('<script defer src="../assets/c11-annotation.js?v=1"></script>'
+        '<script defer src="../assets/c11-div-signs.js?v=1"></script>')
     series = f'''<section class="rp-section" id="series" aria-labelledby="series-title">
 <h3 id="series-title">Séries de 10 phrases</h3>
 <p>Relis dix phrases à la fois. Certaines sont déjà justes.</p>{orientation}
-<ol class="c11-instructions"><li>Choisis une série.</li><li>Trouve l’erreur, puis touche le passage. Pour plusieurs mots, sélectionne-les ou utilise « Étendre la sélection ».</li><li>{action}</li><li>Vérifie la série. Le corrigé et les références apparaissent sous chaque phrase.</li></ol>
+<ol class="c11-instructions"><li>Repère une erreur et choisis un signe DIV.</li><li>Pose le signe dans le texte. Pour un passage plus long, sélectionne-le ou utilise « Étendre la sélection ».</li><li>Reporte le signe dans la marge de la même phrase.</li><li>Vérifie la série. Le corrigé et les références apparaissent sous chaque phrase.</li></ol>
 <details id="cs-keys"><summary>Au clavier</summary><p>Sur une phrase, utilise les flèches pour parcourir le texte (Maj pour étendre la sélection), puis Entrée pour passer aux commandes.</p></details>
 <div class="rp-btns cs-lots" role="group" aria-label="Choisir une série"></div>
+<p><a href="../correction-epreuves/">Revoir les signes de correction DIV</a></p>
 <p class="cs-status" role="status" tabindex="-1"></p><div class="cs-host"></div>
 <noscript>Active JavaScript pour faire les séries.</noscript></section>
 <script type="application/json" id="series-data">{series_data}</script>{shared}<script defer src="../assets/c11-series.js{script_version}"></script>'''
@@ -125,7 +128,7 @@ def render_reference(slug, source):
     comparison_link = ''
     comparison = ''
     if slug == 'espacements':
-        before = before.replace('</head>', '<link rel="stylesheet" href="../assets/c11-paragraph-spacing.css?v=2"></head>', 1)
+        before = before.replace('</head>', '<link rel="stylesheet" href="../assets/c11-paragraph-spacing.css?v=3"></head>', 1)
         comparison_link = '<a href="#espaces-justifies">Paragraphes justifiés</a>'
         comparison = render_paragraph_spacing()
     practice = f'''

@@ -24,6 +24,7 @@ const path=require('node:path');
     await card.getByRole('button',{name:'Justifié',exact:true}).click();const justified=await geometry();
     assert.ok(justified.some((r,k)=>r&&left[k]&&Math.abs(r[2]-left[k][2])>.5));
     assert.equal(await card.locator('[data-show-spaces]').isVisible(),false);
+    await card.locator("[data-delete-sign]").click();
     if(i===0){
      await copy.press('Home');await copy.press('Enter'); // mark a normal whitespace
      await card.getByRole('button',{name:'Vérifier mes marques'}).click();
@@ -31,6 +32,7 @@ const path=require('node:path');
      await card.getByRole('button',{name:'Recommencer'}).click();
      assert.equal(await card.locator('.cps-stroke').count(),0);
      assert.equal(await card.locator('.cps-answer').isVisible(),false);
+     await card.locator('[data-delete-sign]').click();
     }
     await copy.scrollIntoViewIfNeeded();
     const gaps=await copy.evaluate(e=>[...e.textContent.matchAll(/ {2}/g)].map(m=>{

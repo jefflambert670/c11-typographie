@@ -19,9 +19,14 @@ def french_quotes(html):
     html = re.sub(r'« +', '«\u00a0', html)
     return re.sub(r' +»', '\u00a0»', html)
 
+sys.path.insert(0, str(COURSE))
+from practice.series_signs import bank as series_bank
+import json
+
 DOCS.mkdir(exist_ok=True)
 (DOCS / 'assets').mkdir(exist_ok=True)
 (DOCS / 'correction-epreuves').mkdir(exist_ok=True)
+(DOCS / 'assets/c11-div-signs.js').write_text('window.C11Signs = '+json.dumps(series_bank(), ensure_ascii=False)+';\n')
 (DOCS / 'index.html').write_text(french_quotes((SOURCE / 'accueil.html').read_text()))
 for reference in sorted((SOURCE / 'references').glob('*.html')):
     destination = DOCS / reference.stem
@@ -35,7 +40,6 @@ for asset in (PRACTICE_CSS, PRACTICE_JS, "c11-annotation.js", "c11-series.css", 
     shutil.copy2(SOURCE / 'practice' / asset, DOCS / 'assets' / asset)
 shutil.copy2(SOURCE / 'favicon.svg', DOCS / 'assets/favicon.svg')
 (DOCS / '.nojekyll').touch()
-sys.path.insert(0, str(COURSE))
 runpy.run_path(str(COURSE / 'build_demo.py'), run_name='__main__')
 
 activity = DOCS / 'correction-epreuves/index.html'

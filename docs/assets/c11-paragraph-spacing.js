@@ -7,6 +7,14 @@
     const paper = card.querySelector(".cps-paper");
     const copy = card.querySelector(".cps-copy");
     const marks = card.querySelector(".cps-marks");
+    const sign = card.querySelector("[data-delete-sign]");
+    const divMark = window.C11Signs.delete;
+    sign.insertAdjacentHTML("afterbegin", divMark.marge);
+    sign.addEventListener("click",()=>{
+      const active=sign.getAttribute("aria-pressed")!=="true";
+      sign.setAttribute("aria-pressed",String(active));
+      status.textContent=active?"Signe choisi : enlever un caractère.":"Aucun signe sélectionné.";
+    });
     const check = card.querySelector("[data-check]");
     const toggle = card.querySelector("[data-show-spaces]");
     const answer = card.querySelector(".cps-answer");
@@ -19,7 +27,10 @@
     const dotsShown = () => toggle.getAttribute("aria-pressed")==="true";
     function paint() {
       marks.replaceChildren();
-      for (const i of selected) overlay(copy,marks,...gaps[i],"cps-stroke");
+      for (const i of selected) {
+        overlay(copy,marks,...gaps[i],"cps-stroke");
+      }
+      for(const stroke of marks.querySelectorAll(".cps-stroke")) stroke.innerHTML=divMark.texte;
       if (active>=0 && document.activeElement===copy) overlay(copy,marks,...gaps[active],"cps-caret");
       if (!dotsShown()) return;
       const box = marks.getBoundingClientRect();
@@ -43,6 +54,7 @@
     }
     function annotate(index) {
       if (index<0 || check.disabled) return;
+      if (sign.getAttribute("aria-pressed")!=="true"){status.textContent="Choisis d’abord le signe « Enlever un caractère ».";return;}
       if (selected.has(index)) selected.delete(index); else selected.add(index);
       status.textContent=total(selected.size)+".";
       paint();
@@ -88,7 +100,7 @@
     });
     toggle.addEventListener("click",()=>{reveal(!dotsShown());paint();});
     card.querySelector("[data-reset]").addEventListener("click",()=>{
-      active=-1;selected.clear();check.disabled=false;
+      active=-1;selected.clear();check.disabled=false;sign.setAttribute("aria-pressed","false");
       reveal(false);toggle.hidden=true;answer.hidden=true;
       status.textContent="Les marques sont effacées.";
       paint();copy.focus({preventScroll:true});
