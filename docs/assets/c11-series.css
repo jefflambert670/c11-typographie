@@ -8,3 +8,7 @@
 .cs-token:focus-visible,.cs-options button:focus-visible{outline:3px solid #164d80;outline-offset:2px}
 
 .cs-token-end{display:inline-block;white-space:nowrap;max-inline-size:100%}.cs-token-end>.cs-token.rp-btn{max-inline-size:calc(100% - .8em)}
+
+.cs-preserve{white-space:break-spaces}.cs-choice-label{display:block;font-size:.86em;font-weight:normal}.cs-options .rp-btn{white-space:normal;overflow-wrap:anywhere}
+
+.cs-token.cs-token-short{white-space:nowrap}.cs-token-short .cs-preserve{white-space:pre}

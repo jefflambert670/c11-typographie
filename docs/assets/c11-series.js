@@ -18,8 +18,12 @@
     b.addEventListener("click", action);
     return b;
   }
+  function partIsShort(part) {
+    return part.choices.every(choice => choice.length <= 18 && !choice.includes("⏎"));
+  }
   function form(part, choice, emphatic = false) {
-    return el(part.italic ? "em" : emphatic ? "strong" : "span", part.choices[choice]);
+    const italic = part.italic_choices?.[choice] ?? part.italic;
+    return el(italic ? "em" : emphatic ? "strong" : "span", part.choices[choice], part.choice_labels ? "cs-preserve" : undefined);
   }
   function sentence(dest, row, part) {
     const pieces = row.text.split(/(\{\d+\})/);
@@ -71,7 +75,9 @@
               open = -1;
               b.focus({preventScroll:true});
             });
-            if (part.italic) c.replaceChildren(form(part,k));
+            c.dataset.seriesChoice = String(k);
+            if (part.italic || part.italic_choices || part.choice_labels) c.replaceChildren(form(part,k));
+            if (part.choice_labels?.[k]) c.append(el("span", part.choice_labels[k], "cs-choice-label"));
             c.setAttribute("aria-pressed", String(state[p] === k));
             options.append(c);
           }
@@ -80,6 +86,7 @@
         });
         b.append(form(row.parts[p],state[p]));
         b.classList.add("cs-token");
+        if (partIsShort(row.parts[p])) b.classList.add("cs-token-short");
         b.setAttribute("aria-expanded","false");
         fields.push(b);
         return b;
@@ -116,11 +123,24 @@
           const [number, page, why] = data.rules[part.rule];
           const detail = el("li");
           const label = state[pos] === 0 ? "Bien corrigé" : "À revoir";
-          const previous = part.choices[state[pos] === 0 ? part.start : state[pos]];
-          detail.append(el("strong", `${label} · ${previous} → ${part.choices[0]}`), document.createTextNode(" : "+why+" "));
-          const link = el("a", `Règle ${number} du site`);
-          link.href = "#regle-"+number;
-          detail.append(el("span", `Modulo, p. ${page} · `), link);
+          const previous = state[pos] === 0 ? part.start : state[pos];
+          const comparison = el("strong", label+" · ");
+          function mention(i) {
+            comparison.append(form(part,i));
+            if (part.choice_labels?.[i]) comparison.append(document.createTextNode(" ("+part.choice_labels[i]+")"));
+          }
+          if (part.italic_choices && part.choices[0] === part.choices[1] && part.choice_labels) {
+            comparison.append(form(part,0), document.createTextNode(" ("+part.choice_labels[previous]+" → "+part.choice_labels[0]+")"));
+          } else {
+            mention(previous);
+            comparison.append(document.createTextNode(" → "));
+            mention(0);
+          }
+          detail.append(comparison, document.createTextNode(" : "+why+" "));
+          const report = number === "report";
+          const link = el("a", report ? "Signes de report sur le site" : `Règle ${number} du site`);
+          link.href = report ? "#report" : "#regle-"+number;
+          detail.append(el("span", page ? `Modulo, p. ${page} · ` : "Convention DIV · "), link);
           notes.append(detail);
         });
         if (notes.children.length) feedback.append(notes);

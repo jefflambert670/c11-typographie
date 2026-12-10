@@ -7,8 +7,18 @@ from practice.lessons import LESSONS
 from practice.number_series import RULES as NUMBER_RULES, SERIES as NUMBER_SERIES
 from practice.abbreviation_series import RULES as ABBR_RULES, SERIES as ABBR_SERIES
 from practice.capital_series import RULES as CAP_RULES, SERIES as CAP_SERIES
+from practice.espacement_series import RULES as SPACE_RULES, SERIES as SPACE_SERIES
+from practice.coupure_series import RULES as CUT_RULES, SERIES as CUT_SERIES
+from practice.italic_series import RULES as ITAL_RULES, SERIES as ITAL_SERIES
+from practice.address_series import RULES as ADDR_RULES, SERIES as ADDR_SERIES
+
+EXTRA_SECTIONS = {"espacements", "coupures", "italiques", "adressage"}
 
 SERIES_BY_SECTION = {
+    "espacements": (SPACE_RULES, SPACE_SERIES, "Touche un passage pour choisir son espacement. Laisse en place les espaces qui conviennent."),
+    "coupures": (CUT_RULES, CUT_SERIES, "Touche un passage pour choisir où il change de ligne. Laisse en place les coupures qui conviennent."),
+    "italiques": (ITAL_RULES, ITAL_SERIES, "Touche un passage pour choisir son italique ou son romain. Laisse les graphies justes telles quelles."),
+    "adressage": (ADDR_RULES, ADDR_SERIES, "Touche une partie de l’adresse pour la modifier. Tiens compte du contexte : texte courant ou bloc postal."),
     "capitales": (CAP_RULES, CAP_SERIES, "Touche un mot ou un groupe de mots pour revoir ses capitales. Laisse les formes justes telles quelles."),
     "nombres": (NUMBER_RULES, NUMBER_SERIES, "Touche un nombre pour modifier sa graphie. Laisse les nombres justes tels quels."),
     "abreviations": (ABBR_RULES, ABBR_SERIES, "Touche une forme pour la modifier. Laisse les abréviations, sigles et symboles justes tels quels."),
@@ -37,7 +47,35 @@ def resolve_marks(lesson):
         result.append(dict(text=line, key=key, pos=position, why=why))
     return result
 
+def render_series(slug):
+    if slug not in SERIES_BY_SECTION:
+        return '', '', ''
+    rules, rows, instruction = SERIES_BY_SECTION[slug]
+    series_link = '<a href="#series">Séries de 10 phrases</a>'
+    series_data = json.dumps({'rules': rules, 'series': rows}, ensure_ascii=False).replace('<', '\\u003c')
+    script_version = '?v=4' if slug in EXTRA_SECTIONS else '?v=3' if slug == 'capitales' else ''
+    orientation = '<p>Séries 1 à 4 : les cas courants. Séries 5 à 8 : des cas plus variés, puis un mélange de règles.</p>' if slug == 'capitales' else ''
+    if slug == 'coupures':
+        orientation = '<p>Le repère ⏎ montre la fin de ligne dans l’épreuve. Il ne fait pas partie du texte imprimé.</p>'
+    series = f'''<section class="rp-section" id="series" aria-labelledby="series-title">
+<h3 id="series-title">Séries de 10 phrases</h3>
+<p>Relis dix phrases à la fois. Certaines sont déjà justes.</p>{orientation}
+<ol class="c11-instructions"><li>Choisis une série.</li><li>{instruction}</li><li>Vérifie la série. Le corrigé et les références apparaissent sous chaque phrase.</li></ol>
+<div class="rp-btns cs-lots" role="group" aria-label="Choisir une série"></div>
+<p class="cs-status" role="status" tabindex="-1"></p><div class="cs-host"></div>
+<noscript>Active JavaScript pour faire les séries.</noscript></section>
+<script type="application/json" id="series-data">{series_data}</script><script defer src="../assets/c11-series.js{script_version}"></script>'''
+    return series_link, series, f'<link rel="stylesheet" href="../assets/c11-series.css{script_version}">'
+
+
 def render_reference(slug, source):
+    if slug == 'italiques':
+        series_link, series, series_css = render_series(slug)
+        before, remainder = source.split('</head>', 1)
+        remainder = remainder.replace('<a href="#aller-plus-loin">Pour aller plus loin</a>', '<a href="#aller-plus-loin">Pour aller plus loin</a>'+series_link, 1)
+        remainder = remainder.replace('<noscript><p>Active JavaScript pour faire les exercices interactifs.', series+'<noscript><p>Active JavaScript pour faire les exercices interactifs.', 1)
+        css = f'<link rel="stylesheet" href="../assets/{PRACTICE_CSS}">'
+        return before+css+series_css+'</head>'+remainder
     if slug not in LESSONS:
         return source
     src = LESSONS[slug]
@@ -78,23 +116,9 @@ def render_reference(slug, source):
     # The scoped typography pass in build.py also normalizes the examples and feedback in this JSON.
     title2 = escape(src['middle_title'])
     additional = escape(src.get('proof_intro',''))
-    series_link = ''
-    series = ''
-    if slug in SERIES_BY_SECTION:
-        rules, rows, instruction = SERIES_BY_SECTION[slug]
-        series_link = '<a href="#series">Séries de 10 phrases</a>'
-        series_data = json.dumps({'rules': rules, 'series': rows}, ensure_ascii=False).replace('<', '\\u003c')
-        script_version = '?v=3' if slug == 'capitales' else ''
-        before = before.replace('</head>', f'<link rel="stylesheet" href="../assets/c11-series.css{script_version}"></head>', 1)
-        orientation = '<p>Séries 1 à 4 : les cas courants. Séries 5 à 8 : des cas plus variés, puis un mélange de règles.</p>' if slug == 'capitales' else ''
-        series = f'''<section class="rp-section" id="series" aria-labelledby="series-title">
-<h3 id="series-title">Séries de 10 phrases</h3>
-<p>Relis dix phrases à la fois. Certaines sont déjà justes.</p>{orientation}
-<ol class="c11-instructions"><li>Choisis une série.</li><li>{instruction}</li><li>Vérifie la série. Le corrigé et les références apparaissent sous chaque phrase.</li></ol>
-<div class="rp-btns cs-lots" role="group" aria-label="Choisir une série"></div>
-<p class="cs-status" role="status" tabindex="-1"></p><div class="cs-host"></div>
-<noscript>Active JavaScript pour faire les séries.</noscript></section>
-<script type="application/json" id="series-data">{series_data}</script><script defer src="../assets/c11-series.js{script_version}"></script>'''
+    series_link, series, series_css = render_series(slug)
+    if series_css:
+        before = before.replace('</head>', series_css+'</head>', 1)
     practice = f'''
 <div class="rp-workshop" aria-labelledby="exercices">
 <header class="rp-workshop-head">
