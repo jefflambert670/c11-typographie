@@ -1,0 +1,9 @@
+.cps-card{margin-bottom:1rem}
+.cps-options{margin-bottom:.65rem}
+.cps-paper{box-sizing:border-box;position:relative;max-inline-size:39ch;padding:.8rem;margin-bottom:.6rem;border:1px solid #b7c8d9;border-radius:.4rem;background:#fff;font:1.08rem/1.72 Georgia,"Times New Roman",serif}
+.cps-copy{white-space:pre-wrap;overflow-wrap:normal;margin:0;text-align:left}
+.cps-card[data-alignment="justify"] .cps-copy{text-align:justify;text-align-last:left}
+.cps-marks{position:absolute;inset:0;pointer-events:none}
+.cps-dot{position:absolute;transform:translate(-50%,-50%);color:#135182;line-height:1;font-weight:700}
+.cps-dot[data-double]{color:#9c2639;font-weight:900;font-size:1.3em}
+.cps-answer{margin:.6rem 0 0;padding:.55rem .7rem;border-inline-start:3px solid #164d80;background:#eef5fb}

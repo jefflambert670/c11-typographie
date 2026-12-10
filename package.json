@@ -4,7 +4,7 @@
   "private": true,
   "description": "Site pédagogique C11, typographie et correction d’épreuves",
   "scripts": {
-    "test": "node tests/portal.cjs && node tests/course.cjs && node tests/workshop.cjs && node tests/reference-proof.cjs && node tests/number-series.cjs && node tests/extra-series.cjs && node tests/margin-order.cjs"
+    "test": "node tests/portal.cjs && node tests/course.cjs && node tests/workshop.cjs && node tests/reference-proof.cjs && node tests/number-series.cjs && node tests/extra-series.cjs && node tests/paragraph-spacing.cjs && node tests/margin-order.cjs"
   },
   "devDependencies": {
     "playwright": "1.62.1"
