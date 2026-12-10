@@ -7,7 +7,7 @@ import re
 SOURCE = Path(__file__).resolve().parents[1]
 SPACES = {' ': 'space', '\u00a0': 'nbsp', '\u202f': 'fine', '\u2002': 'demi'}
 LABELS = {
-    'join': 'Joindre', 'space': 'Espace sécable', 'nbsp': 'Espace insécable',
+    'join': 'Joindre', 'close_up': 'Rapprocher sans joindre', 'space': 'Espace sécable', 'nbsp': 'Espace insécable',
     'fine': 'Espace fine insécable', 'demi': 'Espace demi-cadratin',
     'insert': 'Insérer un caractère ou du texte', 'delete': 'Enlever un caractère',
     'delete_word': 'Enlever un mot', 'replace_char': 'Changer un caractère',
@@ -16,7 +16,7 @@ LABELS = {
     'ital': 'Mettre en italique', 'roman': 'Mettre en romain',
     'prev': 'Sur la ligne précédente', 'next': 'Sur la ligne suivante',
 }
-ORDER = ['cap','lower','ital','roman','join','space','nbsp','fine','demi',
+ORDER = ['cap','lower','ital','roman','join','close_up','space','nbsp','fine','demi',
          'insert','delete','delete_word','replace_char','replace','prev','next']
 PAYLOAD = {'insert','replace_char','replace'}
 
@@ -93,7 +93,13 @@ def actions(part, slug):
             k = SPACES[new]
         elif not new:
             if old == ' ' and (before[a-1:a] == ' ' or before[b:b+1] == ' '):
-                k = 'delete'
+                begin, end = a, b
+                while begin > 0 and before[begin-1] == ' ':
+                    begin -= 1
+                while before[end:end+1] == ' ':
+                    end += 1
+                ops.append(target('close_up',begin,end))
+                continue
             elif old.isspace():
                 k = 'join'
             elif len(old)==1:
@@ -139,5 +145,10 @@ def bank():
         shapes=[s for s in page.lines+page.rects if 188<s['x0']<190 and 198<s['x1']<200 and 173<s['top']<174]
         assert len(shapes)==2
         demi=svg_from_shapes(shapes,'188 173 12 12','source-demi')
+        # First variant in the DIV sheet: the single lower arc, not the two arcs of « joindre ».
+        close_up=[s for s in page.curves if 495<s['x0']<497 and 507<s['x1']<508 and 336<s['top']<337]
+        assert len(close_up)==1
+        close_svg=svg_from_shapes(close_up,'495.3 335.6 12.8 6.4','source-close-up')
+    result['close_up']={'texte':close_svg,'marge':close_svg}
     result['demi']={'texte':original['space']['texte'],'marge':result['insert']['marge']+demi}
     return {k:{**result[k], 'label':LABELS[k], 'payload':k in PAYLOAD} for k in ORDER}

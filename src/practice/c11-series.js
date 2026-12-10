@@ -156,8 +156,8 @@
             const x=insertion?(n.a===n.b?r.left:r.left+r.width/2):underline?r.left:r.left+r.width/2;
             const em=parseFloat(getComputedStyle(line).fontSize);
             const w=insertion?em*.689:underline?Math.max(r.width,5):(kind==="prev"||kind==="next")?Math.max(r.width,15):kind==="join"?13:9;
-            const h=insertion?em*1.55:underline?kind==="cap"?7:kind==="ital"||kind==="roman"?3:10:kind==="join"?17:r.height+1;
-            const y=insertion?r.top-em*.10:underline?r.top+r.height-1:r.top;
+            const h=kind==="close_up"?8:insertion?em*1.55:underline?kind==="cap"?7:kind==="ital"||kind==="roman"?3:10:kind==="join"?17:r.height+1;
+            const y=kind==="close_up"?r.top+r.height-1:insertion?r.top-em*.10:underline?r.top+r.height-1:r.top;
             Object.assign(sign.style,{left:`${x-box.left-(underline?0:w/2)}px`,top:`${y-box.top}px`,width:`${w}px`,height:`${h}px`});layer.append(sign);
           }
         }
@@ -204,7 +204,7 @@
         if(mode==="delete")return individual;
         if(chars.has(mode))return visible;
         if(mode==="insert")return gaps;
-        if(mode==="join")return blanks;
+        if(mode==="join"||mode==="close_up")return blanks;
         if(spaces.has(mode))return [...blanks,...visible.filter(([a])=>/[-\u2011]/.test(text[a])),...gaps].sort((a,b)=>a[0]-b[0]||b[1]-a[1]);
         return words;
       }

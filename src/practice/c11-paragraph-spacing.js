@@ -7,13 +7,13 @@
     const paper = card.querySelector(".cps-paper");
     const copy = card.querySelector(".cps-copy");
     const marks = card.querySelector(".cps-marks");
-    const sign = card.querySelector("[data-delete-sign]");
-    const divMark = window.C11Signs.delete;
+    const sign = card.querySelector("[data-close-sign]");
+    const divMark = window.C11Signs.close_up;
     sign.insertAdjacentHTML("afterbegin", divMark.marge);
     sign.addEventListener("click",()=>{
       const active=sign.getAttribute("aria-pressed")!=="true";
       sign.setAttribute("aria-pressed",String(active));
-      status.textContent=active?"Signe choisi : enlever un caractère.":"Aucun signe sélectionné.";
+      status.textContent=active?"Signe choisi : rapprocher sans joindre.":"Aucun signe sélectionné.";
     });
     const check = card.querySelector("[data-check]");
     const toggle = card.querySelector("[data-show-spaces]");
@@ -54,7 +54,7 @@
     }
     function annotate(index) {
       if (index<0 || check.disabled) return;
-      if (sign.getAttribute("aria-pressed")!=="true"){status.textContent="Choisis d’abord le signe « Enlever un caractère ».";return;}
+      if (sign.getAttribute("aria-pressed")!=="true"){status.textContent="Choisis d’abord le signe « Rapprocher sans joindre ».";return;}
       if (selected.has(index)) selected.delete(index); else selected.add(index);
       status.textContent=total(selected.size)+".";
       paint();

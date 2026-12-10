@@ -55,12 +55,12 @@ def render_series(slug):
     rows = [[title,[{**row, 'parts':[{**part,'actions':actions(part,slug)}
                                      for part in row['parts']]} for row in items]] for title,items in rows]
     series_data = json.dumps({'rules': rules, 'series': rows, 'slug': slug}, ensure_ascii=False).replace('<', '\\u003c')
-    script_version = '?v=6'
+    script_version = '?v=7'
     orientation = '<p>Séries 1 à 4 : les cas courants. Séries 5 à 8 : des cas plus variés, puis un mélange de règles.</p>' if slug == 'capitales' else ''
     if slug == 'coupures':
         orientation = '<p>Le repère ⏎ montre la fin de ligne dans l’épreuve. Il ne fait pas partie du texte imprimé.</p>'
     shared = '' if slug == "espacements" else ('<script defer src="../assets/c11-annotation.js?v=1"></script>'
-        '<script defer src="../assets/c11-div-signs.js?v=1"></script>')
+        '<script defer src="../assets/c11-div-signs.js?v=2"></script>')
     series = f'''<section class="rp-section" id="series" aria-labelledby="series-title">
 <h3 id="series-title">Séries de 10 phrases</h3>
 <p>Relis dix phrases à la fois. Certaines sont déjà justes.</p>{orientation}
@@ -128,7 +128,7 @@ def render_reference(slug, source):
     comparison_link = ''
     comparison = ''
     if slug == 'espacements':
-        before = before.replace('</head>', '<link rel="stylesheet" href="../assets/c11-paragraph-spacing.css?v=3"></head>', 1)
+        before = before.replace('</head>', '<link rel="stylesheet" href="../assets/c11-paragraph-spacing.css?v=4"></head>', 1)
         comparison_link = '<a href="#espaces-justifies">Paragraphes justifiés</a>'
         comparison = render_paragraph_spacing()
     practice = f'''

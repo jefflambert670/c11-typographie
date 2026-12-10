@@ -106,6 +106,25 @@ const url=slug=>pathToFileURL(path.resolve(__dirname,'../docs',slug,'index.html'
      await card.getByRole('link',{name:'Règle 12 du site'}).click();
      await p.locator('#regle-12[open]').waitFor();
     }
+    if(section==='espacements'){
+     const card=root.locator('.cs-lines>li').nth(1), line=card.locator('.cs-sentence');
+     for(const sign of ['Joindre','Rapprocher sans joindre']){
+      await root.getByRole('button',{name:sign,exact:true}).click();
+      await line.scrollIntoViewIfNeeded();
+      const point=await line.evaluate(el=>{
+       const pos=el.textContent.indexOf('  ');
+       const r=C11Annotation.geometry(el,pos,pos+2).find(r=>r.width>1);
+       return {x:r.x+r.width/2,y:r.y+r.height/2};
+      });
+      await p.mouse.click(point.x,point.y);
+      await card.getByRole('button',{name:'Poser le signe'}).click();
+      await card.getByRole('button',{name:/Reporter le signe/}).click();
+      await root.getByRole('button',{name:'Vérifier la série'}).click();
+      const feedback=await card.locator('.cs-feedback').textContent();
+      assert.match(feedback, sign==='Joindre' ? /^À revoir.*0 sur 1/ : /^Bien corrigé.*analyses\. Les/);
+      if(sign==='Joindre')await card.getByRole('button',{name:'Retirer le signe 1',exact:true}).click();
+     }
+    }
     console.log(section,width,'OK');
    }
   }
