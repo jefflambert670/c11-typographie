@@ -86,9 +86,10 @@ def render_reference(slug, source):
         series_data = json.dumps({'rules': rules, 'series': rows}, ensure_ascii=False).replace('<', '\\u003c')
         script_version = '?v=3' if slug == 'capitales' else ''
         before = before.replace('</head>', f'<link rel="stylesheet" href="../assets/c11-series.css{script_version}"></head>', 1)
+        orientation = '<p>Séries 1 à 4 : les cas courants. Séries 5 à 8 : des cas plus variés, puis un mélange de règles.</p>' if slug == 'capitales' else ''
         series = f'''<section class="rp-section" id="series" aria-labelledby="series-title">
 <h3 id="series-title">Séries de 10 phrases</h3>
-<p>Relis dix phrases à la fois. Certaines sont déjà justes.</p>
+<p>Relis dix phrases à la fois. Certaines sont déjà justes.</p>{orientation}
 <ol class="c11-instructions"><li>Choisis une série.</li><li>{instruction}</li><li>Vérifie la série. Le corrigé et les références apparaissent sous chaque phrase.</li></ol>
 <div class="rp-btns cs-lots" role="group" aria-label="Choisir une série"></div>
 <p class="cs-status" role="status" tabindex="-1"></p><div class="cs-host"></div>

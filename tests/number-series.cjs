@@ -13,10 +13,10 @@ const path=require('node:path');
    await p.goto(pathToFileURL(path.resolve(__dirname,'../docs',section,'index.html')).href+'#series');
    const root=p.locator('#series'),status=root.locator('[role=status]');
    const data=await p.locator('#series-data').evaluate(e=>JSON.parse(e.textContent));
-   assert.equal(new Set(data.series.flatMap(([,rows])=>rows.map(row=>row.text))).size,40);
+   assert.equal(new Set(data.series.flatMap(([,rows])=>rows.map(row=>row.text))).size,section==='capitales'?80:40);
    const difficulty=data.series.map(([,rows])=>rows.flatMap(row=>row.parts).filter(part=>part.start!==0).length);
-   assert.ok(difficulty.every((v,i)=>i===0||v>difficulty[i-1]));
-   for(let i=0;i<4;i++){
+   assert.ok(difficulty.every((v,i)=>i%4===0||v>difficulty[i-1]));
+   for(let i=0;i<data.series.length;i++){
     await root.getByRole('button',{name:'Série '+(i+1),exact:true}).click();
     const cards=root.locator('.cs-lines > li');
     assert.equal(await cards.count(),10);
@@ -48,6 +48,13 @@ const path=require('node:path');
     assert.match(await status.textContent(),/^10 phrases justes sur 10/);
     assert.equal(await root.locator('.cs-feedback:visible').count(),10);
     assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+    if(section==='capitales'&&i===4){
+     const a=cards.first().getByRole('link',{name:'Règle 10 du site'}).first();
+     await a.click();
+     await p.locator('#regle-10[open] .rp-rule-body').waitFor({state:'visible',timeout:5000});
+     await p.locator('#regle-10 [data-rp-back]').click();
+     assert.equal(await p.locator('#detail').getAttribute('open'),null);
+    }
     if(section==='capitales'&&i===1){
      assert.equal(await root.locator('.cs-feedback em').first().textContent(),'Le ciel de Montréal');
      const name=cards.nth(3).locator('.cs-token-end');
@@ -60,6 +67,12 @@ const path=require('node:path');
     }
     if(section==='abreviations'&&i===1){
      assert.match(await cards.nth(2).locator('.cs-feedback').textContent(),/inc\.\?.*Modulo, p. 119/);
+    }
+   }
+   if(section==='capitales'){
+    for(let n=10;n<=16;n++){
+     assert.equal(await p.locator(`#memo-r${n} a[href="#regle-${n}"]`).count(),1);
+     assert.equal(await p.locator(`#regle-${n} .num-sources`).count(),1);
     }
    }
    console.log(section,width,'OK');

@@ -186,7 +186,14 @@ LESSONS = {
  'regle-6':['« Une Gaspésienne » désigne une personne. Dans « une artiste gaspésienne », le même mot décrit l’artiste.'],
  'regle-7':['Dans « la Journée mondiale du livre », Journée fait partie du nom. Dans « la journée sera longue », le mot conserve son sens ordinaire.'],
  'regle-8':['Dans « ÉPREUVE À RÉVISER », aucun accent ne disparaît quand on passe en capitales.'],
- 'regle-9':['Dans « le lac des Sables », lac dit le type de lieu; des Sables identifie le lac.']}},
+ 'regle-9':['Dans « le lac des Sables », lac dit le type de lieu; des Sables identifie le lac.'],
+ 'regle-10':['Dans un schéma, « la Lune orbite autour de la Terre » nomme deux astres. Dans « le jardin est au clair de lune », le mot lune reste en minuscule.'],
+ 'regle-11':['« La Renaissance » nomme une époque. « La renaissance du quartier » décrit une reprise, pas une période historique.'],
+ 'regle-12':['« La Cour supérieure rend sa décision » nomme une juridiction. « Un tribunal rend sa décision » ne donne pas son nom.'],
+ 'regle-13':['« La Médaille de la bravoure » nomme une distinction précise. « Une médaille d’or » indique le type de médaille.'],
+ 'regle-14':['Dans « la chapelle Sixtine », chapelle nomme le type de bâtiment. C’est Sixtine qui distingue cette chapelle.'],
+ 'regle-15':['« Un Riopelle figure au catalogue » parle d’une œuvre. « Du cheddar figure au menu » nomme un type de fromage.'],
+ 'regle-16':['Sous un portrait, compose le nom au complet tel qu’il est attesté : « Charles de Gaulle », pas « Charles De Gaulle ».']}},
 'adressage':{
  'base':[
  q('Dans un texte courant, que mets-tu après le numéro ?', ['25, rue des Érables','25 rue des Érables'],0,'Une virgule sépare le numéro d’immeuble de la voie.'),
