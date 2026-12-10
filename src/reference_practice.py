@@ -91,6 +91,6 @@ def render_reference(slug, source):
 <noscript><p>Active JavaScript pour faire les activités. Le mémo et ses détails restent accessibles.</p></noscript></div>
 <p class="num-top"><a href="#memo">Revenir au tableau mémo</a></p>
 <script type="application/json" id="rp-data">{config}</script>
-<script defer src="../assets/{PRACTICE_JS}"></script>
+<script defer src="../assets/{PRACTICE_JS}?v=2"></script>
 '''
     return before+details+practice+after

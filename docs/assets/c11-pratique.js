@@ -248,10 +248,14 @@
       n.setAttribute("aria-hidden", "true");
       n.innerHTML = signs[key].texte;
       const isReport = key === "prev" || key === "next";
-      const width = isReport ? Math.max(14, box.width + 7) : key === "cap" ? Math.max(12, box.width) : key === "lower" ? 13 : 18;
+      const isInsert = n.querySelector(".c11-insert-sign") !== null;
+      const em = isInsert ? parseFloat(getComputedStyle(m.body).fontSize) : 0;
+      const width = isInsert ? .689 * em : isReport ? Math.max(14, box.width + 7) : key === "cap" ? Math.max(12, box.width) : key === "lower" ? 13 : 18;
       const left = isReport ? box.x-3 : key === "cap" ? box.x : box.x + box.width / 2 - width / 2;
-      const h = isReport || key === "lower" ? box.height + 3 : key === "cap" ? 6 : 20;
-      const top = isReport || key === "lower" ? box.y-1 : key === "cap" ? box.y+box.height-1 : box.y+box.height-4;
+      const h = isInsert ? 1.55 * em : isReport || key === "lower" ? box.height + 3 : key === "cap" ? 6 : 20;
+      // The DIV insertion stroke starts near the top of its SVG, not at the baseline.
+      // Align that tip with the top of the adjacent letter, as in the demonstration.
+      const top = isInsert ? box.y - .10 * em : isReport || key === "lower" ? box.y-1 : key === "cap" ? box.y+box.height-1 : box.y+box.height-4;
       Object.assign(n.style,{left:`${left-base.left}px`,top:`${top-base.top}px`,width:`${width}px`,height:`${h}px`});
       m.body.append(n);
     }
