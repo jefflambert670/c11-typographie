@@ -8,7 +8,7 @@ const path=require('node:path');
  try {
   const p=await b.newPage(),errors=[];
   p.on('pageerror',e=>errors.push(e.message));
-  for(const section of ['nombres','abreviations']) for(const width of [320,1440]){
+  for(const section of ['nombres','abreviations','capitales']) for(const width of [320,1440]){
    await p.setViewportSize({width,height:920});
    await p.goto(pathToFileURL(path.resolve(__dirname,'../docs',section,'index.html')).href+'#series');
    const root=p.locator('#series'),status=root.locator('[role=status]');
@@ -26,7 +26,7 @@ const path=require('node:path');
      await root.getByRole('button',{name:'Vérifier la série'}).click();
      assert.match(await status.textContent(),new RegExp('^'+clean+' phrases justes'));
      const note=cards.first().locator('.cs-feedback li');
-     const [pattern,rule]=section==='nombres'?[/2 012 → 2012.*Modulo, p. 258/,12]:[/fig → fig\..*Modulo, p. 118/,1];
+     const [pattern,rule]={nombres:[/2 012 → 2012.*Modulo, p. 258/,12],abreviations:[/fig → fig\..*Modulo, p. 118/,1],capitales:[/Vendredi → vendredi.*Modulo, p. 250-251/,3]}[section];
      assert.match(await note.textContent(),pattern);
      await note.getByRole('link',{name:`Règle ${rule} du site`}).click();
      await p.locator(`#regle-${rule}[open] .rp-rule-body`).waitFor({state:'visible',timeout:5000});
@@ -48,6 +48,9 @@ const path=require('node:path');
     assert.match(await status.textContent(),/^10 phrases justes sur 10/);
     assert.equal(await root.locator('.cs-feedback:visible').count(),10);
     assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+    if(section==='capitales'&&i===1){
+     assert.equal(await root.locator('.cs-feedback em').first().textContent(),'Le ciel de Montréal');
+    }
     if(section==='abreviations'&&i===1){
      assert.match(await cards.nth(2).locator('.cs-feedback').textContent(),/inc\.\?.*Modulo, p. 119/);
     }

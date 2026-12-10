@@ -18,6 +18,9 @@
     b.addEventListener("click", action);
     return b;
   }
+  function form(part, choice, emphatic = false) {
+    return el(part.italic ? "em" : emphatic ? "strong" : "span", part.choices[choice]);
+  }
   function sentence(dest, row, part) {
     row.text.split(/(\{\d+\})/).forEach((fragment, i) => {
       dest.append(i % 2 ? part(Number(fragment.slice(1, -1))) : document.createTextNode(fragment));
@@ -41,7 +44,7 @@
       const feedback = el("div", undefined, "cs-feedback");
       feedback.hidden = true;
       sentence(line, row, p => {
-        const b = button(row.parts[p].choices[state[p]], () => {
+        const b = button("", () => {
           const prev = open;
           fields.forEach(e => e.setAttribute("aria-expanded", "false"));
           if (prev === p) { options.hidden = true; open = -1; return; }
@@ -53,18 +56,20 @@
           for (const k of choice) {
             const c = button(part.choices[k], () => {
               state[p] = k;
-              b.textContent = part.choices[k];
+              b.replaceChildren(form(part,k));
               b.setAttribute("aria-expanded","false");
               options.hidden = true;
               open = -1;
               b.focus({preventScroll:true});
             });
+            if (part.italic) c.replaceChildren(form(part,k));
             c.setAttribute("aria-pressed", String(state[p] === k));
             options.append(c);
           }
           options.hidden = false;
           options.querySelector("button").focus({preventScroll:true});
         });
+        b.append(form(row.parts[p],state[p]));
         b.classList.add("cs-token");
         b.setAttribute("aria-expanded","false");
         fields.push(b);
@@ -94,7 +99,7 @@
         options.hidden = true;
         const label = el("strong", result ? initiallyWrong ? "Bien corrigé." : "Bien vu : rien à changer." : "À revoir.");
         const fixed = el("p");
-        sentence(fixed, row, pos => el(row.parts[pos].start === 1 || state[pos] !== 0 ? "strong" : "span", row.parts[pos].choices[0]));
+        sentence(fixed, row, pos => form(row.parts[pos], 0, row.parts[pos].start === 1 || state[pos] !== 0));
         feedback.replaceChildren(label, fixed);
         const notes = el("ul");
         row.parts.forEach((part,pos) => {

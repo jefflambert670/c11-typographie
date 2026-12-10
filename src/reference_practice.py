@@ -6,8 +6,10 @@ import re
 from practice.lessons import LESSONS
 from practice.number_series import RULES as NUMBER_RULES, SERIES as NUMBER_SERIES
 from practice.abbreviation_series import RULES as ABBR_RULES, SERIES as ABBR_SERIES
+from practice.capital_series import RULES as CAP_RULES, SERIES as CAP_SERIES
 
 SERIES_BY_SECTION = {
+    "capitales": (CAP_RULES, CAP_SERIES, "Touche un mot ou un groupe de mots pour revoir ses capitales. Laisse les formes justes telles quelles."),
     "nombres": (NUMBER_RULES, NUMBER_SERIES, "Touche un nombre pour modifier sa graphie. Laisse les nombres justes tels quels."),
     "abreviations": (ABBR_RULES, ABBR_SERIES, "Touche une forme pour la modifier. Laisse les abréviations, sigles et symboles justes tels quels."),
 }
@@ -82,7 +84,8 @@ def render_reference(slug, source):
         rules, rows, instruction = SERIES_BY_SECTION[slug]
         series_link = '<a href="#series">Séries de 10 phrases</a>'
         series_data = json.dumps({'rules': rules, 'series': rows}, ensure_ascii=False).replace('<', '\\u003c')
-        before = before.replace('</head>', '<link rel="stylesheet" href="../assets/c11-series.css"></head>', 1)
+        script_version = '?v=2' if slug == 'capitales' else ''
+        before = before.replace('</head>', f'<link rel="stylesheet" href="../assets/c11-series.css{script_version}"></head>', 1)
         series = f'''<section class="rp-section" id="series" aria-labelledby="series-title">
 <h3 id="series-title">Séries de 10 phrases</h3>
 <p>Relis dix phrases à la fois. Certaines sont déjà justes.</p>
@@ -90,7 +93,7 @@ def render_reference(slug, source):
 <div class="rp-btns cs-lots" role="group" aria-label="Choisir une série"></div>
 <p class="cs-status" role="status" tabindex="-1"></p><div class="cs-host"></div>
 <noscript>Active JavaScript pour faire les séries.</noscript></section>
-<script type="application/json" id="series-data">{series_data}</script><script defer src="../assets/c11-series.js"></script>'''
+<script type="application/json" id="series-data">{series_data}</script><script defer src="../assets/c11-series.js{script_version}"></script>'''
     practice = f'''
 <div class="rp-workshop" aria-labelledby="exercices">
 <header class="rp-workshop-head">

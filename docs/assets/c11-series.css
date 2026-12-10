@@ -1,6 +1,6 @@
 .cs-lots{margin-block:1rem}.cs-host h4{scroll-margin-top:5rem}
 .cs-lines{padding-inline-start:1.55rem}.cs-lines>li{padding:.65rem .4rem;border-bottom:1px solid #cbd5df}
-.cs-sentence{margin:0;line-height:1.85}.cs-token.rp-btn{display:inline-block;padding:.06rem .33rem;margin-block:.12rem;min-height:32px;white-space:nowrap;font:inherit;font-weight:600}
+.cs-sentence{margin:0;line-height:1.85}.cs-token.rp-btn{display:inline-block;padding:.06rem .33rem;margin-block:.12rem;min-height:32px;max-inline-size:100%;white-space:normal;font:inherit;font-weight:600}
 .cs-options{min-inline-size:0;margin:.45rem 0;padding:.55rem .65rem;border:1px solid #aabbd0;border-radius:.45rem}.cs-options .rp-btn{margin:.16rem .3rem .16rem 0;max-width:100%}
 .cs-feedback{margin-top:.5rem;background:#edf4f9;border-inline-start:3px solid #164d80;border-radius:.3rem;padding:.55rem .75rem}
 .cs-feedback p{margin:.15rem 0}.cs-feedback ul{margin:.3rem 0;padding-inline-start:1.2rem}.cs-feedback li+li{margin-top:.35rem}
