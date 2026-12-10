@@ -1,0 +1,128 @@
+(() => {
+  "use strict";
+  const root = document.getElementById("series");
+  const data = JSON.parse(document.getElementById("series-data").textContent);
+  const host = root.querySelector(".cs-host");
+  const status = root.querySelector(".cs-status");
+  const controls = root.querySelector(".cs-lots");
+  let index = 0;
+  const el = (tag, text, cls) => {
+    const node = document.createElement(tag);
+    if (text !== undefined) node.textContent = text;
+    if (cls) node.className = cls;
+    return node;
+  };
+  function button(label, action) {
+    const b = el("button", label, "rp-btn");
+    b.type = "button";
+    b.addEventListener("click", action);
+    return b;
+  }
+  function sentence(dest, row, part) {
+    row.text.split(/(\{\d+\})/).forEach((fragment, i) => {
+      dest.append(i % 2 ? part(Number(fragment.slice(1, -1))) : document.createTextNode(fragment));
+    });
+  }
+  function openLot(i, focus = true) {
+    index = i;
+    const [title, rows] = data.series[i];
+    [...controls.children].forEach((b,j) => b.setAttribute("aria-pressed", String(j === i)));
+    const heading = el("h4", `Série ${i+1} · ${title}`);
+    heading.tabIndex = -1;
+    const list = el("ol", undefined, "cs-lines");
+    const states = rows.map((row, rowIndex) => {
+      const state = row.parts.map(p => p.start);
+      const item = el("li");
+      const line = el("p", undefined, "cs-sentence");
+      const options = el("fieldset", undefined, "cs-options");
+      options.hidden = true;
+      let open = -1;
+      const fields = [];
+      const feedback = el("div", undefined, "cs-feedback");
+      feedback.hidden = true;
+      sentence(line, row, p => {
+        const b = button(row.parts[p].choices[state[p]], () => {
+          const prev = open;
+          fields.forEach(e => e.setAttribute("aria-expanded", "false"));
+          if (prev === p) { options.hidden = true; open = -1; return; }
+          open = p;
+          b.setAttribute("aria-expanded", "true");
+          options.replaceChildren(el("legend", `Choisis la graphie pour « ${b.textContent} ».`));
+          const part = row.parts[p];
+          const choice = (rowIndex+p+i)%2 ? [0,1] : [1,0];
+          for (const k of choice) {
+            const c = button(part.choices[k], () => {
+              state[p] = k;
+              b.textContent = part.choices[k];
+              b.setAttribute("aria-expanded","false");
+              options.hidden = true;
+              open = -1;
+              b.focus({preventScroll:true});
+            });
+            c.setAttribute("aria-pressed", String(state[p] === k));
+            options.append(c);
+          }
+          options.hidden = false;
+          options.querySelector("button").focus({preventScroll:true});
+        });
+        b.classList.add("cs-token");
+        b.setAttribute("aria-expanded","false");
+        fields.push(b);
+        return b;
+      });
+      options.addEventListener("keydown", e => {
+        if (e.key !== "Escape" || open < 0) return;
+        e.preventDefault();
+        const b = fields[open];
+        options.hidden = true;
+        b.setAttribute("aria-expanded","false");
+        open = -1;
+        b.focus({preventScroll:true});
+      });
+      item.append(line, options, feedback);
+      list.append(item);
+      return {state, fields, options, feedback};
+    });
+    const check = button("Vérifier la série", () => {
+      let correct = 0;
+      rows.forEach((row,n) => {
+        const {state, fields, options, feedback} = states[n];
+        const result = state.every(v => v === 0);
+        const initiallyWrong = row.parts.some(p => p.start === 1);
+        if (result) correct++;
+        fields.forEach(b => { b.disabled = true; b.setAttribute("aria-expanded","false"); });
+        options.hidden = true;
+        const label = el("strong", result ? initiallyWrong ? "Bien corrigé." : "Bien vu : rien à changer." : "À revoir.");
+        const fixed = el("p");
+        sentence(fixed, row, pos => el(row.parts[pos].start === 1 || state[pos] !== 0 ? "strong" : "span", row.parts[pos].choices[0]));
+        feedback.replaceChildren(label, fixed);
+        const notes = el("ul");
+        row.parts.forEach((part,pos) => {
+          if (part.start === 0 && state[pos] === 0) return;
+          const [number, page, why] = data.rules[part.rule];
+          const detail = el("li");
+          const label = state[pos] === 0 ? "Bien corrigé" : "À revoir";
+          const previous = part.choices[state[pos] === 0 ? part.start : state[pos]];
+          detail.append(el("strong", `${label} · ${previous} → ${part.choices[0]}`), document.createTextNode(" : "+why+" "));
+          const link = el("a", `Règle ${number} du site`);
+          link.href = "#regle-"+number;
+          detail.append(el("span", `Modulo, p. ${page} · `), link);
+          notes.append(detail);
+        });
+        if (notes.children.length) feedback.append(notes);
+        feedback.hidden = false;
+      });
+      status.textContent = `${correct} phrases justes sur 10. Le corrigé se trouve sous chaque phrase.`;
+      check.disabled = true;
+      status.focus({preventScroll:false});
+    });
+    const actions = el("div",undefined,"rp-btns cs-actions");
+    actions.append(check,button("Recommencer cette série", () => openLot(index)));
+    if (i+1 < data.series.length) actions.append(button("Série suivante", () => openLot(index+1)));
+    status.textContent = "";
+    host.replaceChildren(heading, list, actions);
+    if (focus) heading.focus();
+  }
+  data.series.forEach((_,j) => controls.append(button(`Série ${j+1}`, () => openLot(j))));
+  openLot(0, false);
+})();

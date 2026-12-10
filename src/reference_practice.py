@@ -4,6 +4,7 @@ import json
 from pathlib import Path
 import re
 from practice.lessons import LESSONS
+from practice.number_series import RULES as SERIES_RULES, SERIES as NUMBER_SERIES
 
 MARKS = {'space': 'Ajouter une espace sécable', 'nbsp': 'Ajouter une espace insécable',
          'fine': 'Ajouter une espace fine', 'join': 'Joindre', 'cap': 'Mettre en capitale',
@@ -69,13 +70,27 @@ def render_reference(slug, source):
     # The scoped typography pass in build.py also normalizes the examples and feedback in this JSON.
     title2 = escape(src['middle_title'])
     additional = escape(src.get('proof_intro',''))
+    series_link = ''
+    series = ''
+    if slug == 'nombres':
+        series_link = '<a href="#series">Séries de 10 phrases</a>'
+        series_data = json.dumps({'rules': SERIES_RULES, 'series': NUMBER_SERIES}, ensure_ascii=False).replace('<', '\\u003c')
+        before = before.replace('</head>', '<link rel="stylesheet" href="../assets/c11-series.css"></head>', 1)
+        series = f'''<section class="rp-section" id="series" aria-labelledby="series-title">
+<h3 id="series-title">Séries de 10 phrases</h3>
+<p>Relis dix phrases à la fois. Certaines sont déjà justes.</p>
+<ol class="c11-instructions"><li>Choisis une série.</li><li>Touche un nombre pour modifier sa graphie. Laisse les nombres justes tels quels.</li><li>Vérifie la série. Le corrigé et les références apparaissent sous chaque phrase.</li></ol>
+<div class="rp-btns cs-lots" role="group" aria-label="Choisir une série"></div>
+<p class="cs-status" role="status" tabindex="-1"></p><div class="cs-host"></div>
+<noscript>Active JavaScript pour faire les séries.</noscript></section>
+<script type="application/json" id="series-data">{series_data}</script><script defer src="../assets/c11-series.js"></script>'''
     practice = f'''
 <div class="rp-workshop" aria-labelledby="exercices">
 <header class="rp-workshop-head">
 <p class="rp-kicker">Pratique · C11</p>
 <h2 id="exercices">Exercices</h2>
 <p>Commence par les cas simples, puis essaie l’épreuve sans indices.</p>
-<nav aria-label="Accès rapide aux exercices"><a href="#pratique">L’essentiel</a><a href="#signes">Épreuve sans indices</a><a href="#aller-plus-loin">Pour aller plus loin</a></nav>
+<nav aria-label="Accès rapide aux exercices"><a href="#pratique">L’essentiel</a><a href="#signes">Épreuve sans indices</a><a href="#aller-plus-loin">Pour aller plus loin</a>{series_link}</nav>
 </header>
 <section class="rp-section" id="pratique" aria-labelledby="rp-essential"><h3 id="rp-essential">L’essentiel</h3>
 <div class="rp-card"><h4>1. Choisis la bonne réponse</h4><ol class="c11-instructions"><li>Choisis une réponse.</li><li>Lis l’explication.</li><li>Touche « Exemple suivant ».</li></ol><div id="rp-base"></div></div>
@@ -88,7 +103,7 @@ def render_reference(slug, source):
 <div id="rp-proof"></div><p class="num-sources"><a href="../correction-epreuves/">Revoir la méthode et les signes DIV</a></p></section>
 <section class="rp-section" id="aller-plus-loin" aria-labelledby="rp-advanced-title"><h3 id="rp-advanced-title">Pour aller plus loin</h3>
 <div class="rp-card"><h4>Décide dans un contexte de travail</h4><ol class="c11-instructions"><li>Lis la situation.</li><li>Compare les options et choisis ta réponse.</li><li>Lis l’explication avant de passer à la suite.</li></ol><div id="rp-advanced"></div></div></section>
-<noscript><p>Active JavaScript pour faire les activités. Le mémo et ses détails restent accessibles.</p></noscript></div>
+{series}<noscript><p>Active JavaScript pour faire les activités. Le mémo et ses détails restent accessibles.</p></noscript></div>
 <p class="num-top"><a href="#memo">Revenir au tableau mémo</a></p>
 <script type="application/json" id="rp-data">{config}</script>
 <script defer src="../assets/{PRACTICE_JS}?v=2"></script>
