@@ -109,7 +109,9 @@ LESSONS = {
  q('Quelle abréviation de page est correcte ?', ['p. 7','p 7'],0,'Le point indique que la fin du mot a été retranchée.'),
  q('Quel symbole est correct dans une étiquette ?', ['5 kgs','5 kg.','5 kg'],2,'Sur cette étiquette, le symbole kg ne prend ni point ni s.'),
  q('Quel titre convient devant le nom de maître Lavoie ?', ['Mᵉ Lavoie','Mᵉ. Lavoie'],0,'Le e final de maître est conservé : pas de point abréviatif.'),
- q('Quelle forme du sigle est juste ?', ['Pme','PME'],1,'Dans cet exemple, on écrit les initiales en capitales.')],
+ q('Quelle forme du sigle est juste ?', ['Pme','PME'],1,'Dans cet exemple, on écrit les initiales en capitales.'),
+ q('Dans l’aide-mémoire, quelle forme abrégée convient pour « figure » ?', ['fig','fig.'],1,'Il manque la fin du mot. Le point marque cette coupure.'),
+ q('Quel repère vas-tu écrire sur le plan de salle ?', ['Sortie nᵒ. 4','Sortie nᵒ 4'],1,'Le o de numéro est une lettre en exposant. Elle reste à la fin de l’abréviation, donc pas de point.')],
  'middle_title':'Associe la forme à son sens',
  'middle':pair(['Page','Minute','Petite et moyenne entreprise'],[
   ['p.',0,'p. abrège page ou pages, selon le contexte.'],
@@ -117,18 +119,24 @@ LESSONS = {
   ['PME',2,'PME est formé des initiales du nom.']]),
  'advanced':[
  q('Tu renvoies à deux pages. Quelle forme retient le cours ?', ['Voir p. 8 et 9.','Voir pp. 8 et 9.'],0,'La même abréviation p. sert pour une page ou plusieurs.'),
- q('Quelle phrase est correcte ?', ['Le test dure 15 min.','Le test dure 15 mins.'],0,'Le point ferme la phrase. Le symbole ne change pas au pluriel.')],
+ q('Quelle phrase est correcte ?', ['Le test dure 15 min.','Le test dure 15 mins.'],0,'Le point ferme la phrase. Le symbole ne change pas au pluriel.'),
+ q('Le dépliant renvoie aux kiosques 4 et 5. Quel repère est bien composé ?', ['Kiosques nᵒˢ 4 et 5','Kiosques #4 et #5'],0,'Pour numéros, écris le o et le s en exposant, sans point et sans croisillon.'),
+ q('Le cartel indique l’angle du support, puis la température de la salle. Quelle ligne est juste ?', ['45 ° et 18°C','45° et 18 °C'],1,'Pour l’angle, ° se colle au nombre. Pour la température, °C reste en bloc et une espace insécable le lie au nombre.'),
+ q('La notice d’un appareil indique sa tension. Quelle forme correspond au symbole du volt ?', ['230 v','230 V'],1,'La casse fait partie du symbole. Le volt s’écrit V, mais seconde s’écrit s.'),
+ q('La consigne se termine par une liste de matériaux. Quelle fin est bien ponctuée ?', ['du carton, du vinyle, etc…','du carton, du vinyle, etc.'],1,'Une virgule précède etc. Son point ferme déjà la phrase; pas de points de suspension.')],
  'proof':[
  row('Voir p.7 pour le détail.','nbsp','p.|7','Lie p. au numéro de page avec une insécable.'),
- row('Le bac supporte 6kg.','nbsp','6|kg','Lie 6 et kg avec une insécable.'),
+ row('Le socle de l’exposition supporte une sculpture de 6kg.','nbsp','6|kg','Lie 6 et kg avec une insécable.'),
+ row('La plaque indique une alimentation de 24 v.','cap','v','Le symbole du volt est une capitale : V.'),
  row('Le tableau aide les pME.','cap','pME','Mets la première lettre en capitale pour obtenir PME.'),
- row('La séance dure 30 min.',why='Le symbole reste invariable. Le point ferme la phrase.')],
+ row('La séance dure 30 min.',why='Le symbole reste invariable. Le point ferme la phrase.'),
+ row('Le projecteur est incliné à 45° vers la scène.',why='Pour un angle, le symbole ° se colle au nombre.')],
  'detail':{
- 'regle-1':['Dans p., le point marque la partie retranchée. Dans Mᵉ, le e termine encore l’abréviation, donc on n’ajoute pas de point.'],
+ 'regle-1':['Dans « p. ex. », une espace insécable garde les deux parties ensemble. Si la place ne manque pas dans une phrase, écris « par exemple » au long.'],
  'regle-2':['M. Roy signifie Monsieur Roy; Mᵉ Roy signifie Maître Roy. Dans les deux cas, le titre reste lié au nom.'],
- 'regle-3':['Dans « p. 8 et 9 », un seul p. suffit même quand deux pages sont mentionnées.'],
+ 'regle-3':['Compare « plan nᵒ 6 » et « plans nᵒˢ 6 et 7 ». L’abréviation change de forme au pluriel, contrairement à p. dans « p. 18 et 19 ».'],
  'regle-4':['Dans « Du papier, des règles, etc. », le point de etc. sert aussi de point final : ne le double pas.'],
- 'regle-5':['Le P, le M et le E de PME renvoient aux mots de « petite et moyenne entreprise » : on n’ajoute pas de s au sigle dans « les PME ».'],
+ 'regle-5':['Compare GPS, lu lettre par lettre, et REER, qui se prononce comme un mot. Les deux sont des sigles, mais seul REER est aussi un acronyme.'],
  'regle-6':['Dans « Le test dure 15 min. », le point ferme la phrase. Sur une étiquette qui ne contient que « 15 min », il n’y a pas de point.']}},
 'capitales':{
  'base':[
