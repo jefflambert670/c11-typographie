@@ -26,15 +26,21 @@ def render_paragraph_spacing():
 <div class="rp-btns cps-options" role="group" aria-label="Alignement du paragraphe">
 <button type="button" class="rp-btn" data-align="left" aria-pressed="{left}">Aligné à gauche</button>
 <button type="button" class="rp-btn" data-align="justify" aria-pressed="{right}">Justifié</button></div>
-<div class="cps-paper"><p class="cps-copy">{escape(sample)}</p><div class="cps-marks" aria-hidden="true"></div></div>
-<button type="button" class="rp-btn" data-show-spaces aria-pressed="false" aria-controls="cps-answer-{i}">Afficher les espaces</button>
+<div class="cps-paper"><p class="cps-copy" tabindex="0" aria-describedby="cps-keyboard">{escape(sample)}</p><div class="cps-marks" aria-hidden="true"></div></div>
+<div class="rp-btns">
+<button type="button" class="rp-btn" data-check>Vérifier mes marques</button>
+<button type="button" class="rp-btn" data-show-spaces aria-pressed="false" hidden>Afficher les espaces</button>
+<button type="button" class="rp-btn" data-reset>Recommencer</button>
+</div>
+<p class="cps-status" role="status"></p>
 <p class="cps-answer" id="cps-answer-{i}" hidden>{escape(answer)}</p></article>''')
     return f'''<section class="rp-section cps" id="espaces-justifies" aria-labelledby="cps-title">
 <h3 id="cps-title">Repérer les doubles espaces dans un paragraphe</h3>
 <p>La justification élargit les blancs pour aligner les deux bords du texte. Deux lignes peuvent donc avoir des espaces de largeurs différentes sans qu’il y ait de faute.</p>
-<ol class="c11-instructions"><li>Compare les blancs entre les mots <strong>sur une même ligne</strong>, pas d’une ligne à l’autre.</li><li>Bascule entre les deux alignements. Le texte ne change pas. Certains paragraphes n’ont pas de double espace.</li><li>Affiche les espaces pour vérifier : un point par espace. Deux points côte à côte signalent deux espaces sécables.</li></ol>
+<ol class="c11-instructions"><li>Compare les blancs entre les mots <strong>sur une même ligne</strong>, pas d’une ligne à l’autre.</li><li>Touche chaque blanc où tu soupçonnes une double espace. Touche-le de nouveau pour retirer ta marque. Certains paragraphes sont déjà justes.</li><li>Vérifie tes marques. Tu peux ensuite afficher les espaces : un point par espace sécable.</li></ol>
+<details id="cps-keyboard"><summary>Au clavier</summary><p>Sur le paragraphe, déplace-toi d’un blanc à l’autre avec les flèches. Appuie sur Entrée pour poser ou retirer une marque.</p></details>
 {''.join(cards)}
 <p>Dans InDesign, utilise <strong>Texte &gt; Afficher les caractères masqués</strong> pour confirmer. Un blanc qui paraît large ne suffit pas à prouver qu’une espace a été tapée en trop.</p>
 <p class="num-sources">Modulo, p.&nbsp;91-93 et 234 · <a href="https://helpx.adobe.com/fr/indesign/desktop/language-and-proofing/glyphs-characters-and-expressions/view-or-show-hidden-characters.html">Adobe : afficher les caractères masqués</a></p>
 <noscript><p>Active JavaScript pour changer l’alignement et afficher les espaces.</p></noscript>
-</section><script defer src="../assets/c11-paragraph-spacing.js"></script>'''
+</section><script defer src="../assets/c11-annotation.js?v=1"></script><script defer src="../assets/c11-paragraph-spacing.js?v=2"></script>'''

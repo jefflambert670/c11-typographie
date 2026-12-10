@@ -13,16 +13,14 @@ from practice.coupure_series import RULES as CUT_RULES, SERIES as CUT_SERIES
 from practice.italic_series import RULES as ITAL_RULES, SERIES as ITAL_SERIES
 from practice.address_series import RULES as ADDR_RULES, SERIES as ADDR_SERIES
 
-EXTRA_SECTIONS = {"espacements", "coupures", "italiques", "adressage"}
-
 SERIES_BY_SECTION = {
-    "espacements": (SPACE_RULES, SPACE_SERIES, "Touche un passage pour choisir son espacement. Laisse en place les espaces qui conviennent."),
-    "coupures": (CUT_RULES, CUT_SERIES, "Touche un passage pour choisir où il change de ligne. Laisse en place les coupures qui conviennent."),
-    "italiques": (ITAL_RULES, ITAL_SERIES, "Touche un passage pour choisir son italique ou son romain. Laisse les graphies justes telles quelles."),
-    "adressage": (ADDR_RULES, ADDR_SERIES, "Touche une partie de l’adresse pour la modifier. Tiens compte du contexte : texte courant ou bloc postal."),
-    "capitales": (CAP_RULES, CAP_SERIES, "Touche un mot ou un groupe de mots pour revoir ses capitales. Laisse les formes justes telles quelles."),
-    "nombres": (NUMBER_RULES, NUMBER_SERIES, "Touche un nombre pour modifier sa graphie. Laisse les nombres justes tels quels."),
-    "abreviations": (ABBR_RULES, ABBR_SERIES, "Touche une forme pour la modifier. Laisse les abréviations, sigles et symboles justes tels quels."),
+    "espacements": (SPACE_RULES, SPACE_SERIES),
+    "coupures": (CUT_RULES, CUT_SERIES),
+    "italiques": (ITAL_RULES, ITAL_SERIES),
+    "adressage": (ADDR_RULES, ADDR_SERIES),
+    "capitales": (CAP_RULES, CAP_SERIES),
+    "nombres": (NUMBER_RULES, NUMBER_SERIES),
+    "abreviations": (ABBR_RULES, ABBR_SERIES),
 }
 
 MARKS = {'space': 'Ajouter une espace sécable', 'nbsp': 'Ajouter une espace insécable',
@@ -51,21 +49,25 @@ def resolve_marks(lesson):
 def render_series(slug):
     if slug not in SERIES_BY_SECTION:
         return '', '', ''
-    rules, rows, instruction = SERIES_BY_SECTION[slug]
+    rules, rows = SERIES_BY_SECTION[slug]
     series_link = '<a href="#series">Séries de 10 phrases</a>'
-    series_data = json.dumps({'rules': rules, 'series': rows}, ensure_ascii=False).replace('<', '\\u003c')
-    script_version = '?v=4' if slug in EXTRA_SECTIONS else '?v=3' if slug == 'capitales' else ''
+    series_data = json.dumps({'rules': rules, 'series': rows, 'slug': slug}, ensure_ascii=False).replace('<', '\\u003c')
+    script_version = '?v=5'
     orientation = '<p>Séries 1 à 4 : les cas courants. Séries 5 à 8 : des cas plus variés, puis un mélange de règles.</p>' if slug == 'capitales' else ''
     if slug == 'coupures':
         orientation = '<p>Le repère ⏎ montre la fin de ligne dans l’épreuve. Il ne fait pas partie du texte imprimé.</p>'
+    action = ('Choisis romain ou italique pour le passage sélectionné.' if slug == 'italiques' else
+              'Saisis la correction, puis touche « Annoter ».')
+    shared = '' if slug == "espacements" else '<script defer src="../assets/c11-annotation.js?v=1"></script>'
     series = f'''<section class="rp-section" id="series" aria-labelledby="series-title">
 <h3 id="series-title">Séries de 10 phrases</h3>
 <p>Relis dix phrases à la fois. Certaines sont déjà justes.</p>{orientation}
-<ol class="c11-instructions"><li>Choisis une série.</li><li>{instruction}</li><li>Vérifie la série. Le corrigé et les références apparaissent sous chaque phrase.</li></ol>
+<ol class="c11-instructions"><li>Choisis une série.</li><li>Trouve l’erreur, puis touche le passage. Pour plusieurs mots, sélectionne-les ou utilise « Étendre la sélection ».</li><li>{action}</li><li>Vérifie la série. Le corrigé et les références apparaissent sous chaque phrase.</li></ol>
+<details id="cs-keys"><summary>Au clavier</summary><p>Sur une phrase, utilise les flèches pour parcourir le texte (Maj pour étendre la sélection), puis Entrée pour passer aux commandes.</p></details>
 <div class="rp-btns cs-lots" role="group" aria-label="Choisir une série"></div>
 <p class="cs-status" role="status" tabindex="-1"></p><div class="cs-host"></div>
 <noscript>Active JavaScript pour faire les séries.</noscript></section>
-<script type="application/json" id="series-data">{series_data}</script><script defer src="../assets/c11-series.js{script_version}"></script>'''
+<script type="application/json" id="series-data">{series_data}</script>{shared}<script defer src="../assets/c11-series.js{script_version}"></script>'''
     return series_link, series, f'<link rel="stylesheet" href="../assets/c11-series.css{script_version}">'
 
 
@@ -123,7 +125,7 @@ def render_reference(slug, source):
     comparison_link = ''
     comparison = ''
     if slug == 'espacements':
-        before = before.replace('</head>', '<link rel="stylesheet" href="../assets/c11-paragraph-spacing.css"></head>', 1)
+        before = before.replace('</head>', '<link rel="stylesheet" href="../assets/c11-paragraph-spacing.css?v=2"></head>', 1)
         comparison_link = '<a href="#espaces-justifies">Paragraphes justifiés</a>'
         comparison = render_paragraph_spacing()
     practice = f'''

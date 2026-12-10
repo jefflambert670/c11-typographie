@@ -1,11 +1,14 @@
 (() => {
   "use strict";
   const root = document.getElementById("series");
+  if (!root) return;
   const data = JSON.parse(document.getElementById("series-data").textContent);
+  const {nearest, overlay, geometry} = window.C11Annotation;
   const host = root.querySelector(".cs-host");
   const status = root.querySelector(".cs-status");
   const controls = root.querySelector(".cs-lots");
-  let index = 0;
+  let observer, index = 0;
+  const spaceSigns = new Map([[" ","·"],[" ","◦"],[" ","˙"],[" ","□"]]);
   const el = (tag, text, cls) => {
     const node = document.createElement(tag);
     if (text !== undefined) node.textContent = text;
@@ -18,145 +21,273 @@
     b.addEventListener("click", action);
     return b;
   }
-  function partIsShort(part) {
-    return part.choices.every(choice => choice.length <= 18 && !choice.includes("⏎"));
-  }
-  function form(part, choice, emphatic = false) {
-    const italic = part.italic_choices?.[choice] ?? part.italic;
-    return el(italic ? "em" : emphatic ? "strong" : "span", part.choices[choice], part.choice_labels ? "cs-preserve" : undefined);
-  }
-  function sentence(dest, row, part) {
+  const italic = (part, i) => Boolean(part.italic_choices?.[i] ?? part.italic);
+  function material(row, fixed = false) {
+    const spans = [];
+    let word = "";
     const pieces = row.text.split(/(\{\d+\})/);
-    pieces.forEach((fragment, i) => {
-      if (i % 2 === 0) { dest.append(document.createTextNode(fragment)); return; }
-      const node = part(Number(fragment.slice(1, -1)));
-      const mark = pieces[i+1]?.match(/^[.,;:!?]+/)?.[0];
-      if (!mark || !node.classList.contains("cs-token")) { dest.append(node); return; }
-      // Keep sentence punctuation with an interactive form, even when a long button wraps.
-      pieces[i+1] = pieces[i+1].slice(mark.length);
-      const group = el("span", undefined, "cs-token-end");
-      group.append(node, document.createTextNode(mark));
-      dest.append(group);
-    });
+    for (let k = 0; k < pieces.length; k++) {
+      if (!(k%2)) { word += pieces[k]; continue; }
+      const part = row.parts[Number(pieces[k].slice(1,-1))];
+      const choice = fixed ? 0 : part.start;
+      const form = part.choices[choice];
+      spans.push({a:word.length,b:word.length+form.length,italic:italic(part,choice),part});
+      word += form;
+    }
+    return {text:word,spans};
   }
+  const fonts = ({text,spans}) => Array.from({length:text.length}, (_,i) => spans.some(s=>s.italic && i>=s.a && i<s.b));
+  function show(dest, text, styles) {
+    for (let from=0;from<text.length;) {
+      const style = styles[from];
+      let to=from+1;
+      while (to<text.length && styles[to]===style) to++;
+      const content = text.slice(from,to);
+      if (style) dest.append(el("em",content)); else dest.append(document.createTextNode(content));
+      from=to;
+    }
+  }
+  function comparison(part, i) {
+    const wrap = el("span");
+    wrap.append(el(italic(part,i) ? "em" : "span",part.choices[i],"cs-preserve"));
+    if (part.choice_labels?.[i]) wrap.append(document.createTextNode(` (${part.choice_labels[i]})`));
+    return wrap;
+  }
+  // Spaces that describe width/no-break must match exactly in the spacing exercises.
+  // Elsewhere allow width variants only where the rule is not judging that distinction.
+  function grade(material, notes, fixed) {
+    const initial = fonts(material), expected = fonts(fixed);
+    let actual = "", styles = [], at = 0;
+    const append = (str, bits) => { actual += str; styles.push(...bits); };
+    for (const mark of [...notes].sort((a,b)=>a.a-b.a)) {
+      append(material.text.slice(at,mark.a),initial.slice(at,mark.a));
+      append(mark.text,mark.format === undefined
+        ? (mark.text===material.text.slice(mark.a,mark.b)
+          ? initial.slice(mark.a,mark.b) : Array(mark.text.length).fill(initial[mark.a] || false))
+        : Array(mark.text.length).fill(mark.format));
+      at=mark.b;
+    }
+    append(material.text.slice(at),initial.slice(at));
+    const norm = s => {
+      s=s.normalize("NFC").replace(/'/g,"’");
+      if (data.slug==="coupures") s=s.replace(/[ \u00a0\u202f]*⏎[ \u00a0\u202f]*/g," ⏎ ");
+      if (data.slug==="nombres" || data.slug==="abreviations") s=s.replace(/[\u00a0\u202f]/g," ");
+      return s;
+    };
+    return norm(actual)===norm(fixed.text) && (data.slug!=="italiques" ||
+      styles.length===expected.length && styles.every((style,i)=>/\s/u.test(actual[i]) || style===expected[i]));
+  }
+
   function openLot(i, focus = true) {
+    observer?.disconnect();
+    observer = typeof ResizeObserver === "function" ? new ResizeObserver(entries => {
+      for (const entry of entries) entry.target.paint?.();
+    }) : null;
     index = i;
     const [title, rows] = data.series[i];
     [...controls.children].forEach((b,j) => b.setAttribute("aria-pressed", String(j === i)));
     const heading = el("h4", `Série ${i+1} · ${title}`);
     heading.tabIndex = -1;
     const list = el("ol", undefined, "cs-lines");
+    let activeClose, showSpaces=false;
     const states = rows.map((row, rowIndex) => {
-      const state = row.parts.map(p => p.start);
+      const initial = material(row), fixed = material(row,true), {text} = initial;
+      const initialStyles = fonts(initial);
+      // Each word and each whitespace run gets the same invisible treatment.
+      const units = [...text.matchAll(/[\p{L}\p{M}\p{N}]+(?:[’'‑-][\p{L}\p{M}\p{N}]+)*|\s+|[^\s]/gu)].map(m=>[m.index,m.index+m[0].length]);
       const item = el("li");
-      const line = el("p", undefined, "cs-sentence");
-      const options = el("fieldset", undefined, "cs-options");
-      options.hidden = true;
-      let open = -1;
-      const fields = [];
-      const feedback = el("div", undefined, "cs-feedback");
+      const paper = el("div",undefined,"cs-paper");
+      const line = el("p",undefined,"cs-sentence");
+      line.tabIndex = 0;
+      line.setAttribute("aria-label",`Phrase ${rowIndex+1} : ${text}`);
+      line.setAttribute("aria-describedby","cs-keys");
+      show(line,text,initialStyles);
+      const layer=el("div",undefined,"cs-layer");
+      layer.setAttribute("aria-hidden","true");
+      paper.append(line,layer);
+      const editor = el("div",undefined,"cs-editor");
+      editor.hidden = true;
+      editor.addEventListener("keydown",e=>{if(e.key==="Escape"){e.preventDefault();close();line.focus({preventScroll:true});}});
+      const feedback = el("div",undefined,"cs-feedback");
       feedback.hidden = true;
-      sentence(line, row, p => {
-        const b = button("", () => {
-          const prev = open;
-          fields.forEach(e => e.setAttribute("aria-expanded", "false"));
-          if (prev === p) { options.hidden = true; open = -1; return; }
-          open = p;
-          b.setAttribute("aria-expanded", "true");
-          options.replaceChildren(el("legend", `Choisis la graphie pour « ${b.textContent} ».`));
-          const part = row.parts[p];
-          const choice = (rowIndex+p+i)%2 ? [0,1] : [1,0];
-          for (const k of choice) {
-            const c = button(part.choices[k], () => {
-              state[p] = k;
-              b.replaceChildren(form(part,k));
-              b.setAttribute("aria-expanded","false");
-              options.hidden = true;
-              open = -1;
-              b.focus({preventScroll:true});
-            });
-            c.dataset.seriesChoice = String(k);
-            if (part.italic || part.italic_choices || part.choice_labels) c.replaceChildren(form(part,k));
-            if (part.choice_labels?.[k]) c.append(el("span", part.choice_labels[k], "cs-choice-label"));
-            c.setAttribute("aria-pressed", String(state[p] === k));
-            options.append(c);
+      const marks = el("div",undefined,"cs-marks rp-btns");
+      let notes=[], cursor=0, selected, base, extending=false;
+      function paint() {
+        layer.replaceChildren();
+        if (showSpaces) {
+          const box=layer.getBoundingClientRect();
+          for (let j=0;j<text.length;j++) {
+            const sign=spaceSigns.get(text[j]);
+            if (!sign) continue;
+            const rect=geometry(line,j,j+1)[0];
+            if (!rect || rect.width<.1) continue;
+            const dot=el("span",sign,"cs-space-symbol");
+            Object.assign(dot.style,{left:`${rect.left+rect.width/2-box.left}px`,top:`${rect.top+rect.height*.58-box.top}px`});
+            layer.append(dot);
           }
-          options.hidden = false;
-          options.querySelector("button").focus({preventScroll:true});
+        }
+        for (const note of notes) overlay(line,layer,note.a,note.b,"cs-annotation");
+        if (selected) overlay(line,layer,...selected,"cs-selection");
+      }
+      paper.paint=paint;
+      observer?.observe(paper);
+      function close() {
+        selected=base=undefined;extending=false;editor.hidden=true;paint();
+        if (activeClose===close) activeClose=null;
+      }
+      function renderMarks() {
+        marks.replaceChildren(...notes.map((note,k)=>{
+          const original=text.slice(note.a,note.b);
+          const brief=value=>value ? (/^\s+$/u.test(value)
+            ? [...value].map(c=>({" ":"sécable"," ":"insécable"," ":"fine insécable"," ":"demi-cadratin"}[c]||"saut de ligne")).join(" + ")
+            : `« ${value} »`) : "supprimer";
+          const entry=el("div",undefined,"cs-mark-entry");
+          const proposed=note.format===undefined ? `${brief(original)} → ${brief(note.text)}` :
+            `${brief(original)} → ${note.format?"italique":"romain"}`;
+          entry.append(el("span",`${k+1}. ${proposed}`,"cs-preserve"),
+            button(`Retirer l’annotation ${k+1}`,()=>{
+              notes=notes.filter(n=>n!==note);feedback.hidden=true;renderMarks();paint();
+              (marks.querySelector("button") || line).focus();
+            }));
+          return entry;
+        }));
+      }
+      function select(a,b,preserveBase=false) {
+        if (activeClose && activeClose!==close) activeClose();
+        activeClose=close;
+        if (!preserveBase) base=[a,b];
+        selected=[a,b];
+        editor.hidden=false;
+        const original=text.slice(a,b);
+        const caption=/^\s+$/u.test(original) ? "Blanc sélectionné" : `Passage : « ${original} »`;
+        const label=el("label",caption);
+        const field=el("textarea");
+        field.rows=2;
+        field.value=original;
+        field.spellcheck=false;
+        field.setAttribute("autocapitalize","off");
+        field.setAttribute("autocorrect","off");
+        field.setAttribute("autocomplete","off");
+        field.setAttribute("aria-label","Texte de remplacement");
+        const tools=el("div",undefined,"rp-btns cs-edit-actions");
+        const end=button(extending?"Touche la fin du passage":"Étendre la sélection",()=>{
+          extending=true;end.textContent="Touche la fin du passage";line.focus({preventScroll:true});
         });
-        b.append(form(row.parts[p],state[p]));
-        b.classList.add("cs-token");
-        if (partIsShort(row.parts[p])) b.classList.add("cs-token-short");
-        b.setAttribute("aria-expanded","false");
-        fields.push(b);
-        return b;
+        const hint=el("p",undefined,"cs-editor-note");
+        hint.setAttribute("role","status");
+        function save(replacement,format) {
+          if (replacement===original && (format===undefined || initialStyles.slice(a,b).every(s=>s===format))) {
+            hint.textContent="Rien n’a changé. Modifie le passage ou annule.";return;
+          }
+          notes=notes.filter(n=>n.b<=a || n.a>=b);
+          notes.push({a,b,text:replacement,format});
+          feedback.hidden=true;
+          status.textContent="";
+          renderMarks();close();line.focus({preventScroll:true});
+        }
+        function insert(text) {
+          const start=field.selectionStart,end=field.selectionEnd;
+          field.setRangeText(text,start,end,"end");field.focus();
+        }
+        tools.append(end,button("Annuler",()=>{close();line.focus({preventScroll:true});}));
+        editor.replaceChildren(label,tools);
+        if (data.slug==="italiques") {
+          tools.append(button("Mettre en italique",()=>save(original,true)),button("Mettre en romain",()=>save(original,false)));
+        } else {
+          label.append(field);
+          tools.append(button("Annoter",()=>save(field.value)));
+          const special=el("details",undefined,"cs-special");
+          special.append(el("summary","Caractères spéciaux"));
+          const keys=el("div",undefined,"rp-btns");
+          const characters=[
+            ["Espace insécable"," "],["Espace fine insécable"," "],
+            ...(data.slug==="adressage"?[["Demi-cadratin"," "]]:[]),
+            ...(data.slug==="coupures"?[["Fin de ligne (⏎)"," ⏎ "]]:[]),
+            ...(["nombres","abreviations","adressage"].includes(data.slug)?
+              [["ᵉ","ᵉ"],["ᵉʳ","ᵉʳ"],["ʳᵉ","ʳᵉ"],["ᵒ","ᵒ"],["ˢ","ˢ"],["°","°"]]:[])
+          ];
+          for (const [name,value] of characters) keys.append(button(name,()=>insert(value)));
+          special.append(keys);
+          editor.append(special);
+        }
+        editor.append(hint);
+        paint();
+      }
+      function pick(unit, extend) {
+        if (!unit) return;
+        cursor=units.indexOf(unit);
+        if (base && extend) {
+          extending=false;
+          select(Math.min(base[0],unit[0]),Math.max(base[1],unit[1]),true);
+        } else {
+          extending=false;select(...unit);
+        }
+      }
+      line.addEventListener("click", e => {
+        const sel=window.getSelection();
+        if (sel && !sel.isCollapsed && sel.rangeCount && line.contains(sel.anchorNode) && line.contains(sel.focusNode)) {
+          const range=sel.getRangeAt(0);
+          const before=range.cloneRange();
+          before.selectNodeContents(line);
+          before.setEnd(range.startContainer,range.startOffset);
+          const a=before.toString().length;
+          const b=a+range.toString().length;
+          if (b>a) {sel.removeAllRanges();select(a,b);return;}
+        }
+        pick(nearest(line,units,e.clientX,e.clientY),extending||e.shiftKey);
       });
-      options.addEventListener("keydown", e => {
-        if (e.key !== "Escape" || open < 0) return;
+      line.addEventListener("keydown",e=>{
+        const arrows=["ArrowLeft","ArrowRight","Home","End"];
+        if (e.key==="Escape") {close();return;}
+        if (!arrows.includes(e.key) && !["Enter"," "].includes(e.key)) return;
         e.preventDefault();
-        const b = fields[open];
-        options.hidden = true;
-        b.setAttribute("aria-expanded","false");
-        open = -1;
-        b.focus({preventScroll:true});
+        const delta=e.key==="ArrowLeft"?-1:e.key==="ArrowRight"?1:0;
+        const next=e.key==="Home"?0:e.key==="End"?units.length-1:Math.max(0,Math.min(units.length-1,cursor+delta));
+        pick(units[next],extending||e.shiftKey);
+        if (["Enter"," "].includes(e.key)) editor.querySelector("textarea,button")?.focus();
       });
-      item.append(line, options, feedback);
+      item.append(paper,editor,marks,feedback);
       list.append(item);
-      return {state, fields, options, feedback};
+      return {initial,fixed,feedback,close,notes:()=>notes};
     });
     const check = button("Vérifier la série", () => {
-      let correct = 0;
-      rows.forEach((row,n) => {
-        const {state, fields, options, feedback} = states[n];
-        const result = state.every(v => v === 0);
-        const initiallyWrong = row.parts.some(p => p.start === 1);
-        if (result) correct++;
-        fields.forEach(b => { b.disabled = true; b.setAttribute("aria-expanded","false"); });
-        options.hidden = true;
-        const label = el("strong", result ? initiallyWrong ? "Bien corrigé." : "Bien vu : rien à changer." : "À revoir.");
-        const fixed = el("p");
-        sentence(fixed, row, pos => form(row.parts[pos], 0, row.parts[pos].start === 1 || state[pos] !== 0));
-        feedback.replaceChildren(label, fixed);
-        const notes = el("ul");
-        row.parts.forEach((part,pos) => {
-          if (part.start === 0 && state[pos] === 0) return;
-          const [number, page, why] = data.rules[part.rule];
-          const detail = el("li");
-          const label = state[pos] === 0 ? "Bien corrigé" : "À revoir";
-          const previous = state[pos] === 0 ? part.start : state[pos];
-          const comparison = el("strong", label+" · ");
-          function mention(i) {
-            comparison.append(form(part,i));
-            if (part.choice_labels?.[i]) comparison.append(document.createTextNode(" ("+part.choice_labels[i]+")"));
-          }
-          if (part.italic_choices && part.choices[0] === part.choices[1] && part.choice_labels) {
-            comparison.append(form(part,0), document.createTextNode(" ("+part.choice_labels[previous]+" → "+part.choice_labels[0]+")"));
-          } else {
-            mention(previous);
-            comparison.append(document.createTextNode(" → "));
-            mention(0);
-          }
-          detail.append(comparison, document.createTextNode(" : "+why+" "));
-          const report = number === "report";
-          const link = el("a", report ? "Signes de report sur le site" : `Règle ${number} du site`);
-          link.href = report ? "#report" : "#regle-"+number;
-          detail.append(el("span", page ? `Modulo, p. ${page} · ` : "Convention DIV · "), link);
-          notes.append(detail);
-        });
-        if (notes.children.length) feedback.append(notes);
-        feedback.hidden = false;
+      let correct=0;
+      states.forEach(({initial,fixed,feedback,close,notes})=>{
+        close();
+        const marks=notes();
+        const applicable=initial.spans.filter(({part})=>part.start!==0);
+        const ok=grade(initial,marks,fixed);
+        if (ok) correct++;
+        const label=el("strong",ok ? applicable.length ? "Bien corrigé." : "Bien vu : rien à changer." : "À revoir.");
+        const solution=el("p",undefined,"cs-preserve");
+        show(solution,fixed.text,fonts(fixed));
+        feedback.replaceChildren(label,solution);
+        const relevant=initial.spans.filter(({a,b,part})=>part.start!==0 || marks.some(n=>n.a<b && n.b>a && !applicable.some(p=>p.a<n.b && p.b>n.a)));
+        const refs=el("ul");
+        for (const {part} of relevant) {
+          const [number,page,why]=data.rules[part.rule];
+          const detail=el("li");
+          if (part.start!==0) detail.append(comparison(part,part.start),document.createTextNode(" → "));
+          detail.append(comparison(part,0),document.createTextNode(" : "+why+" "));
+          const link=el("a",number==="report"?"Signes de report sur le site":`Règle ${number} du site`);
+          link.href=number==="report"?"#report":"#regle-"+number;
+          detail.append(el("span",page?`Modulo, p. ${page} · `:"Convention DIV · "),link);
+          refs.append(detail);
+        }
+        if (relevant.length) feedback.append(refs);
+        if (!ok && !applicable.length) feedback.append(el("p","La phrase de départ était déjà juste."));
+        feedback.hidden=false;
       });
-      status.textContent = `${correct} phrases justes sur 10. Le corrigé se trouve sous chaque phrase.`;
-      check.disabled = true;
-      status.focus({preventScroll:false});
+      status.textContent=`${correct} phrases justes sur ${rows.length}. Le corrigé se trouve sous chaque phrase.`;
+      status.focus();
     });
-    const actions = el("div",undefined,"rp-btns cs-actions");
-    actions.append(check,button("Recommencer cette série", () => openLot(index)));
-    if (i+1 < data.series.length) actions.append(button("Série suivante", () => openLot(index+1)));
-    status.textContent = "";
-    host.replaceChildren(heading, list, actions);
+    const actions=el("div",undefined,"rp-btns cs-actions");
+    actions.append(check,button("Recommencer cette série",()=>openLot(index)));
+    if (i+1<data.series.length) actions.append(button("Série suivante",()=>openLot(index+1)));
+    status.textContent="";
+    host.replaceChildren(heading,list,actions);
     if (focus) heading.focus();
   }
-  data.series.forEach((_,j) => controls.append(button(`Série ${j+1}`, () => openLot(j))));
-  openLot(0, false);
+  data.series.forEach((_,i)=>controls.append(button(`Série ${i+1}`,()=>openLot(i))));
+  openLot(0,false);
 })();

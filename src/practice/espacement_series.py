@@ -2,7 +2,6 @@
 from .number_series import row
 
 RULES = {
-    'words': (1, '233-234', 'Deux mots distincts en texte courant se séparent par une espace sécable.'),
     'after_comma': (1, '234', 'Colle la virgule au mot qui précède, puis laisse une espace sécable.'),
     'sentence': (1, '234', 'Après un point, mets une seule espace sécable si une phrase commence sur la même ligne.'),
     'unit': (2, '235', 'L’espace insécable évite de séparer la valeur et son symbole d’unité en fin de ligne.'),
@@ -38,16 +37,16 @@ fine_vs_nb = ('Espace fine insécable', 'Espace insécable de largeur normale')
 single = ('Une seule espace', 'Deux espaces')
 
 SERIES = [
- ('Séparer ou coller', [
-    row('La régie prépare {0} pour éclairer la scène.', s('un projecteur','unprojecteur','words')),
-    row('Dans l’atelier, {0} inscrit le nom de l’artiste sur le carton.', s('on inscrit','oninscrit','words')),
-    row('Avant le départ, {0} et la hauteur du support.', s('vérifie la largeur','vérifiela largeur','words')),
+ ('Relire les blancs autour des signes', [
+    row('La géologue compare des échantillons de {0} avant de rédiger son rapport.', s('granite, de schiste','granite , de schiste','after_comma')),
+    row('Le laboratoire a terminé ses {0} résultats seront présentés mardi.', s('analyses. Les','analyses.  Les','sentence')),
+    row('Le conseil a reporté les travaux {0} au prochain printemps.', s('(sauf urgence)','( sauf urgence )','paren')),
     row('Le compte rendu cite trois métiers : {0} et lithographe.', s('relieur, éditeur','relieur,éditeur','after_comma')),
     row('Le carton est {0} le transporter.', s('sec. On peut','sec.On peut','sentence')),
     row('Notre table est près de {0} du musée.', s('l’entrée','l’ entrée','apostrophe')),
     row('Cette plaque transparente mesure {0} de large.', s('4,5'+N+'cm','4, 5'+N+'cm','decimal')),
     row('Dépose les documents {0} remets la clé au service.', s('(dossier vert), puis','(dossier vert) , puis','paren')),
-    row('Ce soir, l’équipe {0} la vitrine.', s('monte enfin','monteenfin','words',True)),
+    row('Avant la randonnée, la guide vérifie {0} et la météo locale.', s('l’itinéraire','l’ itinéraire','apostrophe',True)),
     row('Inscris le nom de {0} de reprendre le montage.', s('l’artiste avant','l’ artiste avant','apostrophe',True)),
  ]),
  ('Tenir ensemble sur une ligne', [
@@ -56,7 +55,7 @@ SERIES = [
     row('Le coursier doit remettre l’enveloppe à {0}.', s('M.'+N+'Harel','M. Harel','name',labels=normal)),
     row('Sur le site, le formulaire indique {0} le numéro du dossier.', s('ceci'+N+': inscris','ceci : inscris','colon_web',labels=normal)),
     row('Dans le devis imprimé, l’étiquette porte un prix de {0}.', s('8,75'+F+'$','8,75 $','symbol_fine',labels=fine)),
-    row('Le technicien installe une caméra à {0} du sol, loin de la {1}.', s('2'+N+'m','2 m','unit',labels=normal),s('source chaude','sourcechaude','words')),
+    row('Le technicien installe une caméra à {0} du sol, loin de la {1} vérifie le cadrage.', s('2'+N+'m','2 m','unit',labels=normal),s('source de chaleur, puis','source de chaleur , puis','after_comma')),
     row('Sur la page Web, l’enseignante écrit {0} «'+N+'Reviens demain.'+N+'»', s('ceci'+N+':','ceci :','colon_web',labels=normal)),
     row('L’heure d’ouverture du kiosque s’affiche à l’écran : {0}.', s('08:30','08 : 30','time')),
     row('La bobine de fil pèse {0} sur la balance.', s('5'+N+'kg','5 kg','unit',True,normal)),
@@ -75,13 +74,13 @@ SERIES = [
     row('Dans le métro, le panneau numérique indiquait {0} au moment du départ.', s('17:42','17 : 42','time',True)),
  ]),
  ('Relire plusieurs détails', [
-    row('Installer la vitrine {0} l’équipe avant l’ouverture. L’appareil nécessite un {1} de {2}.', s('demain. Prévenir','demain.Prévenir','sentence'),s('câble neuf','câbleneuf','words'),s('3'+N+'m','3 m','unit',labels=normal)),
+    row('L’astronome prévoit une {0} sera fixée à {1} du sol {2}', s('observation. La caméra','observation.  La caméra','sentence'),s('2,5'+N+'m','2, 5'+N+'m','decimal'),s('(sur un trépied).','( sur un trépied ).','paren')),
     row('Sur le site du théâtre, on lit {0} {1} Le guichet reste ouvert jusqu’à {2}.', s('ceci'+N+':','ceci :','colon_web',labels=normal),s('«'+N+'Place libre!'+N+'»','«Place libre!»','quotes_web'),s('20:45','20 : 45','time')),
-    row('Pour le carton imprimé dans InDesign, on lit : Tu nous suis au {0} Apporte un câble de {1} et {2} fixation métallique.', s('vestiaire'+F+'?','vestiaire?','high_print',labels=('Fine insécable avant ?','Aucune espace avant ?')),s('6'+N+'m','6 m','unit',labels=normal),s('sa petite','sapetite','words')),
-    row('Le rapport comporte une précision. Le banc {0} porte une {1} cadre.', s('principal '+D+' encore en chantier '+D,'principal'+D+' encore en chantier '+D,'incise'),s('étiquette sur le','étiquettesur le','words')),
+    row('Pour le carton imprimé dans InDesign, on lit : Tu nous suis au {0} Apporte un câble de {1} et {2} fixation du panneau.', s('vestiaire'+F+'?','vestiaire?','high_print',labels=('Fine insécable avant ?','Aucune espace avant ?')),s('6'+N+'m','6 m','unit',labels=normal),s('une vis, puis vérifie la','une vis , puis vérifie la','after_comma')),
+    row('Le rapport comporte une précision. Le banc {0} porte une {1} cadre.', s('principal '+D+' encore en chantier '+D,'principal'+D+' encore en chantier '+D,'incise'),s('étiquette près de l’angle du','étiquette près de l’ angle du','apostrophe')),
     row('Le devis imprimé pour {0} demande une espace fine avant le symbole monétaire. Le plan coûte {1}.', s('M.'+N+'Dumas','M. Dumas','name',labels=normal),s('4'+F+'$','4 $','symbol_fine',labels=fine)),
     row('La fiche décrit trois échantillons {0} indique la largeur du dernier : {1}.', s('(dont un en verre), puis','(dont un en verre) , puis','paren'),s('8,5'+N+'cm','8, 5'+N+'cm','decimal')),
-    row('Dans l’infolettre du site, le comité écrit {0} avant d’annoncer que la {1} commence bientôt.', s('«'+N+'Bienvenue!'+N+'»','«Bienvenue!»','quotes_web'),s('séance publique','séancepublique','words')),
+    row('Dans l’infolettre du site, le comité écrit {0} avant d’annoncer que la {1} commence bientôt.', s('«'+N+'Bienvenue!'+N+'»','«Bienvenue!»','quotes_web'),s('séance (sur inscription)','séance ( sur inscription )','paren')),
     row('La billetterie bascule vers {0} à {1}, avant la représentation.', s('https://exemple.ca','https ://exemple.ca','url'),s('18:15','18 : 15','time')),
     row('Sur la table, le coffret rouge contient une masse de {0}.', s('4'+N+'kg','4 kg','unit',True,normal)),
     row('Sur le site, le comité demande : Tu seras dans la {0}', s('grande salle?','grande salle ?','high_web',True,('Aucune espace avant ?','Espace sécable avant ?'))),

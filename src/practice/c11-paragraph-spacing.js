@@ -2,52 +2,98 @@
   "use strict";
   const root = document.getElementById("espaces-justifies");
   if (!root) return;
+  const {nearest,geometry,overlay} = window.C11Annotation;
   for (const card of root.querySelectorAll(".cps-card")) {
     const paper = card.querySelector(".cps-paper");
     const copy = card.querySelector(".cps-copy");
     const marks = card.querySelector(".cps-marks");
+    const check = card.querySelector("[data-check]");
     const toggle = card.querySelector("[data-show-spaces]");
     const answer = card.querySelector(".cps-answer");
+    const status = card.querySelector(".cps-status");
     const choices = [...card.querySelectorAll("[data-align]")];
+    const value = copy.textContent;
+    const gaps = [...value.matchAll(/ +/g)].map(m=>[m.index,m.index+m[0].length]);
+    const selected = new Set();
+    let active = -1;
+    const dotsShown = () => toggle.getAttribute("aria-pressed")==="true";
     function paint() {
       marks.replaceChildren();
-      if (toggle.getAttribute("aria-pressed") !== "true") return;
-      // Overlay marks on the real spaces rather than replacing them with glyphs
-      // that would change the justification and the line breaks we are teaching.
-      const node = copy.firstChild;
-      const value = node.data;
+      for (const i of selected) overlay(copy,marks,...gaps[i],"cps-stroke");
+      if (active>=0 && document.activeElement===copy) overlay(copy,marks,...gaps[active],"cps-caret");
+      if (!dotsShown()) return;
       const box = marks.getBoundingClientRect();
-      const range = document.createRange();
-      const layer = document.createDocumentFragment();
-      for (let i = 0; i < value.length; i++) {
-        if (value[i] !== " ") continue;
-        range.setStart(node,i);
-        range.setEnd(node,i+1);
-        const rect = range.getBoundingClientRect();
-        if (rect.width <= 1 || rect.right > box.right) continue;
-        const dot = document.createElement("span");
-        dot.className = "cps-dot";
-        dot.textContent = "·";
-        if (value[i-1] === " " || value[i+1] === " ") dot.dataset.double = "";
-        dot.style.left = (rect.left + rect.width/2 - box.left) + "px";
-        dot.style.top = (rect.top + rect.height*.63 - box.top) + "px";
-        layer.append(dot);
+      for (let i=0; i<value.length; i++) {
+        if (value[i]!==" ") continue;
+        const rect=geometry(copy,i,i+1)[0];
+        if (!rect || rect.width<=1 || rect.right>box.right) continue;
+        const dot=document.createElement("span");
+        dot.className="cps-dot";
+        dot.textContent="·";
+        if (value[i-1]===" " || value[i+1]===" ") dot.dataset.double="";
+        dot.style.left=(rect.left+rect.width/2-box.left)+"px";
+        dot.style.top=(rect.top+rect.height*.63-box.top)+"px";
+        marks.append(dot);
       }
-      marks.append(layer);
     }
-    choices.forEach(button => button.addEventListener("click", () => {
-      card.dataset.alignment = button.dataset.align;
-      choices.forEach(x => x.setAttribute("aria-pressed",String(x===button)));
+    const total = n => n===1 ? "1 marque" : `${n} marques`;
+    function reveal(show) {
+      toggle.setAttribute("aria-pressed",String(show));
+      toggle.textContent=show?"Masquer les espaces":"Afficher les espaces";
+    }
+    function annotate(index) {
+      if (index<0 || check.disabled) return;
+      if (selected.has(index)) selected.delete(index); else selected.add(index);
+      status.textContent=total(selected.size)+".";
+      paint();
+    }
+    choices.forEach(button=>button.addEventListener("click",()=>{
+      card.dataset.alignment=button.dataset.align;
+      choices.forEach(x=>x.setAttribute("aria-pressed",String(x===button)));
       paint();
     }));
-    toggle.addEventListener("click", () => {
-      const show = toggle.getAttribute("aria-pressed") !== "true";
-      toggle.setAttribute("aria-pressed",String(show));
-      toggle.textContent = show ? "Masquer les espaces" : "Afficher les espaces";
-      answer.hidden = !show;
+    copy.addEventListener("click",e=>{
+      active=-1;
+      const gap=nearest(copy,gaps,e.clientX,e.clientY);
+      if (!gap) return;
+      // Touch tolerance helps place a mark; touching the middle of a word does not mark a distant gap.
+      const nearGap=geometry(copy,...gap).some(r=>r.width>0 && e.clientX>=r.left-5 && e.clientX<=r.right+5 && e.clientY>=r.top-3 && e.clientY<=r.bottom+3);
+      if (nearGap) annotate(gaps.indexOf(gap));
+    });
+    copy.addEventListener("keydown",e=>{
+      if (!["ArrowLeft","ArrowRight","Home","End","Enter"," "].includes(e.key) || check.disabled) return;
+      e.preventDefault();
+      if (e.key==="Enter" || e.key===" ") {active=Math.max(0,active);annotate(active);return;}
+      active=e.key==="Home"?0:e.key==="End"?gaps.length-1:
+        active<0?0:Math.max(0,Math.min(gaps.length-1,active+(e.key==="ArrowLeft"?-1:1)));
+      const [from,to]=gaps[active];
+      status.textContent=`Blanc entre ${value.slice(0,from).split(" ").at(-1)} et ${value.slice(to).split(" ")[0]}${selected.has(active)?" (marqué)":""}.`;
       paint();
     });
-    if (typeof ResizeObserver === "function") new ResizeObserver(paint).observe(paper);
+    copy.addEventListener("blur",paint);
+    check.addEventListener("click",()=>{
+      let found=0,missed=0,extra=0;
+      gaps.forEach(([a,b],i)=>{
+        const marked=selected.has(i);
+        if (b-a>1) {if (marked) found++; else missed++;}
+        else if (marked) extra++;
+      });
+      status.textContent=missed||extra ? `Doubles espaces repérées : ${found}. Oubliées : ${missed}. Marques sur des espaces simples : ${extra}.` :
+        found ? "Toutes les doubles espaces sont repérées." : "Bien vu : aucune double espace.";
+      answer.hidden=false;
+      toggle.hidden=false;
+      check.disabled=true;
+      toggle.focus({preventScroll:true});
+      paint();
+    });
+    toggle.addEventListener("click",()=>{reveal(!dotsShown());paint();});
+    card.querySelector("[data-reset]").addEventListener("click",()=>{
+      active=-1;selected.clear();check.disabled=false;
+      reveal(false);toggle.hidden=true;answer.hidden=true;
+      status.textContent="Les marques sont effacées.";
+      paint();copy.focus({preventScroll:true});
+    });
+    if (typeof ResizeObserver==="function") new ResizeObserver(paint).observe(paper);
     if (document.fonts) document.fonts.ready.then(paint);
   }
 })();
