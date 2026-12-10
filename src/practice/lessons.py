@@ -111,7 +111,8 @@ LESSONS = {
  q('Quel titre convient devant le nom de maître Lavoie ?', ['Mᵉ Lavoie','Mᵉ. Lavoie'],0,'Le e final de maître est conservé : pas de point abréviatif.'),
  q('Quelle forme du sigle est juste ?', ['Pme','PME'],1,'Dans cet exemple, on écrit les initiales en capitales.'),
  q('Dans l’aide-mémoire, quelle forme abrégée convient pour « figure » ?', ['fig','fig.'],1,'Il manque la fin du mot. Le point marque cette coupure.'),
- q('Quel repère vas-tu écrire sur le plan de salle ?', ['Sortie nᵒ. 4','Sortie nᵒ 4'],1,'Le o de numéro est une lettre en exposant. Elle reste à la fin de l’abréviation, donc pas de point.')],
+ q('Quel repère vas-tu écrire sur le plan de salle ?', ['Sortie nᵒ. 4','Sortie nᵒ 4'],1,'Le o de numéro est une lettre en exposant. Elle reste à la fin de l’abréviation, donc pas de point.'),
+ q('Quel courriel garde les deux signes nécessaires ?', ['Le devis a-t-il été approuvé par Atelier du Canal inc.?','Le devis a-t-il été approuvé par Atelier du Canal inc?'],0,'Le point appartient à l’abréviation inc. Le point d’interrogation appartient à la phrase : garde les deux.')],
  'middle_title':'Associe la forme à son sens',
  'middle':pair(['Page','Minute','Petite et moyenne entreprise'],[
   ['p.',0,'p. abrège page ou pages, selon le contexte.'],
