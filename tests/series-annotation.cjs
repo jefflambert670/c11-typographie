@@ -94,11 +94,12 @@ const url=slug=>pathToFileURL(path.resolve(__dirname,'../docs',slug,'index.html'
      assert.equal(await card.locator('.cs-proof-mark svg').count(),1);
      await root.getByRole('button',{name:'Vérifier la série'}).click();
      assert.match(await card.locator('.cs-feedback').textContent(),/Vérifie le report en marge/);
-     await root.getByRole('button',{name:'Espace insécable',exact:true}).click();
+     await root.getByRole('button',{name:'Ajouter une espace insécable',exact:true}).click();
      await card.getByRole('button',{name:/Reporter le signe/}).click();
      await root.getByRole('button',{name:'Vérifier la série'}).click();
      assert.match(await card.locator('.cs-feedback').textContent(),/Vérifie le report en marge/);
-     await card.getByRole('button',{name:/Retirer le signe en marge/}).click();
+     await card.getByRole('button',{name:/Signe 1 en marge/}).click();
+     await card.getByRole('button',{name:'Retirer le signe en marge',exact:true}).click();
      await root.getByRole('button',{name:'Joindre',exact:true}).click();
      await card.getByRole('button',{name:/Reporter le signe/}).click();
      await root.getByRole('button',{name:'Vérifier la série'}).click();
@@ -124,6 +125,54 @@ const url=slug=>pathToFileURL(path.resolve(__dirname,'../docs',slug,'index.html'
       assert.match(feedback, sign==='Joindre' ? /^À revoir.*0 sur 1/ : /^Bien corrigé.*analyses\. Les/);
       if(sign==='Joindre')await card.getByRole('button',{name:'Retirer le signe 1',exact:true}).click();
      }
+    }
+    if(section==='espacements'){
+     await root.getByRole('button',{name:'Série 2',exact:true}).click();
+     for(const key of ['space','nbsp','fine']){
+      assert.equal(await root.locator(`[data-sign="swap_${key}"] svg`).count(),2);
+      assert.equal(await root.locator(`[data-sign="${key}"] svg`).count(),2);
+     }
+     const card=root.locator('.cs-lines>li').nth(5), line=card.locator('.cs-sentence');
+     const mark=async (key,search,offset)=>{
+      await root.locator(`[data-sign="${key}"]`).click();
+      await line.scrollIntoViewIfNeeded();
+      const xy=await line.evaluate((e,{search,offset})=>{
+        const at=e.textContent.indexOf(search)+offset,r=C11Annotation.geometry(e,at,at+1).find(r=>r.width>0);
+        return [r.left+r.width/2,r.top+r.height/2];
+      },{search,offset});
+      await p.mouse.click(...xy);
+      await card.getByRole('button',{name:'Poser le signe'}).click();
+      await card.getByRole('button',{name:/Reporter le signe/}).click();
+     };
+     // The insertion stroke cannot correct a pre-existing breakable blank.
+     await mark('nbsp','2 m',1);
+     await root.getByRole('button',{name:'Vérifier la série'}).click();
+     assert.match(await card.locator('.cs-feedback').textContent(),/0 sur 2/);
+     await card.getByRole('button',{name:'Retirer le signe 1',exact:true}).click();
+     await mark('join','chaleur ,',7);
+     await mark('swap_nbsp','2 m',1);
+     const firstMark=card.locator('.cs-proof-mark[data-kind=swap_nbsp] svg');
+     assert.equal(await firstMark.count(),1);
+     assert.equal(await firstMark.locator('path').count(),1);
+     const margin=card.locator('.cs-margin-list');
+     async function order(){return margin.locator('button').evaluateAll(btns=>btns.map(b=>b.dataset.kind));}
+     assert.deepEqual(await order(),['join','swap_nbsp']);
+     await root.getByRole('button',{name:'Vérifier la série'}).click();
+     assert.match(await card.locator('.cs-feedback').textContent(),/Vérifie le report en marge/);
+     // Drag on desktop; choose a chip and use the controls on touch/keyboard.
+     if(width===1440){
+      await margin.locator('.cs-report-slot').nth(1).dragTo(margin.locator('.cs-report-slot').nth(0));
+     }else{
+      await margin.getByRole('button',{name:/Signe 2 en marge/}).click();
+      await card.getByRole('button',{name:'Déplacer le signe vers le début de la marge'}).click();
+     }
+     assert.deepEqual(await order(),['swap_nbsp','join']);
+     await root.getByRole('button',{name:'Vérifier la série'}).click();
+     assert.match(await card.locator('.cs-feedback').textContent(),/^Bien corrigé/);
+     await margin.getByRole('button',{name:/Signe 1 en marge/}).press('ArrowRight');
+     assert.deepEqual(await order(),['join','swap_nbsp']);
+     await margin.getByRole('button',{name:/Signe 2 en marge/}).press('ArrowLeft');
+     assert.deepEqual(await order(),['swap_nbsp','join']);
     }
     console.log(section,width,'OK');
    }

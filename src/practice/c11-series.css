@@ -37,3 +37,13 @@
 @media (max-width:600px){.cs-proof-layout{grid-template-columns:minmax(0,1fr);gap:.1rem}.cs-proof-margin{margin-top:.2rem}.cs-margin-label{display:inline;margin-inline-end:.35rem}.cs-margin-list{display:inline-flex;margin-inline-start:.3rem}}
 
 .cs-no-wrap{white-space:nowrap}
+.cs-report-slot{display:inline-flex;border-radius:.4rem}
+.cs-report-slot[draggable="true"]{cursor:grab}
+.cs-report-slot[draggable="true"] button{cursor:grab}
+.cs-report-slot.cs-dragging{opacity:.55}
+.cs-report-slot.cs-drop{outline:2px solid #164d80;outline-offset:2px}
+.cs-margin-actions{display:flex;gap:.25rem;flex-wrap:wrap;margin-top:.3rem}
+.cs-margin-actions[hidden]{display:none}
+.cs-margin-actions .rp-btn{padding:.24rem .44rem}
+.cs-margin-status{font-size:.85rem;margin:.2rem 0 0}
+.cs-margin-status:empty{display:none}

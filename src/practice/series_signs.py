@@ -6,9 +6,12 @@ import re
 
 SOURCE = Path(__file__).resolve().parents[1]
 SPACES = {' ': 'space', '\u00a0': 'nbsp', '\u202f': 'fine', '\u2002': 'demi'}
+SPACE_NAMES = {'space': 'une espace sécable', 'nbsp': 'une espace insécable',
+               'fine': 'une espace fine insécable', 'demi': 'une espace demi-cadratin'}
 LABELS = {
-    'join': 'Joindre', 'close_up': 'Rapprocher sans joindre', 'space': 'Espace sécable', 'nbsp': 'Espace insécable',
-    'fine': 'Espace fine insécable', 'demi': 'Espace demi-cadratin',
+    'join': 'Joindre', 'close_up': 'Rapprocher sans joindre',
+    **{key: f'Ajouter {name}' for key, name in SPACE_NAMES.items()},
+    **{f'swap_{key}': f'Remplacer par {name}' for key, name in SPACE_NAMES.items()},
     'insert': 'Insérer un caractère ou du texte', 'delete': 'Enlever un caractère',
     'delete_word': 'Enlever un mot', 'replace_char': 'Changer un caractère',
     'replace': 'Changer un mot ou un passage',
@@ -17,6 +20,7 @@ LABELS = {
     'prev': 'Sur la ligne précédente', 'next': 'Sur la ligne suivante',
 }
 ORDER = ['cap','lower','ital','roman','join','close_up','space','nbsp','fine','demi',
+         'swap_space','swap_nbsp','swap_fine','swap_demi',
          'insert','delete','delete_word','replace_char','replace','prev','next']
 PAYLOAD = {'insert','replace_char','replace'}
 
@@ -90,7 +94,7 @@ def actions(part, slug):
             continue
         old,new = before[a:b],after[c:d]
         if new in SPACES:
-            k = SPACES[new]
+            k = ('swap_' if old else '') + SPACES[new]
         elif not new:
             if old == ' ' and (before[a-1:a] == ' ' or before[b:b+1] == ' '):
                 begin, end = a, b
@@ -151,4 +155,10 @@ def bank():
         close_svg=svg_from_shapes(close_up,'495.3 335.6 12.8 6.4','source-close-up')
     result['close_up']={'texte':close_svg,'marge':close_svg}
     result['demi']={'texte':original['space']['texte'],'marge':result['insert']['marge']+demi}
+    # In replacement, carry the slash rather than the insertion stroke into the margin.
+    slash=result['replace_char']['texte']
+    insertion=result['insert']['marge']
+    for key in SPACE_NAMES:
+        assert result[key]['marge'].startswith(insertion), key
+        result[f'swap_{key}']={'texte':slash,'marge':slash+result[key]['marge'].removeprefix(insertion)}
     return {k:{**result[k], 'label':LABELS[k], 'payload':k in PAYLOAD} for k in ORDER}

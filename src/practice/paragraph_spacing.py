@@ -44,4 +44,4 @@ def render_paragraph_spacing():
 <p>Dans InDesign, utilise <strong>Texte &gt; Afficher les caractères masqués</strong> pour confirmer. Un blanc qui paraît large ne suffit pas à prouver qu’une espace a été tapée en trop.</p>
 <p class="num-sources">Modulo, p.&nbsp;91-93 et 234 · <a href="https://helpx.adobe.com/fr/indesign/desktop/language-and-proofing/glyphs-characters-and-expressions/view-or-show-hidden-characters.html">Adobe : afficher les caractères masqués</a></p>
 <noscript><p>Active JavaScript pour changer l’alignement et afficher les espaces.</p></noscript>
-</section><script defer src="../assets/c11-annotation.js?v=1"></script><script defer src="../assets/c11-div-signs.js?v=2"></script><script defer src="../assets/c11-paragraph-spacing.js?v=4"></script>'''
+</section><script defer src="../assets/c11-annotation.js?v=1"></script><script defer src="../assets/c11-div-signs.js?v=3"></script><script defer src="../assets/c11-paragraph-spacing.js?v=4"></script>'''

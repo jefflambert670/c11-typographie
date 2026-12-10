@@ -20,6 +20,10 @@
   const ital=(part,n)=>Boolean(part.italic_choices?.[n]??part.italic);
   const spaceSigns=new Map([[" ","·"],[" ","◦"],[" ","˙"],[" ","□"]]);
   const spaces=new Set(["space","nbsp","fine","demi"]);
+  const replacements=new Set([...spaces].map(s=>"swap_"+s));
+  if([...keys].some(k=>spaces.has(k)||replacements.has(k))){
+    for(const s of ["space","nbsp","fine"]){keys.add(s);keys.add("swap_"+s);}
+  }
   const chars=new Set(["cap","lower","delete","replace_char"]);
   function material(row){
     let text="",fixed="";
@@ -64,7 +68,8 @@
       if(note.kind===kind && note.a>=a && note.b<=b && note.b>note.a)return true;
     }
     const identical=note.kind===expected.kind;
-    const equivalentFine=(data.slug==="nombres" && expected.kind==="fine" && note.kind==="nbsp");
+    const equivalentFine=data.slug==="nombres" &&
+      ((expected.kind==="fine" && note.kind==="nbsp")||(expected.kind==="swap_fine" && note.kind==="swap_nbsp"));
     if(!identical&&!equivalentFine)return false;
     if(expected.kind==="prev"||expected.kind==="next")return note.a>=expected.a && note.b<=expected.b && note.b>note.a;
     if(expected.payload!==undefined){
@@ -119,15 +124,22 @@
       const marginButton=button("Reporter le signe",()=>{
         if(!mode){choice.textContent="Choisis d’abord un signe DIV.";return;}
         const sign=mode;
-        const pending=notes.find(n=>!marginNotes.some(m=>m.target===n.id));
+        const available=notes.filter(n=>!marginNotes.some(m=>m.source===n.id));
+        const matching=available.find(n=>n.id===lastNote && n.kind===sign)||available.find(n=>n.kind===sign);
+        const pending=matching||available[0];
         if(!pending){choice.textContent="Pose d’abord le signe dans le texte.";return;}
-        marginNotes.push({target:pending.id,kind:sign});
+        const report={id:++marginCounter,source:pending.id,kind:sign,payload:bank[sign].payload?pending.payload:""};
+        marginNotes.push(report);
+        selectedMargin=null;
         feedback.hidden=true;renderNotes();
       });
-      margin.append(marginHead,marginButton,marginList);
+      const marginActions=el("div",undefined,"cs-margin-actions");
+      const marginStatus=el("p",undefined,"cs-margin-status");marginStatus.setAttribute("role","status");
+      margin.append(marginHead,marginButton,marginList,marginActions,marginStatus);
       layout.append(paper,margin);
       const notesList=el("div",undefined,"cs-marks");
-      let notes=[],marginNotes=[],counter=0,selected,base,extending=false,cursor=0;
+      let notes=[],marginNotes=[],counter=0,marginCounter=0,lastNote,
+        selectedMargin=null,dragged=null,selected,base,extending=false,cursor=0;
       function caret(at){
         const end=at===text.length;
         const rect=geometry(line,end?at-1:at,end?at:at+1)[0];
@@ -180,32 +192,90 @@
           const where=text.slice(note.a,note.b);
           const label=`${number}. ${bank[note.kind].label}${where.trim()? ` (« ${where} »)`:""}`;
           entry.append(el("span",label),button(`Retirer le signe ${number}`,()=>{
-            notes=notes.filter(n=>n!==note);marginNotes=marginNotes.filter(n=>n.target!==note.id);
+            notes=notes.filter(n=>n!==note);marginNotes=marginNotes.filter(n=>n.source!==note.id);
             feedback.hidden=true;renderNotes();paint();line.focus({preventScroll:true});
           }));
           notesList.append(entry);
         });
-        for(const report of marginNotes){
-          const k=notes.findIndex(note=>note.id===report.target);
-          if(k<0)continue;
-          const note=notes[k],number=k+1;
-          const entry=button(String(number),()=>{
-            marginNotes=marginNotes.filter(m=>m!==report);feedback.hidden=true;renderNotes();marginButton.focus();
+        marginActions.replaceChildren();
+        marginActions.hidden=true;
+        for(const [i,report] of marginNotes.entries()){
+          const entry=button(String(i+1),()=>{
+            selectedMargin=selectedMargin===report.id?null:report.id;
+            renderNotes();
+            marginList.querySelector(`[data-report-id="${report.id}"]`)?.focus({preventScroll:true});
           });
-          entry.setAttribute("aria-label",`Retirer le signe en marge ${number} : ${bank[report.kind].label}`);
+          entry.dataset.reportId=report.id;
+          entry.dataset.kind=report.kind;
+          entry.setAttribute("aria-label",`Signe ${i+1} en marge : ${bank[report.kind].label}`);
+          entry.setAttribute("aria-pressed",String(selectedMargin===report.id));
           entry.prepend(glyph(report.kind));
-          if(note.payload && bank[report.kind].payload)entry.append(el("span",note.payload,"cs-preserve"));
-          marginList.append(entry);
+          if(report.payload)entry.append(el("span",report.payload,"cs-preserve"));
+          const slot=el("span",undefined,"cs-report-slot");
+          slot.draggable=true;
+          slot.addEventListener("dragstart",e=>{
+            dragged=report.id;
+            e.dataTransfer.setData("text/plain",String(report.id));
+            e.dataTransfer.effectAllowed="move";
+            slot.classList.add("cs-dragging");
+          });
+          slot.addEventListener("dragend",()=>{
+            dragged=null;slot.classList.remove("cs-dragging");
+            marginList.querySelectorAll(".cs-drop").forEach(n=>n.classList.remove("cs-drop"));
+          });
+          slot.addEventListener("dragover",e=>{
+            if(dragged===null || dragged===report.id)return;
+            e.preventDefault();e.dataTransfer.dropEffect="move";slot.classList.add("cs-drop");
+          });
+          slot.addEventListener("dragleave",()=>slot.classList.remove("cs-drop"));
+          slot.addEventListener("drop",e=>{
+            if(dragged===null || dragged===report.id)return;
+            e.preventDefault();
+            const from=dragged;dragged=null;
+            moveReport(from,i);
+          });
+          entry.addEventListener("keydown",e=>{
+            if(e.key==="ArrowLeft" || e.key==="ArrowRight"){
+              e.preventDefault();moveReport(report.id,i+(e.key==="ArrowLeft"?-1:1));
+            }else if(e.key==="Delete" || e.key==="Backspace"){
+              e.preventDefault();removeReport(report.id);
+            }
+          });
+          slot.append(entry);marginList.append(slot);
+          if(report.id===selectedMargin){
+            const previous=button("←",()=>moveReport(report.id,i-1));
+            const next=button("→",()=>moveReport(report.id,i+1));
+            previous.setAttribute("aria-label","Déplacer le signe vers le début de la marge");
+            next.setAttribute("aria-label","Déplacer le signe vers la fin de la marge");
+            previous.disabled=i===0;next.disabled=i===marginNotes.length-1;
+            marginActions.append(previous,next,button("Retirer le signe en marge",()=>removeReport(report.id)));
+            marginActions.hidden=false;
+          }
         }
         marginButton.setAttribute("aria-label",`Reporter le signe, marge de la phrase ${rowIndex+1}`);
       }
+      function moveReport(id,to){
+        const from=marginNotes.findIndex(m=>m.id===id);
+        if(from<0||to<0||to>=marginNotes.length||from===to)return;
+        const [report]=marginNotes.splice(from,1);
+        marginNotes.splice(to,0,report);
+        selectedMargin=id;
+        feedback.hidden=true;renderNotes();
+        marginStatus.textContent=`Signe déplacé à la position ${to+1}.`;
+        marginList.querySelector(`[data-report-id="${id}"]`)?.focus({preventScroll:true});
+      }
+      function removeReport(id){
+        marginNotes=marginNotes.filter(m=>m.id!==id);
+        selectedMargin=null;
+        feedback.hidden=true;renderNotes();marginButton.focus({preventScroll:true});
+      }
       renderNotes();
       function candidates(){
-        if(mode==="delete")return individual;
+        if(mode==="delete"||mode==="replace_char")return individual;
         if(chars.has(mode))return visible;
-        if(mode==="insert")return gaps;
+        if(mode==="insert"||spaces.has(mode))return gaps;
         if(mode==="join"||mode==="close_up")return blanks;
-        if(spaces.has(mode))return [...blanks,...visible.filter(([a])=>/[-\u2011]/.test(text[a])),...gaps].sort((a,b)=>a[0]-b[0]||b[1]-a[1]);
+        if(replacements.has(mode))return [...blanks,...individual];
         return words;
       }
       function hit(x,y){
@@ -241,13 +311,16 @@
           if(notes.some(n=>(n.a===a&&n.b===b)||(n.a<b&&n.b>a))){
             hint.textContent="Retire d’abord le signe déjà posé à cet endroit.";return;
           }
-          notes.push({a,b,kind,payload:field.value,id:++counter});
+          if(spaces.has(kind) && a!==b){hint.textContent="Choisis un point où il manque une espace, ou utilise le signe de remplacement.";return;}
+          if(replacements.has(kind) && b-a!==1 && !/^[ \u00a0\u202f\u2002]+$/u.test(old)){hint.textContent="Pose le trait oblique sur le caractère ou le blanc à remplacer.";return;}
+          lastNote=++counter;
+          notes.push({a,b,kind,payload:field.value,id:lastNote});
           feedback.hidden=true;status.textContent="";
           renderNotes();close();line.focus({preventScroll:true});
         }
         const commit=button("Poser le signe",save);
         panel.append(commit);
-        if(a!==b && !chars.has(kind))panel.append(button(extending?"Touche la fin du passage":"Étendre la sélection",e=>{
+        if(a!==b && !chars.has(kind) && !replacements.has(kind))panel.append(button(extending?"Touche la fin du passage":"Étendre la sélection",e=>{
           extending=true;e.currentTarget.textContent="Touche la fin du passage";line.focus({preventScroll:true});
         }));
         panel.append(button("Annuler",()=>{close();line.focus({preventScroll:true});}));
@@ -306,7 +379,8 @@
         }
         const textOK=matched===model.marks.length&&remaining.length===0;
         const entries=margin(), inOrder=[...placed].sort((a,b)=>a.a-b.a||a.b-b.b);
-        const marginOK=inOrder.every((note,i)=>entries[i]?.target===note.id && entries[i]?.kind===note.kind);
+        const marginOK=entries.length===inOrder.length && inOrder.every((note,i)=>
+          entries[i]?.kind===note.kind && norm(entries[i].payload||"")===norm(note.payload||""));
         const ok=textOK&&marginOK;if(ok)count++;
         const label=el("strong",ok?model.marks.length?"Bien corrigé.":"Bien vu : rien à changer.":"À revoir.");
         const solution=el("p",undefined,"cs-preserve");
