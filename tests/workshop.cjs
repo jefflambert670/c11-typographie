@@ -2,11 +2,26 @@ const {chromium}=require(process.env.PLAYWRIGHT_MODULE||'playwright');
 const assert=require('assert/strict'),fs=require('fs'),path=require('path');
 const url='file://'+path.resolve(__dirname,'../docs/correction-epreuves/index.html')+'#atelier';
 fs.mkdirSync('test-results/screenshots',{recursive:true});
+async function checkProofSpacing(page){
+ const lines=await page.locator('.wp-text-line').evaluateAll(rows=>rows.map(row=>{
+  const words=[...row.querySelectorAll('.wp-word')].map(word=>word.getBoundingClientRect());
+  const spaces=words.slice(1).map((word,i)=>word.left-words[i].right);
+  return {spaces,fits:words.at(-1).right<=row.getBoundingClientRect().right-12};
+ }));
+ assert.equal(lines.length,3);
+ for(const {spaces,fits} of lines){
+  assert.ok(spaces.length>0&&spaces.every(width=>width>=4),JSON.stringify(lines));
+  assert.ok(fits,JSON.stringify(lines));
+ }
+ // The intentionally joined words in the third line must remain joined.
+ assert.equal(await page.locator('[data-word-target="w:2:0"]').textContent(),'Leclub');
+}
 (async()=>{
  const browser=await chromium.launch({headless:true,channel:'chrome'});
  const context=await browser.newContext({offline:true,viewport:{width:1450,height:1100}}),p=await context.newPage(),errors=[],requests=[];
  p.on('pageerror',e=>errors.push(e.message));p.on('request',r=>{if(!/^(file:|data:)/.test(r.url()))requests.push(r.url())});
  await p.goto(url);assert.equal(await p.locator('#c11-tab-review').getAttribute('aria-selected'),'true');assert.equal(await p.locator('[role=tab]').count(),6);
+ await checkProofSpacing(p);
  assert.equal(await p.locator('[data-wp-card]').count(),9);assert.equal(await p.locator('[data-margin-target]').count(),18);
  const bank=id=>p.locator(`[data-wp-card="${id}"]`),letter=key=>p.locator(`[data-letter-target="${key}"]`),gap=key=>p.locator(`[data-gap-target="${key}"] .wp-gap-hit`),word=key=>p.locator(`[data-word-target="${key}"]`),margin=key=>p.locator(`[data-margin-target="${key}"]`);
  // A native drag leaves an incorrect mark where dropped, then gives useful feedback.
@@ -47,7 +62,7 @@ fs.mkdirSync('test-results/screenshots',{recursive:true});
  await p.locator('[data-practice-view="workshop"]').click();assert.equal(await p.locator('[data-wp-placement]').count(),14);await p.locator('#c11-tab-letters').click();await p.locator('#c11-tab-review').click();assert.equal(await p.locator('[data-wp-placement]').count(),14);
  await p.locator('#c11-practical-workshop [data-open-memo]').click();assert.equal(await p.locator('#c11-memo').isVisible(),true);await p.keyboard.press('Escape');
  await p.locator('[data-practice-view="quiz"]').click();assert.match(await p.locator('#study-review-count').textContent(),/Question 2 sur 8/);
- const mobile=await context.newPage();await mobile.setViewportSize({width:320,height:740});await mobile.goto(url);assert.equal(await mobile.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
+ const mobile=await context.newPage();await mobile.setViewportSize({width:320,height:740});await mobile.goto(url);await checkProofSpacing(mobile);assert.equal(await mobile.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
  await mobile.locator('[data-wp-card="letter_e"]').click();await mobile.locator('[data-letter-target="c:0:2:3"]').click();assert.equal(await mobile.locator('[data-letter-target="c:0:2:3"]').getAttribute('data-placed-card'),'letter_e');
  await mobile.locator('#wp-board-scroll').evaluate(e=>e.scrollLeft=0);await mobile.locator('[data-margin-target="m:0:left:0"]').click();assert.equal(await mobile.locator('[data-wp-placement]').count(),2);
  await mobile.locator('#wp-board-scroll').screenshot({path:'test-results/screenshots/atelier-mobile320.png'});assert.equal(await mobile.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);

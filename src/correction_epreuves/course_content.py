@@ -28,13 +28,14 @@ def make_content(a, letter_sign, delete_sign):
     def label(kind):
         return f'<img class="source-label" src="{a["labels"][kind]}" alt="" aria-hidden="true">'
 
-    def format_scene(kind,word=None,stage=2,prefix=None,suffix='.'):
-        defaults={'caps':('paris','Lis '),'italic':('Roméo et Juliette','La troupe répète la pièce '),'bold':('important','C’est '),'lower':('Chat','Le mot '),'roman':('Titre','Le mot ')}
+    def format_scene(kind,word=None,stage=2,prefix=None,suffix=None):
+        defaults={'caps':('paris','Nous visiterons '),'italic':('Roméo et Juliette','La troupe répète la pièce '),'bold':('important','C’est '),'lower':('Chat','Le mot '),'roman':('Titre','Le mot ')}
         word=word or defaults[kind][0];prefix=defaults[kind][1] if prefix is None else prefix
+        suffix=(' en juin.' if kind=='caps' else '.') if suffix is None else suffix
         content=word
         if kind=='roman' and stage!=3: content=f'<em>{word}</em>'
         if stage==3:
-            if kind=='caps': content=word.upper()
+            if kind=='caps': content=word[0].upper()+word[1:]
             elif kind=='lower': content=word.lower()
             elif kind=='italic': content=f'<em>{word}</em>'
             elif kind=='bold': content=f'<strong>{word}</strong>'
@@ -42,10 +43,13 @@ def make_content(a, letter_sign, delete_sign):
             if kind=='lower':
                 mark=a['lower'].replace('class="source-lower"','class="source-lower study-lower-mark"')
                 content=f'<span class="study-first">{word[0]}{mark}</span>'+word[1:]
+            elif kind=='caps':
+                content=f'<span class="study-first">{word[0]}{a[kind]}</span>'+word[1:]
             else: content+=a[kind]
         text=prefix+f'<span class="study-styled-word {"study-result" if stage==3 else ""}">{content}</span>'+suffix
         action={'caps':'capitales','italic':'italique','bold':'gras','lower':'bas-de-casse, ou minuscules','roman':'romain, en caractères droits'}[kind]
-        return scene(text,label(kind) if stage==2 else '',f'{prefix}{word}{suffix} '+('Mise en '+action+' demandée dans la marge.' if stage==2 else ''),'Texte corrigé' if stage==3 else 'Épreuve annotée' if stage==2 else 'Texte à modifier')
+        readable=word[0].upper()+word[1:] if kind=='caps' and stage==3 else word
+        return scene(text,label(kind) if stage==2 else '',f'{prefix}{readable}{suffix} '+('Mise en '+action+' demandée dans la marge.' if stage==2 else ''),'Texte corrigé' if stage==3 else 'Épreuve annotée' if stage==2 else 'Texte à modifier')
 
     def small_card(title,text,visual,result):
         return f'<article class="study-card"><h3>{title}</h3><p>{text}</p>{visual}<p class="study-card-result">Résultat : {result}</p></article>'
@@ -66,15 +70,15 @@ def make_content(a, letter_sign, delete_sign):
 
     forms_cards='<div class="study-cards">'+small_card('Bas-de-casse : bdc','Cette mention demande de passer en minuscules. Ici, seul le C est à modifier.',format_scene('lower'),'Le mot chat.')+small_card('Romain : rom.','Cette mention demande des caractères droits. Ici, le mot est d’abord en italique.',format_scene('roman'),'Le mot Titre.')+'</div>'
     forms_questions=[
-        dict(q='Quelle forme du mot demande cette annotation?',visual=format_scene('caps'),a=['PARIS','Paris','paris'],ok=0,why='Les trois traits et la mention « cap. » demandent une mise en capitales de tout le mot.',hints=['','Cette proposition ne met que la première lettre en capitale.','Le mot n’a pas été modifié.']),
+        dict(q='Quelle forme du nom demande cette annotation?',visual=format_scene('caps'),a=['PARIS','Paris','paris'],ok=1,why='Les trois traits visent seulement le p. Le nom Paris prend une capitale initiale.',hints=['Les autres lettres ne sont pas soulignées.','','Le p doit passer en capitale.']),
         dict(q='Quelle mise en forme est demandée pour le titre du roman?',visual=format_scene('italic',word='Le Petit Prince',prefix='Le club de lecture a choisi le roman '),a=['Le gras','L’italique','Les capitales'],ok=1,why='Le soulignement simple et la mention « ital. » dans la marge demandent l’italique.',hints=['Le gras utilise le soulignement ondulé et la mention « gr. ».','','Les capitales utilisent trois traits et « cap. ».']),
         dict(q='Choisis le résultat qui correspond à la marge.',visual=format_scene('bold'),a=['En italique','En romain maigre','En gras'],examples=['<em>important</em>','important','<strong>important</strong>'],ok=2,why='Le soulignement ondulé et « gr. » demandent le gras.',hints=['La marge indique « gr. », et non « ital. ».','La correction demande un mot en gras.','']),
         dict(q='Que devient ce mot après la consigne bdc?',visual=format_scene('lower'),a=['CHAT','Chat','chat'],ok=2,why='« bdc » signifie bas-de-casse, c’est-à-dire minuscules. Le C devient c.',hints=['Cette proposition met le mot en capitales.','Le C est encore une capitale.','']),
         dict(q='Quel résultat correspond à la consigne rom.?',visual=format_scene('roman'),a=['Garder le mot en italique','Mettre le mot en caractères droits','Mettre le mot en capitales'],examples=['<em>Titre</em>','Titre','TITRE'],ok=1,why='« rom. » demande une mise en romain, avec des caractères droits.',hints=['La correction demande de quitter l’italique.','','« rom. » ne demande pas de changer la casse des lettres.']),
-        dict(q='Applique la consigne à ce nouveau mot.',visual=format_scene('caps',word='info',prefix='Lis '),a=['Info','info','INFO'],ok=2,why='Les trois traits et « cap. » demandent des capitales pour tout le mot : INFO.',hints=['Tout le mot doit être en capitales.','La mise en capitales n’a pas été appliquée.',''])
+        dict(q='Applique la consigne à ce nom de ville.',visual=format_scene('caps',word='montréal',prefix='Le train pour ',suffix=' part à midi.'),a=['MONTRÉAL','montréal','Montréal'],ok=2,why='Seul le m est souligné. On écrit Montréal.',hints=['Les autres lettres restent en minuscules.','Le m doit passer en capitale.','']),
     ]
     forms={'id':'format','number':5,'title':'Mise en forme','intro':'Trois exemples pour reconnaître les capitales, l’italique et le gras, puis deux rappels sur les minuscules et le romain. On apprend à lire les consignes, avant de travailler les règles typographiques.','cases':[
-        dict(id='caps',name='Capitales',scenes=[format_scene('caps',stage=i) for i in range(4)],steps=[['Lire la demande','On veut mettre tout le mot « paris » en capitales.'],['Marquer le texte','On souligne le mot avec les trois traits du signe du PDF.'],['Indiquer la consigne dans la marge','On écrit la mention « cap. » encerclée. C’est une consigne de mise en forme.'],['Lire le résultat','Toutes les lettres passent en capitales : PARIS.']]),
+        dict(id='caps',name='Capitales',scenes=[format_scene('caps',stage=i) for i in range(4)],steps=[['Lire la demande','Paris est un nom de ville. Seule sa première lettre doit être en capitale.'],['Marquer le texte','On trace le signe des capitales sous le p seulement.'],['Indiquer la consigne dans la marge','La mention « cap. » encerclée confirme que la lettre marquée doit passer en capitale.'],['Lire le résultat','On écrit Paris avec un P majuscule. Les autres lettres restent en minuscules.']]),
         dict(id='italic',name='Italique',scenes=[format_scene('italic',stage=i) for i in range(4)],steps=[['Lire la demande','Roméo et Juliette est le titre de la pièce. On le met en italique.'],['Marquer le texte','On souligne tout le titre d’un trait simple.'],['Indiquer la consigne dans la marge','La mention « ital. » encerclée précise l’italique demandé.'],['Lire le résultat','Tout le titre est composé en italique. La mention marginale ne fait pas partie du texte final.']]),
         dict(id='bold',name='Gras',scenes=[format_scene('bold',stage=i) for i in range(4)],steps=[['Lire la demande','On veut mettre le mot « important » en gras.'],['Marquer le texte','On utilise le soulignement ondulé du PDF.'],['Indiquer la consigne dans la marge','La mention « gr. » encerclée demande le gras.'],['Lire le résultat','Le mot est maintenant en gras.']])
     ],'cardsTitle':'Deux indications à reconnaître aussi','cards':forms_cards,'questions':forms_questions,'quizIntro':'Six questions sur les cinq indications présentées dans cette leçon.','previous':'spaces','next':'review','source':'Page 2 : capitales, bas-de-casse, italique, gras et romain. Les mentions marginales encerclées sont des extraits du PDF, sans reconstruction de leur lettrage.'}
@@ -94,6 +98,6 @@ def make_content(a, letter_sign, delete_sign):
         dict(topic='Espaces',lesson='spaces',q='Quelle espace cette annotation demande-t-elle?',visual=space_scene(left='10',right='kg',symbol='nbsp'),a=['Une espace fine','Une espace courante','Une espace insécable'],ok=2,why='Le carré avec un dièse désigne l’espace insécable.',hints=['L’espace fine utilise le carré avec un X.','L’espace courante est indiquée par le dièse seul.','']),
         dict(topic='Espaces',lesson='spaces',q='Quel texte correspond au signe joindre?',visual=space_scene('join',left='Elle vient tou',right='jours.'),a=['Elle vient toujours.','Elle vient tou jours.','Elle vient tous jours.'],ok=0,why='On enlève l’espace marquée pour joindre « tou » et « jours ».',hints=['','L’espace doit disparaître.','Aucune lettre à ajouter n’est indiquée.']),
         dict(topic='Mise en forme',lesson='format',q='Comment le titre du roman doit-il être composé?',visual=format_scene('italic',word='Alice au pays des merveilles',prefix='La bibliothèque présente le roman '),a=['En gras','En italique','En capitales'],examples=['<strong>Alice au pays des merveilles</strong>','<em>Alice au pays des merveilles</em>','ALICE AU PAYS DES MERVEILLES'],ok=1,why='La marge indique « ital. » : le titre passe en italique.',hints=['La marge ne demande pas « gr. ».','','La mention demandée est « ital. ».']),
-        dict(topic='Mise en forme',lesson='format',q='Choisis la forme demandée par l’annotation.',visual=format_scene('caps',word='alerte',prefix='Lis '),a=['Alerte','alerte','ALERTE'],ok=2,why='Les trois traits et « cap. » demandent des capitales pour tout le mot.',hints=['Il faut mettre toutes les lettres en capitales.','La consigne n’a pas été appliquée.',''])
+        dict(topic='Mise en forme',lesson='format',q='Choisis la forme demandée par l’annotation.',visual=format_scene('caps',word='québec',prefix='La rencontre aura lieu à '),a=['QUÉBEC','québec','Québec'],ok=2,why='Les trois traits visent seulement le q. On écrit Québec.',hints=['Les autres lettres restent en minuscules.','Le q doit passer en capitale.','']),
     ]
     return spaces,forms,review_questions

@@ -38,13 +38,16 @@ fs.mkdirSync('test-results/screenshots',{recursive:true});
  for(const kind of ['caps','italic','bold']){
   await page.locator(`#c11-lesson-format [data-study-case="${kind}"]`).click();await page.locator('#c11-lesson-format [data-study-step="2"]').click();
   assert.equal(await page.locator('#study-format-scene .source-label').evaluate(img=>img.complete&&img.naturalWidth>0),true);
-  if(kind==='caps')assert.equal(await page.locator('#study-format-scene .source-caps path').count(),3);
+  if(kind==='caps'){
+   assert.equal(await page.locator('#study-format-scene .source-caps path').count(),3);
+   assert.equal(await page.locator('#study-format-scene .study-first').textContent(),'p');
+  }
   await page.locator('#c11-lesson-format [data-study-step="3"]').click();
-  if(kind==='caps')assert.equal(await page.locator('#study-format-scene .study-text').textContent(),'Lis PARIS.');
+  if(kind==='caps')assert.equal(await page.locator('#study-format-scene .study-text').textContent(),'Nous visiterons Paris en juin.');
   if(kind==='italic')assert.equal(await page.locator('#study-format-scene em').textContent(),'Roméo et Juliette');
   if(kind==='bold')assert.equal(await page.locator('#study-format-scene strong').textContent(),'important');
  }
- await page.locator('#study-format-start').click();for(const a of [0,1,2,2,1,2]){await page.locator('#study-format-options .course-option').nth(a).click();await page.locator('#study-format-question-next').click();}assert.match(await page.locator('#study-format-question').textContent(),/Résultat : 6 \/ 6/);
+ await page.locator('#study-format-start').click();for(const a of [1,1,2,2,1,2]){await page.locator('#study-format-options .course-option').nth(a).click();await page.locator('#study-format-question-next').click();}assert.match(await page.locator('#study-format-question').textContent(),/Résultat : 6 \/ 6/);
  await page.locator('#c11-tab-spaces').click();assert.match(await page.locator('#study-spaces-count').textContent(),/Question 2 sur 6/);
  for(const a of [0,2,0,2,1]){await page.locator('#study-spaces-options .course-option').nth(a).click();await page.locator('#study-spaces-question-next').click();}assert.match(await page.locator('#study-spaces-question').textContent(),/Résultat : 5 \/ 6/);
  await page.locator('#c11-tab-review').click();await page.locator('[data-practice-view="quiz"]').click();await page.locator('#study-review-start').click();await page.locator('#study-review-options .course-option').nth(0).click();await page.locator('#study-review-options .course-option').nth(1).click();await page.locator('#study-review-question-next').click();
