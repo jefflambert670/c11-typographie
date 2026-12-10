@@ -22,8 +22,17 @@
     return el(part.italic ? "em" : emphatic ? "strong" : "span", part.choices[choice]);
   }
   function sentence(dest, row, part) {
-    row.text.split(/(\{\d+\})/).forEach((fragment, i) => {
-      dest.append(i % 2 ? part(Number(fragment.slice(1, -1))) : document.createTextNode(fragment));
+    const pieces = row.text.split(/(\{\d+\})/);
+    pieces.forEach((fragment, i) => {
+      if (i % 2 === 0) { dest.append(document.createTextNode(fragment)); return; }
+      const node = part(Number(fragment.slice(1, -1)));
+      const mark = pieces[i+1]?.match(/^[.,;:!?]+/)?.[0];
+      if (!mark || !node.classList.contains("cs-token")) { dest.append(node); return; }
+      // Keep sentence punctuation with an interactive form, even when a long button wraps.
+      pieces[i+1] = pieces[i+1].slice(mark.length);
+      const group = el("span", undefined, "cs-token-end");
+      group.append(node, document.createTextNode(mark));
+      dest.append(group);
     });
   }
   function openLot(i, focus = true) {

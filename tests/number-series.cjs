@@ -50,6 +50,13 @@ const path=require('node:path');
     assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
     if(section==='capitales'&&i===1){
      assert.equal(await root.locator('.cs-feedback em').first().textContent(),'Le ciel de Montréal');
+     const name=cards.nth(3).locator('.cs-token-end');
+     assert.equal(await name.textContent(),'Bibliothèque et Archives nationales du Québec.');
+     assert.ok(await name.evaluate(e=>{
+      const r=document.createRange();r.selectNode(e.lastChild);
+      const mark=r.getBoundingClientRect(),button=e.firstChild.getBoundingClientRect();
+      return mark.top<button.bottom && mark.bottom>button.top && mark.right<=e.getBoundingClientRect().right+.5;
+     }));
     }
     if(section==='abreviations'&&i===1){
      assert.match(await cards.nth(2).locator('.cs-feedback').textContent(),/inc\.\?.*Modulo, p. 119/);

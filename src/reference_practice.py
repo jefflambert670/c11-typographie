@@ -84,7 +84,7 @@ def render_reference(slug, source):
         rules, rows, instruction = SERIES_BY_SECTION[slug]
         series_link = '<a href="#series">Séries de 10 phrases</a>'
         series_data = json.dumps({'rules': rules, 'series': rows}, ensure_ascii=False).replace('<', '\\u003c')
-        script_version = '?v=2' if slug == 'capitales' else ''
+        script_version = '?v=3' if slug == 'capitales' else ''
         before = before.replace('</head>', f'<link rel="stylesheet" href="../assets/c11-series.css{script_version}"></head>', 1)
         series = f'''<section class="rp-section" id="series" aria-labelledby="series-title">
 <h3 id="series-title">Séries de 10 phrases</h3>

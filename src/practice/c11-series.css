@@ -6,3 +6,5 @@
 .cs-feedback p{margin:.15rem 0}.cs-feedback ul{margin:.3rem 0;padding-inline-start:1.2rem}.cs-feedback li+li{margin-top:.35rem}
 .cs-status{scroll-margin-top:5rem}.cs-status:empty{margin:0}.cs-actions{margin-top:.9rem}
 .cs-token:focus-visible,.cs-options button:focus-visible{outline:3px solid #164d80;outline-offset:2px}
+
+.cs-token-end{display:inline-block;white-space:nowrap;max-inline-size:100%}.cs-token-end>.cs-token.rp-btn{max-inline-size:calc(100% - .8em)}
