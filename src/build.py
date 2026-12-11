@@ -23,6 +23,19 @@ sys.path.insert(0, str(COURSE))
 from practice.series_signs import bank as series_bank
 import json
 
+def mobile_memo(html):
+    # Keep the table semantics in browsers that infer roles from CSS display.
+    roles = {'table': 'table', 'thead': 'rowgroup', 'tbody': 'rowgroup',
+             'tr': 'row', 'td': 'cell'}
+    def memo(match):
+        return re.sub(r'<(table|thead|tbody|tr|td|th)\b([^>]*)>',
+                      lambda tag: '<' + tag[1] + ' role="' +
+                      (('rowheader' if 'scope="row"' in tag[2] else 'columnheader')
+                       if tag[1] == 'th' else roles[tag[1]]) + '"' + tag[2] + '>',
+                      match[0])
+    return re.sub(r'<table class="num-table"[^>]*>.*?</table>', memo, html, flags=re.S)
+
+
 DOCS.mkdir(exist_ok=True)
 (DOCS / 'assets').mkdir(exist_ok=True)
 (DOCS / 'correction-epreuves').mkdir(exist_ok=True)
@@ -31,9 +44,7 @@ DOCS.mkdir(exist_ok=True)
 for reference in sorted((SOURCE / 'references').glob('*.html')):
     destination = DOCS / reference.stem
     destination.mkdir(exist_ok=True)
-    html = french_quotes(render_reference(reference.stem, reference.read_text()))
-    # Emergency wrapping must not break a guillemet from its word.
-    html = html.replace('</style></head>', '.num-table td{overflow-wrap:normal}</style></head>', 1)
+    html = mobile_memo(french_quotes(render_reference(reference.stem, reference.read_text())))
     (destination / 'index.html').write_text(html)
 shutil.copy2(SOURCE / 'site.css', DOCS / 'assets/site.css')
 for asset in (PRACTICE_CSS, PRACTICE_JS, "c11-annotation.js", "c11-series.css", "c11-series.js", "c11-paragraph-spacing.css", "c11-paragraph-spacing.js", "c11-hidden.css", "InDesignHidden-Regular.otf", "InDesignHidden-LICENCE.txt"):

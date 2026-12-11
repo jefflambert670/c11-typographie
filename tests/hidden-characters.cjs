@@ -23,6 +23,9 @@ const path=require('node:path');
    assert.deepEqual(legend,['\uE020','\uE0A0','\uE209','\uE202']);
    assert.equal(await p.evaluate(async()=> (await document.fonts.load('16px "C11 InDesign Hidden"', '\uE020'))[0]?.status),'loaded');
    assert.match(await visible.first().evaluate(e=>getComputedStyle(e).fontFamily),/C11 InDesign Hidden/);
+   const size=(selector)=>p.locator(selector).first().evaluate(e=>parseFloat(getComputedStyle(e).fontSize));
+   assert.ok(await size('.cs-space-symbol') >= 1.5 * await size('.cs-sentence'));
+   assert.ok(await size('.cs-legend-glyph') >= 2 * await size('.cs-space-legend'));
    assert.deepEqual(await layouts(),before);
    assert.equal(await p.evaluate(()=> document.documentElement.scrollWidth<=innerWidth),true);
    await p.getByRole('button',{name:'Masquer les repères',exact:true}).click();
@@ -41,6 +44,7 @@ const path=require('node:path');
     assert.equal(await card.locator('.cps-dot[data-double]').count(),2);
     assert.equal(await card.locator('.cps-dot').first().textContent(),'\uE020');
     assert.match(await card.locator('.cps-dot').first().evaluate(e=>getComputedStyle(e).fontFamily),/C11 InDesign Hidden/);
+    assert.ok(await size('.cps-dot') >= 1.5 * await size('.cps-copy'));
    }
    console.log(slug,width,'glyphes et mise en page OK');
   }

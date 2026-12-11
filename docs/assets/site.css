@@ -1,3 +1,5 @@
+/* La césure automatique est désactivée. Les coupures des exemples sont voulues. */
+html{-webkit-hyphens:none;hyphens:none;overflow-wrap:normal;word-break:normal}
 :root{--portal-ink:#182331;--portal-blue:#164d80;--portal-muted:#536171;--portal-line:#cbd4dd;--portal-red:#ae2536;--portal-paper:#fff;--portal-bg:#f4f6f8}
 .c11-home{margin:0;background:var(--portal-bg);color:var(--portal-ink);font:16px/1.6 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
 .c11-home *,.portal-chrome,.portal-chrome *{box-sizing:border-box}
@@ -36,3 +38,13 @@
 .c11-instructions li+li{margin-block-start:.28rem}
 .c11-instruction-help summary{cursor:pointer;font-weight:650;width:fit-content;max-inline-size:100%}
 .c11-instruction-help p{margin:.65rem 0 .25rem}
+
+/* Les mots restent entiers : sur téléphone, chaque ligne du mémo se lit en bloc. */
+@media screen and (max-width: 560px) {
+  .num-table,.num-table tbody,.num-table tbody tr,.num-table tbody th,.num-table tbody td{display:block;width:auto}
+  .num-table thead{position:absolute;width:1px;height:1px;padding:0;clip-path:inset(50%);overflow:hidden;white-space:nowrap}
+  .num-table tbody th[scope="row"]{background:#edf3f8;border-bottom:0;padding:.55rem .65rem;color:var(--portal-ink);font-size:.9rem}
+  .num-table tbody td{padding:.35rem .65rem .5rem;border-bottom:0;font-size:.9rem}
+  .num-table tbody td:last-child{padding-top:0;padding-bottom:.7rem;border-bottom:1px solid var(--portal-line)}
+  .num-table tbody tr:last-child td:last-child{border-bottom:0}
+}

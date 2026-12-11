@@ -9,6 +9,9 @@
   font: 400 1em/1 "C11 InDesign Hidden", sans-serif;
   font-synthesis: none;
 }
-.cps-dot.c11-hidden-glyph[data-double] { font-size: 1.3em; font-weight: 400; }
-.cs-space-legend { display: flex; flex-wrap: wrap; gap: .2rem .9rem; }
-.cs-legend-glyph { display: inline-block; width: 1.15em; text-align: center; color: #164d80; }
+.cs-space-symbol.c11-hidden-glyph,
+.cps-dot.c11-hidden-glyph { font-size: 1.65em; }
+.cps-dot.c11-hidden-glyph[data-double] { font-size: 1.9em; font-weight: 400; }
+.cs-space-legend { display: flex; flex-wrap: wrap; gap: .25rem 1rem; }
+.cs-space-legend > span { display: inline-flex; align-items: center; }
+.cs-legend-glyph { flex: 0 0 .7em; text-align: center; color: #164d80; font-size: 2.3em; }

@@ -1,6 +1,6 @@
 .cs-lots{margin-block:1rem}.cs-host h4,.cs-status{scroll-margin-top:5rem}
 .cs-lines{padding-inline-start:1.55rem}.cs-lines>li{padding:.65rem .4rem;border-bottom:1px solid #cbd5df}
-.cs-paper{position:relative}.cs-sentence{margin:0;line-height:1.85;cursor:text;white-space:pre-wrap;overflow-wrap:anywhere}
+.cs-paper{position:relative}.cs-sentence{margin:0;line-height:1.85;cursor:text;white-space:pre-wrap;overflow-wrap:normal}
 .cs-layer{position:absolute;inset:0;pointer-events:none}
 .cs-annotation,.cs-selection{position:absolute;box-sizing:border-box}
 .cs-annotation{border-bottom:2px solid #ad223e;background:#b927410e}
@@ -10,7 +10,7 @@
 .cs-editor-note:empty,.cs-status:empty{margin:0}.cs-special{margin-top:.55rem}.cs-special summary{cursor:pointer}.cs-special .rp-btns,.cs-marks:not(:empty){margin-top:.4rem}
 .cs-feedback p{margin:.15rem 0}.cs-feedback ul{margin:.3rem 0;padding-inline-start:1.2rem}.cs-feedback li+li{margin-top:.35rem}
 .cs-actions{margin-top:.9rem}.cs-sentence:focus-visible{outline:3px solid #164d80;outline-offset:2px}
-.cs-preserve{white-space:pre-wrap;overflow-wrap:anywhere}
+.cs-preserve{white-space:pre-wrap;overflow-wrap:normal}
 .cs-space-symbol{position:absolute;transform:translate(-50%,-50%);color:#164d80;line-height:1;font-weight:700}
 .cs-mark-entry{display:flex;flex-wrap:wrap;align-items:center;gap:.3rem .6rem;max-width:100%;padding:.16rem .4rem;border-inline-start:2px solid #ad223e}
 .cs-mark-entry span{min-width:0}
