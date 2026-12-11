@@ -144,13 +144,13 @@ const url=slug=>pathToFileURL(path.resolve(__dirname,'../docs',slug,'index.html'
       await card.getByRole('button',{name:'Poser le signe'}).click();
       await card.getByRole('button',{name:/Reporter le signe/}).click();
      };
-     // The insertion stroke cannot correct a pre-existing breakable blank.
-     await mark('nbsp','2 m',1);
+     // The insertion stroke cannot correct a visible hyphen that must be replaced.
+     await mark('nbsp','2-m',1);
      await root.getByRole('button',{name:'Vérifier la série'}).click();
      assert.match(await card.locator('.cs-feedback').textContent(),/0 sur 2/);
      await card.getByRole('button',{name:'Retirer le signe 1',exact:true}).click();
      await mark('join','chaleur ,',7);
-     await mark('swap_nbsp','2 m',1);
+     await mark('swap_nbsp','2-m',1);
      const firstMark=card.locator('.cs-proof-mark[data-kind=swap_nbsp] svg');
      assert.equal(await firstMark.count(),1);
      assert.equal(await firstMark.locator('path').count(),1);

@@ -93,6 +93,8 @@ def actions(part, slug):
         if op == 'equal':
             continue
         old,new = before[a:b],after[c:d]
+        # An ordinary printed blank cannot reveal which character produced it.
+        assert not (old.isspace() and new.isspace()), (slug, 'type d’espace invisible sur papier', before, after)
         if new in SPACES:
             k = ('swap_' if old else '') + SPACES[new]
         elif not new:

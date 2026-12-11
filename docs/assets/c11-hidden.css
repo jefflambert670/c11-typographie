@@ -9,9 +9,13 @@
   font: 400 1em/1 "C11 InDesign Hidden", sans-serif;
   font-synthesis: none;
 }
-.cs-space-symbol.c11-hidden-glyph,
 .cps-dot.c11-hidden-glyph { font-size: 1.65em; }
 .cps-dot.c11-hidden-glyph[data-double] { font-size: 1.9em; font-weight: 400; }
-.cs-space-legend { display: flex; flex-wrap: wrap; gap: .25rem 1rem; }
-.cs-space-legend > span { display: inline-flex; align-items: center; }
-.cs-legend-glyph { flex: 0 0 .7em; text-align: center; color: #164d80; font-size: 2.3em; }
+.c11-indesign details { background: #f0f6fc; padding: .75rem 1rem; border-radius: .4rem; }
+.c11-indesign summary { cursor: pointer; font-weight: 650; }
+.c11-indesign-samples { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,14rem),1fr)); gap: .5rem 1rem; }
+.c11-indesign-samples li { display: grid; gap: .25rem; background: #fff; padding: .65rem .75rem; border-radius: .35rem; }
+.c11-indesign-sample { font: 1.32rem/1.5 Georgia,serif; white-space: nowrap; }
+.c11-indesign-gap { position: relative; }
+.c11-indesign-glyph { color: #135182; font-size: 1.65em; position: absolute; inset-inline-start: 50%; inset-block-start: 51%; transform: translate(-50%,-50%); pointer-events: none; }
+.c11-indesign-type { font-size: .9rem; color: #42556a; }

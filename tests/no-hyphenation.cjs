@@ -3,7 +3,8 @@ const assert = require('node:assert/strict');
 const { pathToFileURL } = require('node:url');
 const path = require('node:path');
 (async()=>{
- const b = await chromium.launch({headless:true,channel:'chrome'});
+ const exe=process.env.C11_BROWSER;
+ const b=await chromium.launch(exe?{executablePath:exe,args:['--no-sandbox','--single-process']}:{headless:true,channel:'chrome'});
  try {
   const p = await b.newPage();
   for(const width of [320,375,1440]){

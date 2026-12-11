@@ -6,6 +6,7 @@ import re
 from practice.lessons import LESSONS
 from practice.series_signs import actions
 from practice.paragraph_spacing import render_paragraph_spacing
+from practice.hidden_demo import render_hidden_demo
 from practice.number_series import RULES as NUMBER_RULES, SERIES as NUMBER_SERIES
 from practice.abbreviation_series import RULES as ABBR_RULES, SERIES as ABBR_SERIES
 from practice.capital_series import RULES as CAP_RULES, SERIES as CAP_SERIES
@@ -55,10 +56,13 @@ def render_series(slug):
     rows = [[title,[{**row, 'parts':[{**part,'actions':actions(part,slug)}
                                      for part in row['parts']]} for row in items]] for title,items in rows]
     series_data = json.dumps({'rules': rules, 'series': rows, 'slug': slug}, ensure_ascii=False).replace('<', '\\u003c')
-    script_version = '?v=10'
+    script_version = '?v=11'
     orientation = '<p>Séries 1 à 4 : les cas courants. Séries 5 à 8 : des cas plus variés, puis un mélange de règles.</p>' if slug == 'capitales' else ''
     if slug == 'coupures':
         orientation = '<p>Le repère ⏎ montre la fin de ligne dans l’épreuve. Il ne fait pas partie du texte imprimé.</p>'
+    if slug in {'espacements', 'adressage', 'coupures', 'nombres', 'abreviations'}:
+        guide = '#demo-indesign' if slug == 'espacements' else '../espacements/#demo-indesign'
+        orientation += f'<p><strong>Comme sur papier :</strong> annote seulement les défauts visibles. Un blanc normal ou un groupe qui tient sur la ligne ne suffit pas pour conclure qu’une espace est du mauvais type. <a href="{guide}">Voir la différence avec InDesign</a>.</p>'
     shared = '' if slug == "espacements" else ('<script defer src="../assets/c11-annotation.js?v=1"></script>'
         '<script defer src="../assets/c11-div-signs.js?v=3"></script>')
     series = f'''<section class="rp-section" id="series" aria-labelledby="series-title">
@@ -71,7 +75,7 @@ def render_series(slug):
 <p class="cs-status" role="status" tabindex="-1"></p><div class="cs-host"></div>
 <noscript>Active JavaScript pour faire les séries.</noscript></section>
 <script type="application/json" id="series-data">{series_data}</script>{shared}<script defer src="../assets/c11-series.js{script_version}"></script>'''
-    return series_link, series, f'<link rel="stylesheet" href="../assets/c11-series.css{script_version}">' + ('<link rel="stylesheet" href="../assets/c11-hidden.css?v=2">' if slug in {"espacements", "adressage"} else "")
+    return series_link, series, f'<link rel="stylesheet" href="../assets/c11-series.css{script_version}">' + ('<link rel="stylesheet" href="../assets/c11-hidden.css?v=3">' if slug == "espacements" else "")
 
 
 def render_reference(slug, source):
@@ -127,10 +131,12 @@ def render_reference(slug, source):
         before = before.replace('</head>', series_css+'</head>', 1)
     comparison_link = ''
     comparison = ''
+    demo = ''
     if slug == 'espacements':
         before = before.replace('</head>', '<link rel="stylesheet" href="../assets/c11-paragraph-spacing.css?v=5"></head>', 1)
         comparison_link = '<a href="#espaces-justifies">Paragraphes justifiés</a>'
         comparison = render_paragraph_spacing()
+        demo = render_hidden_demo()
     practice = f'''
 <div class="rp-workshop" aria-labelledby="exercices">
 <header class="rp-workshop-head">
@@ -143,7 +149,7 @@ def render_reference(slug, source):
 <div class="rp-card"><h4>1. Choisis la bonne réponse</h4><ol class="c11-instructions"><li>Choisis une réponse.</li><li>Lis l’explication.</li><li>Touche « Exemple suivant ».</li></ol><div id="rp-base"></div></div>
 <div class="rp-card"><h4>2. {title2}</h4><div id="rp-middle"></div></div></section>
 <section class="rp-section" id="signes" aria-labelledby="rp-proof-title"><h3 id="rp-proof-title">Épreuve sans indices</h3>
-<p>Certaines lignes sont déjà correctes.</p>
+<p>Comme sur papier, annote seulement les défauts visibles. Certaines lignes sont déjà correctes.</p>
 {f'<p>{additional}</p>' if additional else ''}
 <ol class="c11-instructions"><li>Lis l’épreuve et repère ce qui doit être corrigé.</li><li>Choisis un signe de correction.</li><li>Touche l’endroit à corriger dans le texte.</li><li>Reporte le même signe dans la marge de cette ligne.</li><li>Quand tu as terminé, touche « Vérifier mes annotations ».</li></ol>
 <details class="c11-instruction-help"><summary>Au clavier</summary><ul class="c11-instructions"><li>Tab pour atteindre une ligne ou sa marge.</li><li>← et → pour te déplacer dans la ligne.</li><li>Entrée pour poser le signe.</li></ul></details>
@@ -155,4 +161,4 @@ def render_reference(slug, source):
 <script type="application/json" id="rp-data">{config}</script>
 <script defer src="../assets/{PRACTICE_JS}?v=2"></script>
 '''
-    return before+details+practice+after
+    return before+details+demo+practice+after

@@ -25,14 +25,14 @@ LESSONS = {
  q('La dernière diapo demande « Qui souhaite prendre la parole? » Ton logiciel ne permet pas la fine. Que mets-tu avant le point d’interrogation ?', ['Rien','Une espace sécable'],0,'Colle le point d’interrogation au mot. Une espace sécable peut rejeter le signe à la ligne suivante.'),
  q('Sur la page d’un refuge, tu écris « La promenade est ouverte; la terrasse est fermée. » Que mets-tu avant le point-virgule ?', ['Une fine insécable','Rien'],1,'Dans ce cours, on colle le point-virgule au mot sur le Web.'),
  q('Dans un dépliant, certains deux-points sont précédés d’une fine insécable, d’autres d’une insécable de largeur normale. Que fais-tu ?', ['Je garde le mélange','J’uniformise avec l’une ou l’autre'],1,'Les deux espaces sont acceptées, mais garde la même devant les deux-points du document.')],
- 'proof_intro':'Tu relis le programme imprimé d’une exposition. Le devis demande une fine insécable avant le symbole %.',
+ 'proof_intro':'Tu relis le programme imprimé d’une exposition. Le devis demande un blanc fin avant le symbole %. Annote seulement les écarts visibles.',
  'proof':[
  row('Samedi, la galerieouvrira ses portes dès le début de l’après-midi.','space','galerie|ouvrira','Ajoute une espace sécable entre galerie et ouvrira.'),
  row('Une projection de 4m de large occupe le mur du fond.','nbsp','4|m','Ajoute une insécable entre 4 et m.'),
  row('Les abonnés profitent d’un rabais de 15% à la billetterie.','fine','15|%','Le devis demande une fine insécable avant %.'),
  row('Après la visite , une médiatrice répondra aux questions du public.','join','visite| ,','Retire l’espace avant la virgule avec le signe joindre.'),
  row('Tu veux entendre les histoires derrière les portraits?','fine','portraits|?','Pour l’impression, ajoute une fine insécable avant le point d’interrogation.'),
- row('Au rez-de-chaussée, les photographies retracent la vie du quartier.',why='Les espaces sont déjà correctes.')],
+ row('Le projecteur de secours pèse 24 kg.',why='Le nombre et son unité sont sur la même ligne et le blanc paraît normal. Sur papier, rien ne justifie une annotation.')],
  'detail':{
   'regle-1':['« La bibliothèquerouvre bientôt » devient « La bibliothèque rouvre bientôt ». Une espace déjà correcte ne reçoit aucun signe.'],
   'regle-2':['Dans « Suspends l’enseigne à 2 m du sol », m reste avec 2. Dans « L’entrée coûte 9 $ CA », garde aussi CA avec le symbole.'],
@@ -90,7 +90,7 @@ LESSONS = {
  row('Le carton pèse 8kg.','nbsp','8|kg','Insère une insécable entre 8 et kg.'),
  row('Le devis prévoit 15% de perte.','fine','15|%','Insère la fine insécable avant % selon le devis d’impression.'),
  row('Le gabarit tourne de 90 °.','join','90| °','Retire l’espace avant le degré d’angle.'),
- row('Le tirage coûte 25,50 $.',why='Montant, virgule et fine insécable sont déjà corrects.')],
+ row('Le tirage coûte 25,50 $.',why='Le montant est lisible, la virgule et le blanc sont à leur place et le symbole reste avec le prix. Rien à annoter sur papier.')],
  'detail':{
  'regle-1':['« Sept épreuves » dans une phrase, mais « 7 cm » si on donne une mesure avec son symbole.'],
  'regle-2':['Dans « 8 à 13 affiches », ce sont les valeurs qu’on compare. Dans « huit affiches et 13 ateliers », les deux quantités ne décrivent pas la même chose.'],
@@ -204,12 +204,12 @@ LESSONS = {
  'order':{'items':['LAVAL (Québec) H7N 1A1','ATELIER DES RIVES','25 RUE DES ÉRABLES'],'answer':[1,2,0],'why':'Place le destinataire en haut, le numéro et la voie au milieu, puis la ville, la province et le code postal.'},
  'advanced':[
  q('Le bureau est dans le local 4. Quelle ligne suit le modèle du bloc postal du cours ?', ['4-25 RUE DES ÉRABLES','APP. 4-25 RUE DES ÉRABLES'],0,'Si l’unité précède le numéro, le trait d’union suffit. N’ajoute pas APP.'),
- q('Quelle espace sépare la province du code postal dans le cours ?', ['Une espace fine','Une espace demi-cadratin','Deux espaces sécables'],1,'Écris « (Québec) H7N 1A1 », avec une seule espace demi-cadratin après la parenthèse.')],
+ q('Dans InDesign, quelle espace sépare la province du code postal dans le cours ?', ['Une espace fine','Une espace demi-cadratin','Deux espaces sécables'],1,'Écris « (Québec) H7N 1A1 », avec une seule espace demi-cadratin après la parenthèse.')],
  'proof':[
  row('L’atelier est au 25 rue des Érables.','add_comma','25| rue','Dans un texte courant, ajoute la virgule après le numéro d’immeuble.'),
  row('La boutique donne sur la 8ᵉAvenue.','nbsp','8ᵉ|Avenue','L’insécable garde l’ordinal et Avenue ensemble.'),
  row('La livraison part au 42, Rue des Pins.','lower','Rue','Rue reste en minuscule quand il précède le nom distinctif.'),
- row('LAVAL (Québec) H7N 1A1',why='Le demi-cadratin après la province et l’insécable dans le code sont corrects.')],
+ row('LAVAL (Québec) H7N 1A1',why='Le blanc est visible avant le code et les deux groupes du code restent ensemble. Sur papier, aucune correction n’est justifiée.')],
  'detail':{
  'regle-1':['Dans « 25A, rue des Érables », la lettre fait partie du numéro : elle se colle aux chiffres.'],
  'regle-2':['Compare « avenue des Pins » et « 8ᵉ Avenue ». Après l’ordinal, Avenue prend une capitale et ne s’en sépare pas.'],

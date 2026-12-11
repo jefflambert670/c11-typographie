@@ -18,11 +18,6 @@
     n.setAttribute("aria-hidden","true");n.innerHTML=bank[key][where];return n;
   }
   const ital=(part,n)=>Boolean(part.italic_choices?.[n]??part.italic);
-  // Explicit PUA glyphs avoid changing the actual whitespace or line wraps.
-  const spaceSigns=new Map([
-    [" ",["\uE020","sécable"]],["\u00A0",["\uE0A0","insécable"]],
-    ["\u202F",["\uE209","fine insécable"]],["\u2002",["\uE202","demi-cadratin"]]
-  ]);
   const spaces=new Set(["space","nbsp","fine","demi"]);
   const replacements=new Set([...spaces].map(s=>"swap_"+s));
   if([...keys].some(k=>spaces.has(k)||replacements.has(k))){
@@ -50,7 +45,12 @@
       while(b<text.length && styles[b]===style)b++;
       const s=text.slice(a,b);
       const container=style?el("em"):dest;
-      if(data.slug==="coupures")container.append(document.createTextNode(s));
+      if(data.slug==="coupures"){
+        for(const part of s.split(/( ⏎ )/u)){
+          if(part===" ⏎ ")container.append(el("span",part,"cs-line-break"));
+          else if(part)container.append(document.createTextNode(part));
+        }
+      }
       else for(const part of s.split(/(\d+(?:[ \u00a0\u202f]+\d+)+)/gu)){
         if(/^\d+[ \u00a0\u202f]+\d/u.test(part))container.append(el("span",part,"cs-no-wrap"));
         else if(part)container.append(document.createTextNode(part));
@@ -96,7 +96,7 @@
     const choice=el("p","Choisis un signe DIV.","cs-choice");
     choice.setAttribute("role","status");
     const list=el("ol",undefined,"cs-lines");
-    let mode="",activeClose, showSpaces=false;
+    let mode="",activeClose;
     for(const key of Object.keys(bank).filter(k=>keys.has(k))){
       const control=button(bank[key].label,()=>{
         activeClose?.();mode=key;
@@ -152,14 +152,6 @@
       function markRects(a,b){return a===b?[caret(a)].filter(Boolean):geometry(line,a,b);}
       function paint(){
         layer.replaceChildren();const box=layer.getBoundingClientRect();
-        if(showSpaces){
-          for(let j=0;j<text.length;j++){
-            const symbol=spaceSigns.get(text[j]);if(!symbol)continue;
-            const rect=geometry(line,j,j+1)[0];if(!rect||rect.width<.1)continue;
-            const dot=el("span",symbol[0],"cs-space-symbol c11-hidden-glyph");
-            Object.assign(dot.style,{left:`${rect.left+rect.width/2-box.left}px`,top:`${rect.top+rect.height*.58-box.top}px`});layer.append(dot);
-          }
-        }
         for(const n of notes){
           const {kind}=n;
           const insertion=spaces.has(kind)||kind==="insert";
@@ -425,29 +417,6 @@
     if(i+1<data.series.length)footer.append(button("Série suivante",()=>openLot(index+1)));
     status.textContent="";
     host.replaceChildren(heading,tray,choice,list,footer);
-    if(["espacements","adressage"].includes(data.slug)){
-      const display=button("Afficher les caractères masqués",()=>{
-        showSpaces=!showSpaces;display.setAttribute("aria-pressed",String(showSpaces));
-        display.textContent=showSpaces?"Masquer les repères":"Afficher les caractères masqués";
-        legends.hidden=!showSpaces;list.querySelectorAll(".cs-paper").forEach(p=>p.paint());
-      });
-      display.setAttribute("aria-pressed","false");
-      const legend=el("p",undefined,"cs-space-legend");
-      for(const [glyph,label] of spaceSigns.values()){
-        const entry=el("span");
-        const icon=el("span",glyph,"c11-hidden-glyph cs-legend-glyph");
-        icon.setAttribute("aria-hidden","true");
-        entry.append(icon,document.createTextNode(label));legend.append(entry);
-      }
-      const credit=el("p",undefined,"num-sources");
-      const source=el("a","InDesign Hidden Regular, Marc Autret");
-      source.href="https://www.indiscripts.com/post/2015/10/indesign-hidden-glyphs-as-a-typeface_";
-      const licence=el("a","CC BY-SA");
-      licence.href="../assets/InDesignHidden-LICENCE.txt";
-      credit.append(source,document.createTextNode(" · "),licence);
-      const legends=el("div");legends.append(legend,credit);
-      legends.hidden=true;choice.after(display,legends);
-    }
     if(focus)heading.focus();
   }
   data.series.forEach((_,i)=>controls.append(button(`Série ${i+1}`,()=>openLot(i))));

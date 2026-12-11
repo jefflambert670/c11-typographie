@@ -3,50 +3,81 @@ const assert=require('node:assert/strict');
 const {pathToFileURL}=require('node:url');
 const path=require('node:path');
 (async()=>{
- const b=await chromium.launch({headless:true,channel:'chrome'});
+ const exe=process.env.C11_BROWSER;
+ const b=await chromium.launch(exe?{executablePath:exe,args:['--no-sandbox','--single-process']}:{headless:true,channel:'chrome'});
  try{
   const p=await b.newPage(),errors=[];
   p.on('pageerror',e=>errors.push(e.message));
-  const visible=p.locator('.cs-space-symbol');
-  for (const [width,slug] of [[320,'espacements'],[1440,'espacements'],[320,'adressage'],[1440,'adressage']]){
+  async function open(slug){await p.goto(pathToFileURL(path.resolve(__dirname,'../docs',slug,'index.html')).href);}
+  for(const width of [320,1440]){
    await p.setViewportSize({width,height:915});
-   await p.goto(pathToFileURL(path.resolve(__dirname,'../docs',slug,'index.html')).href);
-   const layouts=()=>p.locator('.cs-sentence').evaluateAll(lines=>lines.map(el=>[el.textContent,el.offsetHeight,el.offsetWidth]));
-   const before=await layouts();
-   assert.ok(before.length>0);
-   assert.equal(await visible.count(),0);
-   await p.getByRole('button',{name:'Afficher les caractères masqués',exact:true}).click();
-   const glyphs=await visible.allTextContents();
-   assert.ok(glyphs.includes('\uE020'));
-
-   const legend=await p.locator('.cs-space-legend .cs-legend-glyph').allTextContents();
-   assert.deepEqual(legend,['\uE020','\uE0A0','\uE209','\uE202']);
+   for(const slug of ['espacements','adressage','nombres','abreviations','coupures','capitales','italiques']){
+    await open(slug);
+    assert.equal(await p.locator('#series .c11-hidden-glyph,#series [data-show-spaces]').count(),0);
+    assert.equal(await p.locator('#series').getByRole('button',{name:/caractères masqués|Afficher les espaces/}).count(),0);
+    const data=JSON.parse(await p.locator('#series-data').textContent());
+    for(const [,rows] of data.series)for(const row of rows)for(const part of row.parts)for(const mark of part.actions){
+     const original=part.choices[part.start];
+     if(mark.kind.startsWith('swap_'))assert.ok(original.slice(mark.a,mark.b).trim(),original);
+    }
+   }
+   await open('espacements');
+   const demo=p.locator('#demo-indesign');
+   const markers=demo.locator('.c11-indesign-glyph');
+   assert.equal(await markers.first().isVisible(),false);
+   await demo.locator('summary').click();
+   assert.deepEqual(await markers.allTextContents(),['\uE020','\uE0A0','\uE209','\uE202']);
    assert.equal(await p.evaluate(async()=> (await document.fonts.load('16px "C11 InDesign Hidden"', '\uE020'))[0]?.status),'loaded');
-   assert.match(await visible.first().evaluate(e=>getComputedStyle(e).fontFamily),/C11 InDesign Hidden/);
-   const size=(selector)=>p.locator(selector).first().evaluate(e=>parseFloat(getComputedStyle(e).fontSize));
-   assert.ok(await size('.cs-space-symbol') >= 1.5 * await size('.cs-sentence'));
-   assert.ok(await size('.cs-legend-glyph') >= 2 * await size('.cs-space-legend'));
-   assert.deepEqual(await layouts(),before);
-   assert.equal(await p.evaluate(()=> document.documentElement.scrollWidth<=innerWidth),true);
-   await p.getByRole('button',{name:'Masquer les repères',exact:true}).click();
-   assert.equal(await visible.count(),0);
-   const present=new Set(glyphs);
-   for(let i=2;i<=4;i++){
-    await p.locator('.cs-lots').getByRole('button',{name:`Série ${i}`,exact:true}).click();
-    await p.getByRole('button',{name:'Afficher les caractères masqués',exact:true}).click();
-    for(const mark of await visible.allTextContents())present.add(mark);
-   }
-   assert.ok(present.has(slug==='adressage'?'\uE202':'\uE0A0'));
-   if(slug==='espacements'){
-    const card=p.locator('.cps-card').first();
-    await card.locator('[data-check]').click();
-    await card.locator('[data-show-spaces]').click();
-    assert.equal(await card.locator('.cps-dot[data-double]').count(),2);
-    assert.equal(await card.locator('.cps-dot').first().textContent(),'\uE020');
-    assert.match(await card.locator('.cps-dot').first().evaluate(e=>getComputedStyle(e).fontFamily),/C11 InDesign Hidden/);
-    assert.ok(await size('.cps-dot') >= 1.5 * await size('.cps-copy'));
-   }
-   console.log(slug,width,'glyphes et mise en page OK');
+   assert.match(await markers.first().evaluate(e=>getComputedStyle(e).fontFamily),/C11 InDesign Hidden/);
+   assert.ok(await markers.first().evaluate(e=>parseFloat(getComputedStyle(e).fontSize)/parseFloat(getComputedStyle(e.closest('.c11-indesign-sample')).fontSize))>=1.5);
+   await p.locator('.cs-lots').getByRole('button',{name:'Série 2',exact:true}).click();
+   const card=p.locator('.cs-lines>li').first();
+   const span=await card.locator('.cs-sentence').evaluate(el=>{
+    const at=el.textContent.indexOf('24\u00a0kg');
+    return at>=0&&C11Annotation.geometry(el,at,at+5).length===1;
+   });
+   assert.ok(span);
+   await p.locator('#series').getByRole('button',{name:'Vérifier la série'}).click();
+   assert.match(await card.locator('.cs-feedback').textContent(),/^Bien vu : rien à changer/);
+   const para=p.locator('.cps-card').first();
+   assert.equal(await para.locator('[data-show-spaces]').isVisible(),false);
+   await para.locator('[data-check]').click();
+   await para.locator('[data-show-spaces]').click();
+   assert.equal(await para.locator('.cps-dot[data-double]').count(),2);
+   assert.equal(await para.locator('.cps-dot').first().textContent(),'\uE020');
+   assert.match(await para.locator('.cps-dot').first().evaluate(e=>getComputedStyle(e).fontFamily),/C11 InDesign Hidden/);
+   await para.locator('[data-reset]').click();
+   assert.equal(await para.locator('[data-show-spaces]').isVisible(),false);
+   assert.equal(await para.locator('.cps-dot').count(),0);
+   await open('coupures');
+   const splitSeries=JSON.parse(await p.locator('#series-data').textContent()).series;
+   const k=splitSeries.findIndex(([,rows])=>rows.some(r=>r.parts.some(x=>x.choices[x.start]==='24 ⏎ kg')));
+   assert.ok(k>=0);
+   await p.locator('.cs-lots button').nth(k).click();
+   const split=p.locator('.cs-sentence').filter({hasText:'24 ⏎ kg'}).first();
+   const proof=await split.evaluate(el=>{
+    const at=el.textContent.indexOf('24 ⏎ kg');
+    const x=C11Annotation.geometry(el,at,at+2)[0];
+    const y=C11Annotation.geometry(el,at+5,at+7)[0];
+    return {above:x.top<y.top,marker:!!el.querySelector('.cs-line-break')};
+   });
+   assert.deepEqual(proof,{above:true,marker:true});
+   const exercise=p.locator('#series');
+   const splitCard=split.locator('xpath=ancestor::li[1]');
+   await exercise.getByRole('button',{name:'Sur la ligne suivante',exact:true}).click();
+   await split.scrollIntoViewIfNeeded();
+   const xy=await split.evaluate(el=>{
+    const at=el.textContent.indexOf('24 ⏎ kg');
+    const r=C11Annotation.geometry(el,at,at+2)[0];
+    return [r.left+r.width/2,r.top+r.height/2];
+   });
+   await p.mouse.click(...xy);
+   await splitCard.getByRole('button',{name:'Poser le signe'}).click();
+   await splitCard.getByRole('button',{name:/Reporter le signe/}).click();
+   await exercise.getByRole('button',{name:'Vérifier la série'}).click();
+   assert.match(await splitCard.locator('.cs-feedback').textContent(),/^Bien corrigé/);
+   assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+   console.log('Distinction papier / InDesign',width,'px OK');
   }
   assert.deepEqual(errors,[]);
  } finally {await b.close();}

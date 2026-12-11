@@ -36,7 +36,7 @@ SERIES = [
         row('La photo du vernissage a fait le {0} du quartier.', s('tour','t- ⏎ our','short',True)),
     ]),
     ('Les groupes qui restent ensemble', [
-        row('Le colis de {0} part chez {1} demain.', s('12 kg','12 ⏎ kg','unit'), s('M. Roy','M. ⏎ Roy','title')),
+        row('La caisse de transport pèse {0}.', s('24 kg','24 ⏎ kg','unit')),
         row('Pour régler la presse, ouvre le guide à la {0}.', s('p. 18','p. ⏎ 18','abbr')),
         row('La caisse isotherme maintient les échantillons à {0}.', s('8 °C','8 ⏎ °C','unit')),
         row('La visite de la réserve débute à {0}.', s('14 h 30','14 h ⏎ 30','hour')),
