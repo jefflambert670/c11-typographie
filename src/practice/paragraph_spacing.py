@@ -42,6 +42,6 @@ def render_paragraph_spacing():
 <details id="cps-keyboard"><summary>Au clavier</summary><p>Sur le paragraphe, déplace-toi d’un blanc à l’autre avec les flèches. Appuie sur Entrée pour poser ou retirer une marque.</p></details>
 {''.join(cards)}
 <p>Dans InDesign, utilise <strong>Texte &gt; Afficher les caractères masqués</strong> pour confirmer. Un blanc qui paraît large ne suffit pas à prouver qu’une espace a été tapée en trop.</p>
-<p class="num-sources">Modulo, p.&nbsp;91-93 et 234 · <a href="https://helpx.adobe.com/fr/indesign/desktop/language-and-proofing/glyphs-characters-and-expressions/view-or-show-hidden-characters.html">Adobe : afficher les caractères masqués</a></p>
+<p class="num-sources">Modulo, p.&nbsp;91-93 et 234 · Caractères masqués : <a href="https://www.indiscripts.com/post/2015/10/indesign-hidden-glyphs-as-a-typeface_">InDesign Hidden Regular</a>, Marc Autret, <a href="../assets/InDesignHidden-LICENCE.txt">CC BY-SA</a> · <a href="https://helpx.adobe.com/fr/indesign/desktop/language-and-proofing/glyphs-characters-and-expressions/view-or-show-hidden-characters.html">Adobe : afficher les caractères masqués</a></p>
 <noscript><p>Active JavaScript pour changer l’alignement et afficher les espaces.</p></noscript>
-</section><script defer src="../assets/c11-annotation.js?v=1"></script><script defer src="../assets/c11-div-signs.js?v=3"></script><script defer src="../assets/c11-paragraph-spacing.js?v=4"></script>'''
+</section><script defer src="../assets/c11-annotation.js?v=1"></script><script defer src="../assets/c11-div-signs.js?v=3"></script><script defer src="../assets/c11-paragraph-spacing.js?v=5"></script>'''

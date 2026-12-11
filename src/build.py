@@ -36,7 +36,7 @@ for reference in sorted((SOURCE / 'references').glob('*.html')):
     html = html.replace('</style></head>', '.num-table td{overflow-wrap:normal}</style></head>', 1)
     (destination / 'index.html').write_text(html)
 shutil.copy2(SOURCE / 'site.css', DOCS / 'assets/site.css')
-for asset in (PRACTICE_CSS, PRACTICE_JS, "c11-annotation.js", "c11-series.css", "c11-series.js", "c11-paragraph-spacing.css", "c11-paragraph-spacing.js"):
+for asset in (PRACTICE_CSS, PRACTICE_JS, "c11-annotation.js", "c11-series.css", "c11-series.js", "c11-paragraph-spacing.css", "c11-paragraph-spacing.js", "c11-hidden.css", "InDesignHidden-Regular.otf", "InDesignHidden-LICENCE.txt"):
     shutil.copy2(SOURCE / 'practice' / asset, DOCS / 'assets' / asset)
 shutil.copy2(SOURCE / 'favicon.svg', DOCS / 'assets/favicon.svg')
 (DOCS / '.nojekyll').touch()

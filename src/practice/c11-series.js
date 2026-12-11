@@ -18,7 +18,11 @@
     n.setAttribute("aria-hidden","true");n.innerHTML=bank[key][where];return n;
   }
   const ital=(part,n)=>Boolean(part.italic_choices?.[n]??part.italic);
-  const spaceSigns=new Map([[" ","·"],[" ","◦"],[" ","˙"],[" ","□"]]);
+  // Explicit PUA glyphs avoid changing the actual whitespace or line wraps.
+  const spaceSigns=new Map([
+    [" ",["\uE020","sécable"]],["\u00A0",["\uE0A0","insécable"]],
+    ["\u202F",["\uE209","fine insécable"]],["\u2002",["\uE202","demi-cadratin"]]
+  ]);
   const spaces=new Set(["space","nbsp","fine","demi"]);
   const replacements=new Set([...spaces].map(s=>"swap_"+s));
   if([...keys].some(k=>spaces.has(k)||replacements.has(k))){
@@ -152,7 +156,7 @@
           for(let j=0;j<text.length;j++){
             const symbol=spaceSigns.get(text[j]);if(!symbol)continue;
             const rect=geometry(line,j,j+1)[0];if(!rect||rect.width<.1)continue;
-            const dot=el("span",symbol,"cs-space-symbol");
+            const dot=el("span",symbol[0],"cs-space-symbol c11-hidden-glyph");
             Object.assign(dot.style,{left:`${rect.left+rect.width/2-box.left}px`,top:`${rect.top+rect.height*.58-box.top}px`});layer.append(dot);
           }
         }
@@ -424,11 +428,25 @@
     if(["espacements","adressage"].includes(data.slug)){
       const display=button("Afficher les caractères masqués",()=>{
         showSpaces=!showSpaces;display.setAttribute("aria-pressed",String(showSpaces));
-        legend.hidden=!showSpaces;list.querySelectorAll(".cs-paper").forEach(p=>p.paint());
+        display.textContent=showSpaces?"Masquer les repères":"Afficher les caractères masqués";
+        legends.hidden=!showSpaces;list.querySelectorAll(".cs-paper").forEach(p=>p.paint());
       });
       display.setAttribute("aria-pressed","false");
-      const legend=el("p","· sécable · ◦ insécable · ˙ fine insécable · □ demi-cadratin");
-      legend.hidden=true;choice.after(display,legend);
+      const legend=el("p",undefined,"cs-space-legend");
+      for(const [glyph,label] of spaceSigns.values()){
+        const entry=el("span");
+        const icon=el("span",glyph,"c11-hidden-glyph cs-legend-glyph");
+        icon.setAttribute("aria-hidden","true");
+        entry.append(icon,document.createTextNode(label));legend.append(entry);
+      }
+      const credit=el("p",undefined,"num-sources");
+      const source=el("a","InDesign Hidden Regular, Marc Autret");
+      source.href="https://www.indiscripts.com/post/2015/10/indesign-hidden-glyphs-as-a-typeface_";
+      const licence=el("a","CC BY-SA");
+      licence.href="../assets/InDesignHidden-LICENCE.txt";
+      credit.append(source,document.createTextNode(" · "),licence);
+      const legends=el("div");legends.append(legend,credit);
+      legends.hidden=true;choice.after(display,legends);
     }
     if(focus)heading.focus();
   }

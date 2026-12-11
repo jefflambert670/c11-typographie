@@ -1,0 +1,14 @@
+@font-face {
+  font-family: "C11 InDesign Hidden";
+  src: url("InDesignHidden-Regular.otf") format("opentype");
+  font-style: normal;
+  font-weight: 400;
+  font-display: block;
+}
+.c11-hidden-glyph {
+  font: 400 1em/1 "C11 InDesign Hidden", sans-serif;
+  font-synthesis: none;
+}
+.cps-dot.c11-hidden-glyph[data-double] { font-size: 1.3em; font-weight: 400; }
+.cs-space-legend { display: flex; flex-wrap: wrap; gap: .2rem .9rem; }
+.cs-legend-glyph { display: inline-block; width: 1.15em; text-align: center; color: #164d80; }

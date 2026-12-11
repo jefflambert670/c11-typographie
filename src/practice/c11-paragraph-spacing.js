@@ -39,8 +39,8 @@
         const rect=geometry(copy,i,i+1)[0];
         if (!rect || rect.width<=1 || rect.right>box.right) continue;
         const dot=document.createElement("span");
-        dot.className="cps-dot";
-        dot.textContent="·";
+        dot.className="cps-dot c11-hidden-glyph";
+        dot.textContent="\uE020";
         if (value[i-1]===" " || value[i+1]===" ") dot.dataset.double="";
         dot.style.left=(rect.left+rect.width/2-box.left)+"px";
         dot.style.top=(rect.top+rect.height*.63-box.top)+"px";

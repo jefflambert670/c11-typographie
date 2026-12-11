@@ -1,0 +1,6 @@
+InDesign Hidden Regular 1.002, Marc Autret / Indiscripts, 2015.
+Source : https://www.indiscripts.com/post/2015/10/indesign-hidden-glyphs-as-a-typeface_
+Licence : Creative Commons Attribution-ShareAlike (CC BY-SA), telle
+qu’indiquée dans la police (table OpenType « name », entrée 13).
+https://creativecommons.org/share-your-work/cclicenses/
+Le fichier OpenType est reproduit sans modification.
