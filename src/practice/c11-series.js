@@ -66,6 +66,20 @@
     return wrap;
   }
   const norm=s=>s.normalize("NFC").replace(/'/g,"’");
+  function units(mark,text){
+    const style=mark.kind==="ital"||mark.kind==="roman";
+    if(!style && mark.kind!=="cap" && mark.kind!=="lower")return [mark];
+    const result=[];
+    let at=mark.a;
+    for(const char of text.slice(mark.a,mark.b)){
+      const changes=style?!/^\s$/u.test(char):
+        char!==(mark.kind==="cap"?char.toUpperCase():char.toLowerCase());
+      if(changes)result.push({...mark,a:at,b:at+char.length});
+      at+=char.length;
+    }
+    // An annotation that changes nothing must still be rejected as an extra sign.
+    return result.length?result:[mark];
+  }
   function match(expected,note,text){
     if(expected.other){
       const [kind,a,b]=expected.other;
@@ -77,9 +91,9 @@
     if(!identical&&!equivalentFine)return false;
     if(expected.kind==="prev"||expected.kind==="next")return note.a>=expected.a && note.b<=expected.b && note.b>note.a;
     if(expected.payload!==undefined){
-      if(note.a>expected.a || note.b<expected.b)return false;
-      const correct=text.slice(note.a,expected.a)+expected.payload+text.slice(expected.b,note.b);
-      return norm(note.payload||"")===norm(correct);
+      const correct=text.slice(0,expected.a)+expected.payload+text.slice(expected.b);
+      const proposed=text.slice(0,note.a)+(note.payload||"")+text.slice(note.b);
+      return norm(proposed)===norm(correct);
     }
     return (note.a===expected.a && note.b===expected.b) ||
       (expected.alternate && note.a===expected.alternate[0] && note.b===expected.alternate[1]);
@@ -316,7 +330,7 @@
         }
         const commit=button("Poser le signe",save);
         panel.append(commit);
-        if(a!==b && !chars.has(kind) && !replacements.has(kind))panel.append(button(extending?"Touche la fin du passage":"Étendre la sélection",e=>{
+        if(a!==b && (!chars.has(kind)||kind==="cap"||kind==="lower") && !replacements.has(kind))panel.append(button(extending?"Touche la fin du passage":"Étendre la sélection",e=>{
           extending=true;e.currentTarget.textContent="Touche la fin du passage";line.focus({preventScroll:true});
         }));
         panel.append(button("Annuler",()=>{close();line.focus({preventScroll:true});}));
@@ -368,16 +382,18 @@
       states.forEach(({model,feedback,close,notes,margin},n)=>{
         close();
         const placed=notes();
-        // A single case sign may cover several letters. Check each letter,
-        // while keeping one margin report per sign actually placed.
-        const remaining=placed.flatMap(note=>
-          (note.kind==="cap"||note.kind==="lower") && note.b>note.a
-            ? Array.from({length:note.b-note.a},(_,i)=>({...note,a:note.a+i,b:note.a+i+1}))
-            : [note]);
+        // Compare the covered characters, allowing grouped case changes and
+        // styling word by word. Keep one margin report per sign actually placed.
+        const remaining=placed.flatMap(note=>units(note,model.text));
         let matched=0;
         for(const expected of model.marks){
-          const found=remaining.findIndex(note=>match(expected,note,model.text));
-          if(found!==-1){matched++;remaining.splice(found,1);}
+          let complete=true;
+          for(const unit of units(expected,model.text)){
+            const found=remaining.findIndex(note=>match(unit,note,model.text));
+            if(found!==-1)remaining.splice(found,1);
+            else complete=false;
+          }
+          if(complete)matched++;
         }
         const textOK=matched===model.marks.length&&remaining.length===0;
         const entries=margin(), inOrder=[...placed].sort((a,b)=>a.a-b.a||a.b-b.b);

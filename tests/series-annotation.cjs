@@ -88,7 +88,8 @@ const url=slug=>pathToFileURL(path.resolve(__dirname,'../docs',slug,'index.html'
       {spans:[[1,3]],margin:null,ok:false},
       {spans:[[1,3]],margin:'delete',ok:false},
       {spans:[[1,2]],margin:'cap',ok:false},
-      {spans:[[0,3]],margin:'cap',ok:false},
+      {spans:[[0,3]],margin:'cap',ok:true},
+      {spans:[[1,5]],margin:'cap',ok:false},
       {spans:[[1,3]],kind:'delete',margin:'delete',ok:false},
      ]){
       await root.getByRole('button',{name:'Recommencer cette série'}).click();
@@ -111,6 +112,20 @@ const url=slug=>pathToFileURL(path.resolve(__dirname,'../docs',slug,'index.html'
       await root.getByRole('button',{name:'Vérifier la série'}).click();
       assert.equal(await card.locator('.cs-feedback strong').textContent(),scenario.ok?'Bien corrigé.':'À revoir.',JSON.stringify(scenario));
      }
+     await root.getByRole('button',{name:'Recommencer cette série'}).click();
+     const gps=root.locator('.cs-lines>li').nth(5),gpsLine=gps.locator('.cs-sentence');
+     await root.locator('[data-sign="cap"]').click();
+     const touchLetter=offset=>gpsLine.evaluate((line,offset)=>{
+      const at=line.textContent.indexOf('Gps')+offset,r=C11Annotation.geometry(line,at,at+1)[0];
+      line.dispatchEvent(new MouseEvent('click',{bubbles:true,clientX:r.left+r.width/2,clientY:r.top+r.height/2}));
+     },offset);
+     await touchLetter(1);
+     await gps.getByRole('button',{name:'Étendre la sélection',exact:true}).click();
+     await touchLetter(2);
+     await gps.getByRole('button',{name:'Poser le signe',exact:true}).click();
+     await gps.getByRole('button',{name:/Reporter le signe/}).click();
+     await root.getByRole('button',{name:'Vérifier la série'}).click();
+     assert.equal(await gps.locator('.cs-feedback strong').textContent(),'Bien corrigé.');
     }
     if(section==='nombres'){
      const clickText=async(rangeString)=>{
