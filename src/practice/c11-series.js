@@ -367,7 +367,13 @@
       let count=0;
       states.forEach(({model,feedback,close,notes,margin},n)=>{
         close();
-        const placed=notes(), remaining=[...placed];
+        const placed=notes();
+        // A single case sign may cover several letters. Check each letter,
+        // while keeping one margin report per sign actually placed.
+        const remaining=placed.flatMap(note=>
+          (note.kind==="cap"||note.kind==="lower") && note.b>note.a
+            ? Array.from({length:note.b-note.a},(_,i)=>({...note,a:note.a+i,b:note.a+i+1}))
+            : [note]);
         let matched=0;
         for(const expected of model.marks){
           const found=remaining.findIndex(note=>match(expected,note,model.text));

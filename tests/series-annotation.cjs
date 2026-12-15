@@ -79,6 +79,39 @@ const url=slug=>pathToFileURL(path.resolve(__dirname,'../docs',slug,'index.html'
     await first.press('Home');await first.press('Enter');
     assert.equal(await card.locator('.cs-editor').isVisible(),true);
     await p.keyboard.press('Escape');assert.equal(await card.locator('.cs-editor').isVisible(),false);
+    if(section==='abreviations'){
+     // GPS: accept one cap sign on « ps » or one on each letter, and
+     // require exactly one matching margin report per placed sign.
+     for(const scenario of [
+      {spans:[[1,3]],margin:'cap',ok:true},
+      {spans:[[1,2],[2,3]],margin:'cap',ok:true},
+      {spans:[[1,3]],margin:null,ok:false},
+      {spans:[[1,3]],margin:'delete',ok:false},
+      {spans:[[1,2]],margin:'cap',ok:false},
+      {spans:[[0,3]],margin:'cap',ok:false},
+      {spans:[[1,3]],kind:'delete',margin:'delete',ok:false},
+     ]){
+      await root.getByRole('button',{name:'Recommencer cette série'}).click();
+      const card=root.locator('.cs-lines>li').nth(5),line=card.locator('.cs-sentence');
+      for(const [a,z] of scenario.spans){
+       await root.locator(`[data-sign="${scenario.kind||'cap'}"]`).click();
+       await line.evaluate((line,{a,z})=>{
+        const node=line.firstChild,at=node.textContent.indexOf('Gps');
+        const range=document.createRange();range.setStart(node,at+a);range.setEnd(node,at+z);
+        const selection=getSelection();selection.removeAllRanges();selection.addRange(range);line.click();
+       },{a,z});
+       await card.getByRole('button',{name:'Poser le signe',exact:true}).click();
+       if(scenario.margin){
+        await root.locator(`[data-sign="${scenario.margin}"]`).click();
+        await card.getByRole('button',{name:/Reporter le signe/}).click();
+       }
+      }
+      assert.equal(await card.locator('.cs-proof-mark').count(),scenario.spans.length);
+      assert.equal(await card.locator('.cs-margin-list button').count(),scenario.margin?scenario.spans.length:0);
+      await root.getByRole('button',{name:'Vérifier la série'}).click();
+      assert.equal(await card.locator('.cs-feedback strong').textContent(),scenario.ok?'Bien corrigé.':'À revoir.',JSON.stringify(scenario));
+     }
+    }
     if(section==='nombres'){
      const clickText=async(rangeString)=>{
       await first.scrollIntoViewIfNeeded();
