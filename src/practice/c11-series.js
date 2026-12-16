@@ -6,7 +6,7 @@
   const {nearest,overlay,geometry}=window.C11Annotation, bank=window.C11Signs;
   const host=root.querySelector(".cs-host"), status=root.querySelector(".cs-status"), controls=root.querySelector(".cs-lots");
   const keys=new Set(data.series.flatMap(([,rows])=>rows.flatMap(row=>row.parts.flatMap(part=>part.actions.flatMap(a=>a.other?[a.kind,a.other[0]]:[a.kind])))));
-  let observer,index=0;
+  let observer,index=0,paletteCleanup;
   const el=(tag,text,cls)=>{
     const n=document.createElement(tag);if(text!==undefined)n.textContent=text;if(cls)n.className=cls;return n;
   };
@@ -109,6 +109,7 @@
   }
   function openLot(i,focus=true){
     observer?.disconnect();
+    paletteCleanup?.();
     observer=typeof ResizeObserver==="function"?new ResizeObserver(entries=>entries.forEach(e=>e.target.paint?.())):null;
     index=i;
     const [title,rows]=data.series[i];
@@ -119,15 +120,53 @@
     const choice=el("p","Choisis un signe DIV.","cs-choice");
     choice.setAttribute("role","status");
     const list=el("ol",undefined,"cs-lines");
+    const workspace=el("div",undefined,"cs-workspace");
+    const palette=el("div",undefined,"cs-palette");
+    palette.setAttribute("role","toolbar");palette.setAttribute("aria-label","Signes de correction, accès rapide");
+    const compact=matchMedia("(max-width:899px)");
+    const orient=()=>palette.setAttribute("aria-orientation",compact.matches?"horizontal":"vertical");
+    orient();compact.addEventListener("change",orient);
+    paletteCleanup=()=>compact.removeEventListener("change",orient);
     let mode="",activeClose;
-    for(const key of Object.keys(bank).filter(k=>keys.has(k))){
-      const control=button(bank[key].label,()=>{
-        activeClose?.();mode=key;
-        [...tray.children].forEach(b=>b.setAttribute("aria-pressed",String(b===control)));
-        choice.textContent=`Signe choisi : ${bank[key].label}.`;
+    const signControls=[];
+    function selectSign(key){
+      activeClose?.();mode=key;
+      signControls.forEach(control=>{
+        const selected=control.key===key;
+        control.legend.setAttribute("aria-pressed",String(selected));
+        control.quick.setAttribute("aria-pressed",String(selected));
+        control.quick.tabIndex=selected?0:-1;
       });
-      control.prepend(glyph(key));control.dataset.sign=key;control.setAttribute("aria-pressed","false");tray.append(control);
+      choice.textContent=`Signe choisi : ${bank[key].label}.`;
     }
+    for(const key of Object.keys(bank).filter(k=>keys.has(k))){
+      const control=button(bank[key].label,()=>selectSign(key));
+      control.prepend(glyph(key));control.dataset.sign=key;control.setAttribute("aria-pressed","false");tray.append(control);
+      const quick=button("",()=>selectSign(key));
+      quick.classList.add("cs-tool");quick.append(glyph(key));quick.dataset.quickSign=key;
+      quick.setAttribute("aria-label",`Palette : ${bank[key].label}`);quick.title=bank[key].label;
+      quick.setAttribute("aria-pressed","false");quick.tabIndex=signControls.length?-1:0;
+      signControls.push({key,legend:control,quick});palette.append(quick);
+    }
+    palette.addEventListener("keydown",event=>{
+      const current=signControls.findIndex(control=>control.quick===event.target);
+      if(current<0)return;
+      let next;
+      if(event.key==="Home")next=0;
+      else if(event.key==="End")next=signControls.length-1;
+      else if(event.key==="ArrowLeft")next=current-1;
+      else if(event.key==="ArrowRight")next=current+1;
+      else if(event.key==="ArrowUp")next=current-(compact.matches?1:2);
+      else if(event.key==="ArrowDown")next=current+(compact.matches?1:2);
+      else return;
+      event.preventDefault();next=(next+signControls.length)%signControls.length;
+      const selected=signControls[next];selectSign(selected.key);selected.quick.focus({preventScroll:true});
+      const box=selected.quick.getBoundingClientRect(),outer=palette.getBoundingClientRect();
+      if(box.left<outer.left)palette.scrollLeft-=outer.left-box.left;
+      if(box.right>outer.right)palette.scrollLeft+=box.right-outer.right;
+      if(box.top<outer.top)palette.scrollTop-=outer.top-box.top;
+      if(box.bottom>outer.bottom)palette.scrollTop+=box.bottom-outer.bottom;
+    });
     const states=rows.map((row,rowIndex)=>{
       const model=material(row),{text}=model;
       const words=[...text.matchAll(/[\p{L}\p{M}\p{N}]+(?:[’'‑-][\p{L}\p{M}\p{N}]+)*|[^\s]/gu)].map(m=>[m.index,m.index+m[0].length]);
@@ -459,7 +498,8 @@
     footer.append(check,button("Recommencer cette série",()=>openLot(index)));
     if(i+1<data.series.length)footer.append(button("Série suivante",()=>openLot(index+1)));
     status.textContent="";
-    host.replaceChildren(heading,tray,choice,list,footer);
+    workspace.append(palette,list);
+    host.replaceChildren(heading,tray,choice,workspace,footer);
     if(focus)heading.focus();
   }
   data.series.forEach((_,i)=>controls.append(button(`Série ${i+1}`,()=>openLot(i))));

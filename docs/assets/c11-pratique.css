@@ -7,7 +7,7 @@
 .rp-rule-body{padding:0 .95rem .6rem;max-width:74ch}
 .rp-example{background:#edf4fa;border-left:3px solid #4a799f;padding:.5rem .65rem;margin:.7rem 0}
 .rp-example h4,.rp-example p{margin:.15rem 0 .35rem}
-.rp-workshop{border:1px solid #adc3d5;border-radius:14px;background:#edf4fa;overflow:hidden}
+.rp-workshop{border:1px solid #adc3d5;border-radius:14px;background:#edf4fa;overflow:clip}
 .rp-workshop-head{background:#123d5e;color:#fff;padding:clamp(1rem,4vw,2rem)}
 .rp-workshop-head h2{font-size:clamp(1.85rem,6vw,2.55rem);margin:.15em 0}
 .rp-kicker{margin:0;font-size:.84rem;letter-spacing:.06em;text-transform:uppercase;color:#d3e6f6;font-weight:700}

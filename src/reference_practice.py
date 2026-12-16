@@ -56,7 +56,7 @@ def render_series(slug):
     rows = [[title,[{**row, 'parts':[{**part,'actions':actions(part,slug)}
                                      for part in row['parts']]} for row in items]] for title,items in rows]
     series_data = json.dumps({'rules': rules, 'series': rows, 'slug': slug}, ensure_ascii=False).replace('<', '\\u003c')
-    script_version = '?v=12'
+    script_version = '?v=13'
     orientation = '<p>Séries 1 à 4 : les cas courants. Séries 5 à 8 : des cas plus variés, puis un mélange de règles.</p>' if slug == 'capitales' else ''
     if slug == 'coupures':
         orientation = '<p>Le repère ⏎ montre la fin de ligne dans l’épreuve. Il ne fait pas partie du texte imprimé.</p>'
@@ -68,6 +68,7 @@ def render_series(slug):
     series = f'''<section class="rp-section" id="series" aria-labelledby="series-title">
 <h3 id="series-title">Séries de 10 phrases</h3>
 <p>Relis dix phrases à la fois. Certaines sont déjà justes.</p>{orientation}
+<p>La petite palette de signes reste accessible pendant le défilement. Les noms des signes sont dans la banque au début de la série.<span class="cs-palette-mobile-help">Sur petit écran, fais glisser la palette pour voir les autres signes.</span></p>
 <ol class="c11-instructions"><li>Repère une erreur et choisis un signe DIV.</li><li>Pose le signe dans le texte. Pour un passage plus long, sélectionne-le ou utilise « Étendre la sélection ».</li><li>Reporte les signes dans la marge de la même phrase, dans l’ordre du texte. Pour les déplacer, glisse-les ou touche un signe et utilise les flèches.</li><li>Vérifie la série. Le corrigé et les références apparaissent sous chaque phrase.</li></ol>
 <details id="cs-keys"><summary>Au clavier</summary><p>Sur une phrase, utilise les flèches pour parcourir le texte (Maj pour étendre la sélection), puis Entrée pour passer aux commandes.</p></details>
 <div class="rp-btns cs-lots" role="group" aria-label="Choisir une série"></div>
@@ -84,7 +85,7 @@ def render_reference(slug, source):
         before, remainder = source.split('</head>', 1)
         remainder = remainder.replace('<a href="#aller-plus-loin">Pour aller plus loin</a>', '<a href="#aller-plus-loin">Pour aller plus loin</a>'+series_link, 1)
         remainder = remainder.replace('<noscript><p>Active JavaScript pour faire les exercices interactifs.', series+'<noscript><p>Active JavaScript pour faire les exercices interactifs.', 1)
-        css = f'<link rel="stylesheet" href="../assets/{PRACTICE_CSS}?v=3">'
+        css = f'<link rel="stylesheet" href="../assets/{PRACTICE_CSS}?v=4">'
         return before+css+series_css+'</head>'+remainder
     if slug not in LESSONS:
         return source
@@ -117,7 +118,7 @@ def render_reference(slug, source):
     details = f'<details class="rp-details" id="detail"><summary>En savoir plus sur les règles</summary><div class="rp-rules"><p>Ouvre une règle pour voir des exemples et des cas à surveiller.</p>{details}</div></details>'
     before, n = re.subn(r'<p class="num-top"><a href="#(?:signes|pratique)">.*?</p>', '<p class="num-top"><a class="rp-jump" href="#exercices">Aller aux exercices ↓</a></p>', before, count=1, flags=re.S)
     assert n, slug
-    before = before.replace('</head>', f'<link rel="stylesheet" href="../assets/{PRACTICE_CSS}?v=3"></head>', 1)
+    before = before.replace('</head>', f'<link rel="stylesheet" href="../assets/{PRACTICE_CSS}?v=4"></head>', 1)
     proof = resolve_marks(src)
     bank = {key: {'label': MARKS[key], 'word': key in WORD_MARKS, **{k: signs[key][k] for k in ['texte','marge']}}
             for key in dict.fromkeys(line['key'] for line in proof if line['key'])}
