@@ -90,7 +90,7 @@ def build_site(html, sign):
   <div id="l2-demo">
     <p class="c11-kicker">Leçon 2 · Reconnaître les signes</p>
     <h2 id="l2-title" tabindex="-1">Remplacer ou enlever une lettre</h2>
-    <p class="l2-intro">Le même trait repère la lettre dans le texte. Pour savoir quoi faire, il faut aussi lire l’indication dans la marge. Compare les deux cas.</p>
+    <p class="l2-intro">Le trait montre quelle lettre corriger. Pour savoir s’il faut la remplacer ou l’enlever, lis aussi la marge. Compare les deux exemples.</p>
     <div class="l2-cases" role="group" aria-label="Exemple à observer"><button class="l2-case" data-case="replace" aria-pressed="true">Remplacer une lettre</button><button class="l2-case" data-case="remove" aria-pressed="false">Enlever une lettre</button></div>
     <ol class="c11-steps" aria-label="Étapes de la démonstration">
       <li><button class="c11-step" data-l2-step="0" aria-current="step"><span>1</span>Repérer l’erreur</button></li>

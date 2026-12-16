@@ -7,13 +7,13 @@ SAMPLES = [
      'Deux espaces séparent « photographe » et « règle ». Garde une seule espace.'),
     ('Une annonce au musée', True,
      'Le musée ouvre  ses portes plus tôt pendant le festival. La médiatrice attend le public près de la billetterie et présente, avant la visite, les œuvres qui viennent d’être restaurées.',
-     'Deux espaces séparent « ouvre » et « ses ». Les autres blancs de cette ligne sont des espaces simples étirées par la justification.'),
+     'Deux espaces séparent « ouvre » et « ses ». Les autres blancs de la ligne sont des espaces simples que le logiciel a élargies pour aligner les deux bords.'),
     ('Le départ de la navette', True,
      'La navette part  du quai principal dès que les cyclistes ont chargé leurs vélos. Au premier arrêt, le chauffeur  descend pour aider les voyageurs à sortir leurs bagages.',
      'Il y a deux doubles espaces : entre « part » et « du », puis entre « chauffeur » et « descend ».'),
     ('Au marché de quartier', True,
      'Le marché réunit des producteurs du quartier et des artisans venus présenter leurs créations. Une bénévole remet un plan aux visiteurs pendant que les musiciens s’installent au bout de la rue.',
-     'Aucun double espace. Les blancs plus larges viennent de la justification, pas d’une frappe en trop.'),
+     'Il n’y a aucune double espace. Le logiciel a élargi les blancs pour aligner le texte. Personne n’a tapé une espace en trop.'),
 ]
 
 def render_paragraph_spacing():
@@ -37,11 +37,11 @@ def render_paragraph_spacing():
 <p class="cps-answer" id="cps-answer-{i}" hidden>{escape(answer)}</p></article>''')
     return f'''<section class="rp-section cps" id="espaces-justifies" aria-labelledby="cps-title">
 <h3 id="cps-title">Repérer les doubles espaces dans un paragraphe</h3>
-<p>La justification élargit les blancs pour aligner les deux bords du texte. Deux lignes peuvent donc avoir des espaces de largeurs différentes sans qu’il y ait de faute.</p>
+<p>Un paragraphe <strong>justifié</strong> est aligné à gauche et à droite. Le logiciel élargit les blancs entre les mots pour aligner les deux bords. Les espaces peuvent donc être plus larges sur une ligne que sur une autre, sans qu’il y ait d’erreur.</p>
 <ol class="c11-instructions"><li>Compare les blancs entre les mots <strong>sur une même ligne</strong>, pas d’une ligne à l’autre.</li><li>Choisis le signe « Rapprocher sans joindre », puis pose-le sur chaque blanc où tu soupçonnes une double espace. Touche-le de nouveau pour retirer ta marque. Certains paragraphes sont déjà justes.</li><li>Vérifie tes marques. Après la correction seulement, affiche les espaces pour voir ce qu’InDesign montrerait : un point par espace sécable.</li></ol>
 <details id="cps-keyboard"><summary>Au clavier</summary><p>Sur le paragraphe, déplace-toi d’un blanc à l’autre avec les flèches. Appuie sur Entrée pour poser ou retirer une marque.</p></details>
 {''.join(cards)}
 <p>Sur papier, un blanc qui paraît large ne suffit pas à prouver qu’une espace a été tapée en trop. <a href="#demo-indesign">Voir la démonstration InDesign</a>.</p>
 <p class="num-sources">Modulo, p.&nbsp;91-93 et 234 · Caractères masqués : <a href="https://www.indiscripts.com/post/2015/10/indesign-hidden-glyphs-as-a-typeface_">InDesign Hidden Regular</a>, Marc Autret, <a href="../assets/InDesignHidden-LICENCE.txt">CC BY-SA</a> · <a href="https://helpx.adobe.com/fr/indesign/desktop/language-and-proofing/glyphs-characters-and-expressions/view-or-show-hidden-characters.html">Adobe : afficher les caractères masqués</a></p>
 <noscript><p>Active JavaScript pour changer l’alignement et afficher les espaces.</p></noscript>
-</section><script defer src="../assets/c11-annotation.js?v=1"></script><script defer src="../assets/c11-div-signs.js?v=3"></script><script defer src="../assets/c11-paragraph-spacing.js?v=5"></script>'''
+</section><script defer src="../assets/c11-annotation.js?v=1"></script><script defer src="../assets/c11-div-signs.js?v=3"></script><script defer src="../assets/c11-paragraph-spacing.js?v=6"></script>'''

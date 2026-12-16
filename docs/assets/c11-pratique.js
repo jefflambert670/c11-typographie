@@ -23,11 +23,17 @@
     n.setAttribute("role", "status");
     return n;
   }
-  function output(node, message, lines = []) {
+  function output(node, message, lines = [], ok) {
+    if(ok===undefined)delete node.dataset.result;
+    else node.dataset.result=ok?"correct":"wrong";
     node.replaceChildren(el("p", "", message));
     if (lines.length) {
       const list = el("ol");
-      for (const text of lines) list.append(el("li", "", text));
+      for (const text of lines) {
+        const item=el("li", "", text);
+        if(/^(À revoir|Juste|Indice)/u.test(text))item.dataset.result=text.startsWith("Indice")?"pending":text.startsWith("À revoir")?"wrong":"correct";
+        list.append(item);
+      }
       node.append(list);
     }
   }
@@ -71,7 +77,8 @@
       const buttons = options.map((value, i) => {
         const b = control(value, () => {
           buttons.forEach((x, j) => x.setAttribute("aria-pressed", String(j === i)));
-          output(note, (i === correct ? "Oui. " : "Pas tout à fait. ") + why);
+          buttons.forEach(x=>delete x.dataset.result);b.dataset.result=i===correct?"correct":"wrong";
+          output(note, (i === correct ? "Oui. " : "Pas tout à fait. ") + why, [], i===correct);
           next.disabled = false;
         });
         b.setAttribute("aria-pressed", "false");
@@ -103,6 +110,7 @@
         return option;
       }));
       select.addEventListener("change", () => {
+        delete label.dataset.result;delete note.dataset.result;
         note.replaceChildren();
         check.disabled = !selects.every(n => n.value !== "");
       });
@@ -113,14 +121,16 @@
     const check = control("Vérifier", () => {
       const evaluation = rows.map(([example, answer, why], i) => {
         const ok = selects[i].value === String(answer);
+        selects[i].closest("label").dataset.result=ok?"correct":"wrong";
         return {ok, text: (ok ? "Juste." : "À revoir.") + " " + why};
       });
-      output(note, evaluation.every(e=>e.ok) ? "Toutes les associations sont justes." : "Compare avec le corrigé.", evaluation.map(e=>e.text));
+      output(note, evaluation.every(e=>e.ok) ? "Toutes les associations sont justes." : "Compare avec le corrigé.", evaluation.map(e=>e.text), evaluation.every(e=>e.ok));
     });
     check.disabled = true;
     const actions = el("div", "rp-btns");
     actions.append(check, control("Recommencer", () => {
-      for (const field of selects) field.value = "";
+      for (const field of selects) {field.value = "";delete field.closest("label").dataset.result;}
+      delete note.dataset.result;
       check.disabled = true;
       note.replaceChildren();
       selects[0].focus();
@@ -142,7 +152,7 @@
     }));
     const check = control("Vérifier", () => {
       const same = selected.length === answer.length && answer.every((n, i) => n === selected[i]);
-      output(note, same ? "Le bloc est dans le bon ordre. " + why : "À revoir. " + why, same ? [] : answer.map(i => items[i]));
+      output(note, same ? "Le bloc est dans le bon ordre. " + why : "À revoir. " + why, same ? [] : answer.map(i => items[i]), same);
     });
     function refresh() {
       list.replaceChildren(...selected.map(i => el("li", "", items[i])));
@@ -268,6 +278,7 @@
   function change(m, point) {
     if (!mode) { status.textContent = "Choisis d’abord un signe."; return; }
     if (!point) return;
+    delete m.row.dataset.result;m.assessment.hidden=true;
     if (mode === "erase" || m.marks.get(point.a)?.key === mode) m.marks.delete(point.a);
     else m.marks.set(point.a, {point, key: mode});
     feedback.replaceChildren();
@@ -286,13 +297,15 @@
     body.setAttribute("aria-label", `Ligne ${index + 1} : ${line.text}`);
     body.tabIndex = 0;
     const m = {
-      body,node,index,text:line.text,marks:new Map(),side:new Set(),cursor:0,caret:null,keyboard:false,
+      body,node,index,row,text:line.text,marks:new Map(),side:new Set(),cursor:0,caret:null,keyboard:false,hintUsed:false,
       gaps:Array.from({length:line.text.length+1},(_,a)=>({a,b:a})),
       chars:[...line.text].flatMap((c,a)=>letters.test(c)?[{a,b:a+1}]:[]),
       words:[...line.text.matchAll(/[\p{L}\p{N}]+(?:[’'-][\p{L}\p{N}]+)*\.?/gu)].map(w=>({a:w.index,b:w.index+w[0].length}))
     };
+    m.assessment=el("span","rp-assessment");m.assessment.hidden=true;body.append(m.assessment);
     m.margin = control("", () => {
       if (!mode) { status.textContent = "Choisis d’abord un signe.";return; }
+      delete m.row.dataset.result;m.assessment.hidden=true;
       if (mode === "erase") m.side.clear();
       else if (m.side.has(mode)) m.side.delete(mode);
       else m.side.add(mode);
@@ -333,16 +346,27 @@
   });
   const main = el("div","rp-btns");
   main.append(control("Vérifier mes annotations", () => {
+    const anyAttempt=models.some(m=>m.marks.size||m.side.size);
     const rows = data.proof.map((line,i)=>{
       const m = models[i];
+      if(!m.marks.size&&!m.side.size&&(line.key||!anyAttempt)&&!m.hintUsed){
+        m.hintUsed=true;m.row.dataset.result="pending";
+        m.assessment.textContent="À essayer";m.assessment.hidden=false;
+        return {ok:false,pending:true,text:"Indice. Compare cette ligne avec les règles du mémo. Regarde les lettres, les espaces et la ponctuation. Certaines lignes sont déjà correctes. Vérifie encore sans rien ajouter pour voir le corrigé."};
+      }
       const mark = !line.key ? !m.marks.size : m.marks.size === 1 && m.marks.get(line.pos)?.key === line.key;
       const marginOk = !line.key ? !m.side.size : m.side.size === 1 && m.side.has(line.key);
+      m.row.dataset.result=mark&&marginOk?"correct":"wrong";
+      m.assessment.textContent=mark&&marginOk?"Réponse juste":"À revoir";m.assessment.hidden=false;
       return {ok:mark && marginOk, text:`${mark && marginOk ? "Juste" : "À revoir"}. ${line.why}${mark && !marginOk ? " Vérifie le signe en marge." : ""}`};
     });
-    output(feedback, rows.every(x=>x.ok) ? "Toutes les annotations sont justes." : "Voici le corrigé, une ligne à la fois.", rows.map(x=>x.text));
+    output(feedback, rows.every(x=>x.ok) ? "Toutes les annotations sont justes." : rows.some(x=>x.pending)?"Un indice pour les lignes sans tentative. Leur réponse n’est pas encore affichée.":"Voici le corrigé, une ligne à la fois.", rows.map(x=>x.text), rows.every(x=>x.ok));
+    if(rows.every(x=>x.ok||x.pending)&&rows.some(x=>x.pending))feedback.dataset.result="pending";
   }), control("Recommencer", () => {
     for (const m of models) {
       m.marks.clear();m.side.clear();m.cursor=0;m.keyboard=false;
+      m.hintUsed=false;
+      delete m.row.dataset.result;m.assessment.hidden=true;
       drawMarks(m);drawCaret(m);margin(m);
     }
     mode="";bank.forEach(b=>b.setAttribute("aria-pressed","false"));

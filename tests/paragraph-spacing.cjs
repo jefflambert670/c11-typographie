@@ -43,6 +43,11 @@ const path=require('node:path');
     for(const g of gaps)await p.mouse.click(g.x,g.y);
     assert.equal(await card.locator('.cps-stroke').count(),duplicates/2);
     await card.getByRole('button',{name:'Vérifier mes marques'}).click();
+    if(!duplicates){
+     assert.equal(await card.getAttribute('data-result'),'pending');
+     assert.equal(await card.locator('.cps-answer').isVisible(),false);
+     await card.getByRole('button',{name:'Vérifier mes marques'}).click();
+    }
     assert.match(await card.locator('.cps-status').textContent(),duplicates?/Toutes les doubles/ : /aucune double/);
     await card.getByRole('button',{name:'Afficher les espaces'}).click();
     assert.equal(await card.locator('.cps-dot[data-double]').count(),duplicates);

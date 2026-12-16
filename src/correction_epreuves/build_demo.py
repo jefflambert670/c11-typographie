@@ -84,7 +84,7 @@ demo = '''
 <section id="c11-demo" class="c11-demo" data-stage="0" aria-labelledby="c11-demo-title">
   <p class="c11-kicker">Leçon 1 · La méthode</p>
   <h2 id="c11-demo-title" tabindex="-1">Comment annoter une épreuve</h2>
-  <p class="c11-intro">Observe comment une correction passe du texte à la marge, puis au texte corrigé. Avance à ton rythme ou rejoue la démonstration.</p>
+  <p class="c11-intro">Une épreuve est une version du document qu’on relit avant de le terminer. La marge est le blanc sur le côté du texte. Observe où placer le signe et quoi écrire dans cette marge. Avance à ton rythme ou rejoue la démonstration.</p>
   <ol class="c11-steps" aria-label="Étapes de la démonstration">
     <li><button class="c11-step" type="button" data-to="0" aria-current="step"><span>1</span>Repérer l’erreur</button></li>
     <li><button class="c11-step" type="button" data-to="1"><span>2</span>Marquer le texte</button></li>
@@ -109,7 +109,7 @@ demo = '''
     <button id="c11-pause" class="c11-control" type="button" hidden>Pause</button>
   </div>
   <p id="c11-timing" class="c11-timing">Étape 1 sur 4 · Aucune avance automatique au départ.</p>
-  <div class="c11-bottom"><p>Le signe repère l’endroit; la rectification indique ce qu’il faut changer.</p><button id="c11-start" class="c11-start" type="button">Passer au quiz</button></div>
+  <div class="c11-bottom"><p>Le signe montre où corriger. La rectification, c’est ce qu’il faut changer ou écrire à cet endroit.</p><button id="c11-start" class="c11-start" type="button">Passer au quiz</button></div>
   <details class="c11-source"><summary>Référence du signe</summary><p>Le tracé « changer une lettre ou un caractère » est extrait de la page 1 de <cite>C10-correction-et-signes-DIV-2025.pdf</cite>, Département d’infographie de Verdun, 2025. Les quatre pages du PDF ont été examinées. Le même tracé est utilisé dans le texte et dans la marge. La lettre ê est la rectification à reproduire dans le texte, elle n’est donc pas encerclée.</p></details>
 </section>
 '''.replace('SIGN', sign)
@@ -123,9 +123,9 @@ script = '''
   const el=id=>document.getElementById('c11-'+id);
   const steps=[
     {title:'Repérer l’erreur',description:'Dans « foret », il manque un accent circonflexe. On doit remplacer le e par un ê. Le surlignage sert seulement à te montrer la lettre à corriger.',label:'Texte erroné : La foret est calme. Il manque un accent circonflexe au e de forêt.'},
-    {title:'Marquer la lettre dans le texte',description:'On trace le signe de repérage sur le e erroné. Ce signe peut repérer une lettre à remplacer ou à enlever. L’indication dans la marge précise la correction.',label:'Texte erroné : La foret est calme. Le signe de repérage barre le e de foret.'},
+    {title:'Marquer la lettre dans le texte',description:'On trace le signe sur le e à corriger. Ce signe montre l’endroit : c’est le repérage. Pour savoir s’il faut remplacer ou enlever la lettre, lis aussi la marge.',label:'Texte erroné : La foret est calme. Le signe de repérage barre le e de foret.'},
     {title:'Reprendre le signe dans la marge',description:'Dans la marge, on reprend le même signe, puis on écrit ê, la lettre de remplacement. La personne qui corrige sait maintenant où intervenir et quoi écrire.',label:'Texte erroné : La foret est calme. Le signe de remplacement barre le e. Dans la marge, le même signe est suivi de ê.'},
-    {title:'Lire le texte corrigé',description:'La rectification a été appliquée : « La forêt est calme. » Les annotations ont servi à transmettre la correction; elles ne font pas partie du texte final.',label:'Texte corrigé : La forêt est calme. Les signes de correction ne sont plus affichés.'}
+    {title:'Lire le texte corrigé',description:'La correction est faite : « La forêt est calme. » Les signes et les indications ont servi à expliquer le changement. Ils ne font pas partie du texte final.',label:'Texte corrigé : La forêt est calme. Les signes de correction ne sont plus affichés.'}
   ];
   let stage=0,timer=null,playing=false,visitedQuiz=false;
   const paper=demo.querySelector('.c11-paper');
@@ -211,12 +211,12 @@ items = [
          hints=['Observe la lettre traversée par le trait rouge : ce n’est pas le t.', 'Le trait rouge n’est pas placé sur le f. Regarde où il traverse le mot.', '']),
     dict(q='Le signe est tracé dans le texte. Que faut-il faire ensuite?', visual=example(),
          a=['Reprendre le même signe dans la marge, puis écrire ê', 'Écrire la correction au début du document', 'Tracer un deuxième signe sur le mot, sans rien ajouter dans la marge'], ok=0,
-         why='On reprend le même signe dans la marge, suivi de la rectification : ê. Le texte indique où intervenir; la marge indique quoi changer.',
-         hints=['', 'La rectification doit être placée dans la marge, en correspondance avec le signe du texte.', 'Le signe repère déjà la lettre. Il manque encore la rectification dans la marge.']),
+         why='Recopie le signe dans la marge, puis écris ê. Le signe dans le texte montre la lettre à corriger. La marge donne la nouvelle lettre.',
+         hints=['', 'Écris la correction dans la marge, à la hauteur du signe placé dans le texte.', 'Le signe montre déjà quelle lettre corriger. Il faut encore écrire la correction dans la marge.']),
     dict(q='Dans la marge, que représente le ê écrit après le signe?', visual=example(True),
          a=['Un commentaire à ne pas reproduire dans le texte', 'La lettre qui doit remplacer le e dans le texte', 'Un deuxième signe de repérage'], ok=1,
          why='Le ê est la lettre de remplacement. Le signe repère la correction; la lettre qui le suit précise ce qu’il faut écrire.',
-         hints=['Le ê doit être reproduit dans le texte : c’est la rectification demandée.', '', 'Le trait oblique est le signe. Le ê qui le suit est la lettre à écrire.']),
+         hints=['Il faut remplacer le e du texte par ê : c’est la correction demandée.', '', 'Le trait oblique est le signe. Le ê qui le suit est la lettre à écrire.']),
     dict(q='Quel texte obtient-on une fois cette correction appliquée?', visual=example(True),
          a=['La foret est calme.', 'La forèt est calme.', 'La forêt est calme.'], ok=2,
          why='On a remplacé le e par le ê indiqué dans la marge. Le texte final est « La forêt est calme. », sans les signes de correction.',
@@ -228,7 +228,7 @@ updated = updated.replace('C11 | Reconnaissance des indications de correction', 
 updated = updated.replace('C11 | Reconnaître les indications de correction', 'C11 | Comprendre la méthode de correction')
 updated = updated.replace('Prototype 1 : cinq questions courtes, rétroaction immédiate et possibilité de recommencer. Tu peux consulter ton manuel pendant l’exercice.', 'Observe la démonstration, puis réponds à cinq questions sur le même exemple de correction. Tu peux revoir la démonstration en tout temps.')
 updated = updated.replace(quiz_start, demo + '<section id="c11-quiz" class="c11-quiz" aria-label="Quiz sur la méthode de correction" hidden><button id="c11-review" class="c11-review" type="button">Revoir la démonstration</button><p class="c11-quiz-intro">Les cinq questions reprennent le signe et la correction de « foret » en « forêt ». Observe le texte et la marge avant de choisir ta réponse.</p>' + quiz_start, 1)
-updated = updated.replace(quiz_note, 'Rappel : le signe dans le texte indique où intervenir. Le même signe dans la marge est suivi de la rectification à apporter.', 1)
+updated = updated.replace(quiz_note, 'Rappel : le signe dans le texte montre où corriger. Dans la marge, recopie ce signe et indique quoi changer.', 1)
 updated = updated.replace('</main><script>', '</section><noscript><p class="c11-noscript">Active JavaScript dans ton navigateur pour utiliser la démonstration et le quiz. Tout fonctionne dans ce fichier, sans connexion Internet.</p></noscript></main><script>', 1)
 updated = updated.replace('</body>', script + '</body>', 1)
 

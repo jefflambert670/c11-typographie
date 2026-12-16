@@ -3,6 +3,7 @@ from difflib import SequenceMatcher
 import json
 from pathlib import Path
 import re
+import unicodedata
 
 SOURCE = Path(__file__).resolve().parents[1]
 SPACES = {' ': 'space', '\u00a0': 'nbsp', '\u202f': 'fine', '\u2002': 'demi'}
@@ -66,6 +67,23 @@ def actions(part, slug):
                 continue
             kind = 'cap' if new.isupper() else 'lower'
             result.append(target(kind,i,i+1))
+        return result
+
+    # Repeated letters can mislead SequenceMatcher into inserting an accented
+    # letter and deleting its neighbour. An accent changes the letter in place.
+    def without_accents(text):
+        return ''.join(c for c in unicodedata.normalize('NFD', text)
+                       if not unicodedata.combining(c))
+
+    if len(before) == len(after) and without_accents(before).lower() == without_accents(after).lower():
+        result = []
+        for i, (old, new) in enumerate(zip(before, after)):
+            if old == new:
+                continue
+            if old.lower() == new.lower():
+                result.append(target('cap' if new.isupper() else 'lower', i, i+1))
+            else:
+                result.append(target('replace_char', i, i+1, payload=new))
         return result
 
     # Preserve the words around unrelated changes. Avoid a letter-by-letter

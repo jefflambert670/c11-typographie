@@ -68,7 +68,7 @@ def add_insert_lesson(html, replace_sign, delete_sign):
 <section id="c11-lesson-insert" class="c11-lesson-panel l2" role="tabpanel" aria-labelledby="c11-tab-insert" tabindex="0" data-stage="0" hidden>
  <div id="l3-demo">
   <p class="c11-kicker">Leçon 3 · Reconnaître les signes</p><h2 id="l3-title" tabindex="-1">Ajouter une lettre</h2>
-  <p class="l2-intro">Cette fois, aucune lettre n’est à enlever ni à remplacer. Il manque une lettre : le signe d’insertion indique où l’ajouter, et la marge indique laquelle.</p>
+  <p class="l2-intro">Une lettre manque. Le signe d’insertion montre où l’ajouter. La marge indique la lettre à écrire. Les lettres déjà présentes restent en place.</p>
   <ol class="c11-steps" aria-label="Étapes de la démonstration">
    <li><button class="c11-step" data-l3-step="0" aria-current="step"><span>1</span>Repérer l’oubli</button></li>
    <li><button class="c11-step" data-l3-step="1"><span>2</span>Marquer l’endroit</button></li>

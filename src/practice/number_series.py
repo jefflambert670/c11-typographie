@@ -1,17 +1,17 @@
 """Original C11 practice. References are printed pages, not PDF indices."""
 RULES = {
-    'little': (1, '247', 'Dans un texte courant, le C11 écrit normalement les nombres de 1 à 10 en lettres. Le manuel présente ce seuil comme une convention possible.'),
-    'start': (3, '252-253', 'Au début d’une phrase, écris le nombre en lettres ou reformule la phrase pour déplacer le nombre.'),
-    'groups': (4, '257-258', 'Dans une quantité, sépare les chiffres par tranches de trois, à partir de la virgule.'),
-    'id': (5, '258', 'Un numéro sert de repère : ne sépare pas ses chiffres par tranches.'),
-    'year': (12, '258', 'Une année s’écrit d’un seul bloc : ne sépare pas ses chiffres par tranches.'),
-    'price': (6, '257-258', 'En français, la virgule sépare les décimales. Le symbole du dollar suit le montant, lié par une espace insécable.'),
-    'hours': (10, '250-252', 'En texte courant, écris l’heure avec h en minuscule et lie le nombre d’heures au h.'),
-    'date': (10, '118 et 251', 'Le premier jour du mois s’écrit avec un ordinal. Les autres jours s’écrivent en chiffres sans exposant.'),
-    'unit': (11, '120-121', 'Écris le nombre en chiffres devant le symbole et lie-les par une espace insécable. Le symbole ne prend pas de s au pluriel.'),
-    'percent': (11, '256', 'Dans ces exemples chiffrés, une espace insécable lie le nombre au symbole %.'),
-    'temp': (11, '253', 'En degrés Celsius, ° et C restent ensemble. Une espace insécable sépare le nombre de °C.'),
-    'angle': (11, '253', 'Pour un angle, le symbole ° se colle au nombre.'),
+    'little': (1, '247', 'Dans une phrase ordinaire du C11, écris les nombres de un à dix en lettres. Le manuel présente cette limite comme un choix possible, et non comme la seule règle.'),
+    'start': (3, '252-253', 'Au début d’une phrase, écris le nombre en lettres. Tu peux aussi changer l’ordre de la phrase pour placer le nombre plus loin.'),
+    'groups': (4, '257-258', 'Pour une quantité, sépare les chiffres par groupes de trois. Commence à la virgule.'),
+    'id': (5, '258', 'Ce numéro sert à reconnaître un élément, pas à compter une quantité. Garde ses chiffres ensemble, sans espaces.'),
+    'year': (12, '258', 'Écris l’année d’un seul bloc, sans espaces entre les chiffres.'),
+    'price': (6, '257-258', 'En français, utilise une virgule pour les décimales. Place le symbole du dollar après le montant, avec une espace insécable pour les garder ensemble.'),
+    'hours': (10, '250-252', 'Dans une phrase, écris h en minuscule pour l’heure. Une espace insécable garde le nombre d’heures avec ce symbole.'),
+    'date': (10, '118 et 251', 'Seul le premier jour du mois prend les lettres en exposant : 1ᵉʳ. Pour les autres jours, écris le nombre seul.'),
+    'unit': (11, '120-121', 'Devant un symbole d’unité, écris le nombre en chiffres. Une espace insécable les garde sur la même ligne. Le symbole ne prend pas de s au pluriel.'),
+    'percent': (11, '256', 'Dans ces exemples, une espace insécable garde le nombre et le symbole % sur la même ligne.'),
+    'temp': (11, '253', 'Pour une température, garde ° et C collés. Mets une espace insécable entre le nombre et le groupe °C.'),
+    'angle': (11, '253', 'Pour un angle, colle le signe ° au nombre, sans espace.'),
 }
 
 def slot(good, alternate, rule, good_at_start=False):

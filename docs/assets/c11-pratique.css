@@ -46,3 +46,17 @@
 .rp-match-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:.45rem .8rem;align-items:center;padding:.48rem .6rem;border:1px solid #c9d8e5;border-radius:8px;background:#f9fbfd}
 .rp-select{width:100%;min-height:42px;color:#183752;background:white;border:1px solid #7894ae;border-radius:6px;padding:.3rem .4rem;font:inherit}
 @media(max-width:480px){.rp-match-row{grid-template-columns:minmax(0,1fr)}}
+.rp-result[data-result=wrong],.pilot-result[data-result=wrong]{background:#fff1f0;border-color:#b52c2c}
+.rp-result[data-result=correct],.pilot-result[data-result=correct]{background:#f0f8f2;border-color:#247846}
+.rp-result li[data-result],.pilot-result li[data-result]{padding:.35rem .5rem;margin:.35rem 0;border-inline-start:4px solid #247846;background:#f0f8f2}
+.rp-result li[data-result=wrong],.pilot-result li[data-result=wrong]{border-color:#b52c2c;background:#fff1f0;color:#861c1c;font-weight:600}
+.rp-options .rp-btn[data-result=wrong],.pilot-action[data-result=wrong]{background:#ffe3df;color:#861c1c;border:2px solid #b52c2c}
+.rp-options .rp-btn[data-result=correct],.pilot-action[data-result=correct]{background:#e3f3e7;color:#185f34;border:2px solid #247846}
+.rp-match-row[data-result=wrong],.rp-row[data-result=wrong],.pilot-line[data-result=wrong],.pilot-sentence[data-result=wrong]{background:#fff1f0;box-shadow:inset 4px 0 #b52c2c}
+.rp-match-row[data-result=correct],.rp-row[data-result=correct],.pilot-line[data-result=correct],.pilot-sentence[data-result=correct]{background:#f0f8f2;box-shadow:inset 4px 0 #247846}
+.rp-assessment,.pilot-assessment{display:block;width:fit-content;font:700 .9rem/1.5 system-ui,sans-serif;margin:.25rem 0;padding:.15rem .5rem;border-radius:.3rem;background:#247846;color:#fff}
+.rp-assessment[hidden],.pilot-assessment[hidden]{display:none}
+[data-result=wrong] .rp-assessment,[data-result=wrong]>.pilot-assessment{background:#a82222}
+.rp-result[data-result=pending],.pilot-result[data-result=pending],.rp-result li[data-result=pending],.pilot-result li[data-result=pending]{background:#fff8e6;border-color:#966700;color:#493300}
+.rp-row[data-result=pending],.pilot-line[data-result=pending],.pilot-sentence[data-result=pending]{background:#fff8e6;box-shadow:inset 4px 0 #966700}
+[data-result=pending] .rp-assessment,[data-result=pending]>.pilot-assessment{background:#805600}

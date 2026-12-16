@@ -9,9 +9,9 @@ def pair(labels, rows):
 LESSONS = {
 'espacements': {
  'base':[
- q('Le personneld’accueil remet un plan à chaque visiteur. Quelle espace manque entre personnel et d’accueil ?', ['Sécable','Insécable'],0,'Personnel et d’accueil sont deux groupes distincts. Une espace sécable les sépare.'),
+ q('Le personneld’accueil remet un plan à chaque visiteur. Quelle espace manque entre personnel et d’accueil ?', ['Sécable','Insécable'],0,'Il manque le blanc habituel entre personnel et d’accueil. Ajoute une espace sécable.'),
  q('Le balcon surplombe la rivière de 8m. Quelle espace lie 8 et m ?', ['Sécable','Insécable'],1,'Le nombre et le symbole de l’unité doivent rester sur la même ligne.'),
- q('Pour l’annonce imprimée, le théâtre offre un rabais de 20%. Le devis demande un blanc étroit avant %. Quelle espace choisis-tu ?', ['Fine insécable','Sécable','Aucune'],0,'La fine garde le nombre et le symbole ensemble avec un blanc étroit.'),
+ q('Pour l’annonce imprimée, le théâtre offre un rabais de 20%. Le devis demande un blanc étroit avant %. Quelle espace choisis-tu ?', ['Fine insécable','Sécable','Aucune'],0,'La fine insécable est un petit blanc. Elle garde le nombre et le symbole sur la même ligne.'),
  q('Si le spectacle est annulé , les billets seront remboursés. Que fais-tu avant la virgule ?', ['Joindre','Ajouter une espace'],0,'La virgule se colle au mot qui précède.')],
  'middle_title':'Ajouter, joindre ou laisser ?',
  'middle':pair(['Ajouter une espace sécable','Joindre','Ne rien changer'],[
@@ -67,8 +67,8 @@ LESSONS = {
   'regle-1':['« Ma quette » au milieu d’une ligne n’est pas une césure : aucun changement de ligne ne justifie l’espace.'],
   'regle-2':['Compare « com- / position », une césure qui peut se lire, et « a- / romate », qui laisse une seule lettre avant le trait.'],
   'regle-3':['Garde un sigle comme PME en un seul bloc. Ne le coupe pas en « PM- / E ».'],
-  'regle-4':['Dans 14 h 05, lie les deux jointures. Si la ligne est trop courte, déplace le groupe entier.'],
-  'report':['Le même groupe « 30 km » peut être ramené en haut ou descendu selon la place disponible. L’annotation indique l’intention, pas le réglage InDesign.'],
+  'regle-4':['Dans 14 h 05, mets une espace insécable entre 14 et h, puis entre h et 05. Si le groupe ne tient pas, fais-le passer entier à l’autre ligne.'],
+  'report':['Le groupe « 30 km » peut remonter ou descendre selon la place disponible. Le signe demande un déplacement; il ne donne pas une commande d’InDesign.'],
   'regle-5':['Avant « photogravure », un tiret conditionnel interdit la césure. Entre « photo » et « gravure », il propose un point de coupure.']}},
 'nombres':{
  'base':[
@@ -82,9 +82,9 @@ LESSONS = {
   ['Dossier 12500',1,'Le numéro désigne un dossier; on ne groupe pas ses chiffres.'],
   ['En 2026',2,'On écrit les quatre chiffres de l’année ensemble.']]),
  'advanced':[
- q('Deux ateliers tirent entre six et douze affiches. Quelle forme facilite la comparaison ?', ['de six à 12 affiches','de 6 à 12 affiches'],1,'Quand une comparaison chevauche le seuil du cours, utilise les chiffres pour les deux.'),
+ q('Deux ateliers tirent entre six et douze affiches. Quelle forme facilite la comparaison ?', ['de six à 12 affiches','de 6 à 12 affiches'],1,'Ici, tu compares deux quantités : l’une est plus petite que dix et l’autre plus grande. Utilise les chiffres pour les deux.'),
  q('La fiche indique une rotation et une température. Quelle ligne est juste ?', ['Tourner de 90°. Conserver à 20 °C.','Tourner de 90 °. Conserver à 20°C.'],0,'Le degré d’angle se colle au nombre. On sépare °C du nombre par une insécable.'),
- q('Quel passage respecte les dates et les titres ?', ['Le 1ᵉʳ juin, le roman paraît.','Le 1 juin, le roman paraît.'],0,'Le premier jour prend l’ordinal. Les autres jours du mois n’en prennent pas.')],
+ q('Quel passage respecte les dates et les titres ?', ['Le 1ᵉʳ juin, le roman paraît.','Le 1 juin, le roman paraît.'],0,'Pour le premier jour, écris 1ᵉʳ, avec les lettres surélevées. Pour les autres jours, écris le nombre seul.')],
  'proof_intro':'Le devis d’impression demande une fine insécable avant les symboles % et $.',
  'proof':[
  row('Le carton pèse 8kg.','nbsp','8|kg','Insère une insécable entre 8 et kg.'),
@@ -95,12 +95,12 @@ LESSONS = {
  'regle-1':['« Sept épreuves » dans une phrase, mais « 7 cm » si on donne une mesure avec son symbole.'],
  'regle-2':['Dans « 8 à 13 affiches », ce sont les valeurs qu’on compare. Dans « huit affiches et 13 ateliers », les deux quantités ne décrivent pas la même chose.'],
  'regle-3':['Transforme « 15 personnes ont signé » en « Au total, 15 personnes ont signé » si tu tiens à garder les chiffres.'],
- 'regle-4':['Dans 12 500,432 567, commence le regroupement de chaque côté de la virgule. Ne prends pas la virgule pour un séparateur de milliers.'],
- 'regle-5':['12 500 exemplaires compte des objets; le dossier 12500 désigne un dossier. Les mêmes chiffres changent de traitement.'],
+ 'regle-4':['Dans 12 500,432 567, compte les chiffres par trois à partir de la virgule, dans chaque direction. La virgule sépare les décimales, pas les milliers.'],
+ 'regle-5':['Dans « 12 500 exemplaires », on compte des objets. Dans « le dossier 12500 », on reconnaît un dossier. C’est pourquoi on ne sépare pas les chiffres de la même façon.'],
  'regle-6':['Dans « Le test coûte 24 $. », le point de la phrase se colle au symbole.'],
- 'regle-7':['Dans « un budget de 3 millions de dollars », millions s’écrit au long. Si la devise est déjà claire, le contexte peut permettre « 3 millions ».'],
+ 'regle-7':['Dans « un budget de 3 millions de dollars », écris le mot millions au long. Tu peux écrire seulement « 3 millions » si le texte précise déjà la monnaie utilisée.'],
  'regle-8':['Le blanc se place entre 12 et k$, jamais entre k et $. Dans un texte courant, préfère « 12 000 $ ».'],
- 'regle-9':['Compare « Louis XIV », le nom historique, et « au XIVᵉ siècle », où le cours demande les petites capitales pour le chiffre romain.'],
+ 'regle-9':['Dans « Louis XIV », garde les chiffres romains en grandes capitales. Pour le siècle, le cours demande les petites capitales, puis le e en exposant.'],
  'regle-10':['Compare « le 1ᵉʳ juin 2026 » et « le 2 juin 2026 » : seul le premier jour est ordinal.'],
  'regle-11':['90° représente un angle, 20 °C une température. Le signe ° est collé à C, mais le groupe °C ne se colle pas au nombre.'],
  'regle-12':['Dans « le rapport 2025-2026 », écris les deux années au complet.']}},
@@ -108,10 +108,10 @@ LESSONS = {
  'base':[
  q('Quelle abréviation de page est correcte ?', ['p. 7','p 7'],0,'Le point indique que la fin du mot a été retranchée.'),
  q('Quel symbole est correct dans une étiquette ?', ['5 kgs','5 kg.','5 kg'],2,'Sur cette étiquette, le symbole kg ne prend ni point ni s.'),
- q('Quel titre convient devant le nom de maître Lavoie ?', ['Mᵉ Lavoie','Mᵉ. Lavoie'],0,'Le e final de maître est conservé : pas de point abréviatif.'),
+ q('Quel titre convient devant le nom de maître Lavoie ?', ['Mᵉ Lavoie','Mᵉ. Lavoie'],0,'On garde le e, la dernière lettre de maître. On ne met donc pas de point après cette abréviation.'),
  q('Quelle forme du sigle est juste ?', ['Pme','PME'],1,'Dans cet exemple, on écrit les initiales en capitales.'),
  q('Dans l’aide-mémoire, quelle forme abrégée convient pour « figure » ?', ['fig','fig.'],1,'Il manque la fin du mot. Le point marque cette coupure.'),
- q('Quel repère vas-tu écrire sur le plan de salle ?', ['Sortie nᵒ. 4','Sortie nᵒ 4'],1,'Le o de numéro est une lettre en exposant. Elle reste à la fin de l’abréviation, donc pas de point.'),
+ q('Quel repère vas-tu écrire sur le plan de salle ?', ['Sortie nᵒ. 4','Sortie nᵒ 4'],1,'Le o de numéro est écrit plus petit et surélevé. Puisqu’on garde la dernière lettre du mot, on n’ajoute pas de point.'),
  q('Quel courriel garde les deux signes nécessaires ?', ['Le devis a-t-il été approuvé par Atelier du Canal inc.?','Le devis a-t-il été approuvé par Atelier du Canal inc?'],0,'Le point appartient à l’abréviation inc. Le point d’interrogation appartient à la phrase : garde les deux.')],
  'middle_title':'Associe la forme à son sens',
  'middle':pair(['Page','Minute','Petite et moyenne entreprise'],[
@@ -123,7 +123,7 @@ LESSONS = {
  q('Quelle phrase est correcte ?', ['Le test dure 15 min.','Le test dure 15 mins.'],0,'Le point ferme la phrase. Le symbole ne change pas au pluriel.'),
  q('Le dépliant renvoie aux kiosques 4 et 5. Quel repère est bien composé ?', ['Kiosques nᵒˢ 4 et 5','Kiosques #4 et #5'],0,'Pour numéros, écris le o et le s en exposant, sans point et sans croisillon.'),
  q('Le cartel indique l’angle du support, puis la température de la salle. Quelle ligne est juste ?', ['45 ° et 18°C','45° et 18 °C'],1,'Pour l’angle, ° se colle au nombre. Pour la température, °C reste en bloc et une espace insécable le lie au nombre.'),
- q('La notice d’un appareil indique sa tension. Quelle forme correspond au symbole du volt ?', ['230 v','230 V'],1,'La casse fait partie du symbole. Le volt s’écrit V, mais seconde s’écrit s.'),
+ q('La notice d’un appareil indique sa tension. Quelle forme correspond au symbole du volt ?', ['230 v','230 V'],1,'La majuscule ou la minuscule fait partie du symbole. Écris V pour volt, mais s pour seconde.'),
  q('La consigne se termine par une liste de matériaux. Quelle fin est bien ponctuée ?', ['du carton, du vinyle, etc…','du carton, du vinyle, etc.'],1,'Une virgule précède etc. Son point ferme déjà la phrase; pas de points de suspension.')],
  'proof':[
  row('Voir p.7 pour le détail.','nbsp','p.|7','Lie p. au numéro de page avec une insécable.'),
@@ -212,12 +212,12 @@ LESSONS = {
  q('Dans InDesign, quelle espace sépare la province du code postal dans le cours ?', ['Une espace fine','Une espace demi-cadratin','Deux espaces sécables'],1,'Écris « (Québec) H7N 1A1 », avec une seule espace demi-cadratin après la parenthèse.')],
  'proof':[
  row('L’atelier est au 25 rue des Érables.','add_comma','25| rue','Dans un texte courant, ajoute la virgule après le numéro d’immeuble.'),
- row('La boutique donne sur la 8ᵉAvenue.','nbsp','8ᵉ|Avenue','L’insécable garde l’ordinal et Avenue ensemble.'),
- row('La livraison part au 42, Rue des Pins.','lower','Rue','Rue reste en minuscule quand il précède le nom distinctif.'),
+ row('La boutique donne sur la 8ᵉAvenue.','nbsp','8ᵉ|Avenue','L’espace insécable garde le nombre 8ᵉ et le mot Avenue sur la même ligne.'),
+ row('La livraison part au 42, Rue des Pins.','lower','Rue','Le mot Rue indique le type de voie. Comme il est placé avant le nom, il doit commencer par une minuscule.'),
  row('LAVAL (Québec) H7N 1A1',why='Le blanc est visible avant le code et les deux groupes du code restent ensemble. Sur papier, aucune correction n’est justifiée.')],
  'detail':{
  'regle-1':['Dans « 25A, rue des Érables », la lettre fait partie du numéro : elle se colle aux chiffres.'],
- 'regle-2':['Compare « avenue des Pins » et « 8ᵉ Avenue ». Après l’ordinal, Avenue prend une capitale et ne s’en sépare pas.'],
+ 'regle-2':['Compare « avenue des Pins » et « 8ᵉ Avenue ». Après le nombre qui indique le rang, le mot Avenue prend une majuscule. Une espace insécable les garde sur la même ligne.'],
  'regle-3':['Dans « rue des Érables Est », Est fait partie du nom. Dans « rouler vers l’est », c’est une direction.'],
  'regle-4':['En texte courant : « 25, rue des Érables, app. 4 ». Dans le modèle de bloc du cours : « 4-25 RUE DES ÉRABLES ».'],
  'regle-5':['Dans « (Québec) H7N 1A1 », le blanc avant le code est un demi-cadratin; celui à l’intérieur du code est une insécable.'],

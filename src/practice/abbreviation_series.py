@@ -2,21 +2,21 @@
 from .number_series import row
 
 RULES = {
-    'cut': (1, '118', 'Quand tu retranches la fin du mot, le point marque la coupure.'),
-    'end': (7, '118', 'Si tu gardes la dernière lettre du mot après avoir retranché des lettres à l’intérieur, n’ajoute pas de point.'),
-    'single': (9, '118', 'Une abréviation comme M. ne conserve que la première lettre; le point marque ce qui a été retranché.'),
-    'pages': (3, '119', 'Pour une page ou plusieurs pages, écris p., puis lie-le au numéro de page avec une espace insécable.'),
-    'number': (3, '118', 'Dans l’abréviation de numéro, le o est en exposant. Comme c’est la dernière lettre du mot, il n’y a pas de point.'),
-    'numbers': (3, '118', 'Dans l’abréviation de numéros, le o et le s final sont en exposant. Il n’y a pas de point.'),
-    'final': (4, '119', 'À la fin d’une phrase déclarative, le point de l’abréviation sert aussi de point final. N’en tape pas un deuxième.'),
-    'other': (4, '119', 'Le point de l’abréviation reste en place devant la virgule ou le point d’interrogation exigé par la phrase.'),
-    'etc': (4, '118-119 et 133', 'Et cetera s’abrège etc. Dans une énumération en cours de phrase, une virgule précède l’abréviation.'),
-    'sigle': (5, '120', 'Dans les sigles de cet exercice, garde les initiales en capitales sans point entre elles.'),
-    'unit': (6, '121', 'Le symbole d’unité est invariable et ne prend pas de point abréviatif. Lie-le à la valeur par une espace insécable.'),
-    'volt': (6, '121', 'La casse fait partie du symbole : le volt s’écrit V, en capitale.'),
-    'temp': (6, '253', 'Pour une température, une espace insécable sépare le nombre du bloc °C. En revanche, pour un angle comme 30°, le degré se colle au nombre.'),
-    'angle': (6, '253', 'Pour un angle, le symbole ° se colle au nombre.'),
-    'example': (1, '120', 'Par exemple s’abrège p. ex. Une espace insécable garde les deux éléments ensemble.'),
+    'cut': (1, '118', 'Quand tu enlèves la fin du mot, remplace les lettres enlevées par un point.'),
+    'end': (7, '118', 'Si tu enlèves des lettres au milieu du mot et gardes sa dernière lettre, ne mets pas de point.'),
+    'single': (9, '118', 'Dans M., on garde seulement la première lettre de Monsieur. Le point remplace les lettres enlevées.'),
+    'pages': (3, '119', 'Pour une ou plusieurs pages, écris p. Une espace insécable garde p. avec le numéro de page.'),
+    'number': (3, '118', 'Dans l’abréviation de numéro, le o est plus petit et surélevé : il est en exposant. C’est la dernière lettre du mot, donc il n’y a pas de point.'),
+    'numbers': (3, '118', 'Pour numéros, mets le o et le s final en exposant, plus petits et surélevés. N’ajoute pas de point.'),
+    'final': (4, '119', 'À la fin d’une phrase qui donne une information, le point de l’abréviation termine aussi la phrase. N’ajoute pas un deuxième point.'),
+    'other': (4, '119', 'Garde le point de l’abréviation. Ajoute ensuite la virgule ou le point d’interrogation que la phrase demande.'),
+    'etc': (4, '118-119 et 133', 'Et cetera s’abrège etc. Dans une liste au fil d’une phrase, mets une virgule avant cette abréviation.'),
+    'sigle': (5, '120', 'Un sigle est fait des premières lettres d’un nom. Dans cet exercice, écris ces lettres en capitales, sans points entre elles.'),
+    'unit': (6, '121', 'Le symbole d’unité ne change pas au pluriel et ne prend pas de point pour être abrégé. Une espace insécable le garde avec le nombre.'),
+    'volt': (6, '121', 'La majuscule fait partie du symbole du volt : écris V.'),
+    'temp': (6, '253', 'Pour une température, mets une espace insécable entre le nombre et °C. Pour un angle comme 30°, colle le signe ° au nombre.'),
+    'angle': (6, '253', 'Pour un angle, colle le signe ° au nombre, sans espace.'),
+    'example': (1, '120', 'Par exemple s’abrège p. ex. Une espace insécable garde les deux parties sur la même ligne.'),
 }
 
 def s(good, alternate, rule, good_at_start=False):

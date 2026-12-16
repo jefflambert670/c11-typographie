@@ -2,20 +2,20 @@
 from .number_series import row
 
 RULES = {
-    'join': (1, '236', 'Si un mot soudé contient une espace par erreur, enlève cette espace : c’est une séparation fautive, pas une césure de fin de ligne.'),
-    'syllable': (2, '237-239', 'S’il faut couper ce mot, coupe-le à une frontière de syllabes adaptée. Ne laisse pas une seule lettre et garde des fragments assez longs pour faciliter la lecture.'),
-    'apostrophe': (2, '239', 'Dans cet exemple de texte courant, ne coupe pas immédiatement devant ou après l’apostrophe. L’apostrophe n’est pas un point de césure.'),
-    'compound': (2, '238', 'Si ce mot composé doit être coupé en fin de ligne, profite de son trait d’union existant, sans en ajouter un deuxième.'),
-    'short': (3, '238-239', 'Laisse les mots très courts entiers : diviser ce mot produit des fragments trop courts.'),
-    'sigle': (3, '240', 'Évite de séparer les lettres d’un sigle ou d’une abréviation. Fais plutôt passer le groupe intact à l’autre ligne s’il ne tient pas.'),
-    'unit': (4, '240', 'Garde le nombre et le symbole d’unité ensemble. Dans le texte, protège-les avec une espace insécable au lieu de forcer le saut au milieu du groupe.'),
-    'title': (4, '240', 'Lie le titre de civilité abrégé ou l’initiale au nom par une espace insécable pour ne pas les séparer en fin de ligne.'),
-    'abbr': (4, '240', 'Garde ensemble l’abréviation et le numéro qu’elle annonce. Protège le groupe par une espace insécable.'),
-    'number': (4, '240', 'Les tranches de chiffres et la partie décimale ne doivent pas être réparties sur deux lignes. C’est le nombre entier qui change de ligne si nécessaire.'),
-    'hour': (4, '240', 'Garde les éléments d’une heure ensemble. Protège les espaces qui lient l’heure précise et son symbole.'),
-    'up': ('report', None, 'La ligne du haut peut accueillir le symbole : fais remonter l’unité et reporte le signe dans la marge de la ligne de départ. Dans un autre bloc, le groupe pourrait plutôt descendre ensemble.'),
-    'down': ('report', None, 'La ligne du haut est pleine et la suivante peut accueillir le groupe : fais descendre le premier élément avec le second. Puis reporte le signe dans la marge de sa ligne de départ.'),
-    'optional': (5, '237', 'Une césure souhaitée est conditionnelle : son trait n’apparaît que si le mot est effectivement coupé. Un trait d’union saisi tel quel resterait visible après une recomposition.'),
+    'join': (1, '236', 'Ce mot s’écrit en un seul bloc. Enlève l’espace placée par erreur à l’intérieur : ce n’est pas une coupure de fin de ligne.'),
+    'syllable': (2, '237-239', 'Si tu dois couper ce mot, choisis une séparation permise entre les syllabes. Ne laisse pas une lettre seule. Garde des parties assez longues pour que le mot se lise facilement.'),
+    'apostrophe': (2, '239', 'Dans cet exemple, ne coupe pas le mot juste avant ou juste après l’apostrophe.'),
+    'compound': (2, '238', 'Ce mot composé a déjà un trait d’union. Si tu dois le couper en fin de ligne, utilise ce trait sans en ajouter un autre.'),
+    'short': (3, '238-239', 'Garde ce mot court entier. La coupure laisserait des parties trop petites.'),
+    'sigle': (3, '240', 'Ne sépare pas les lettres d’un sigle ou d’une abréviation. Si le groupe ne tient pas, fais-le passer entier à l’autre ligne.'),
+    'unit': (4, '240', 'Garde le nombre et le symbole d’unité sur la même ligne. Utilise une espace insécable au lieu de forcer un saut entre les deux.'),
+    'title': (4, '240', 'Une espace insécable garde le titre abrégé ou l’initiale avec le nom. Ils ne doivent pas être séparés en fin de ligne.'),
+    'abbr': (4, '240', 'Garde l’abréviation et le numéro qu’elle annonce sur la même ligne, avec une espace insécable entre eux.'),
+    'number': (4, '240', 'Ne coupe pas un nombre entre ses groupes de chiffres ou dans ses décimales. Au besoin, fais passer le nombre entier à l’autre ligne.'),
+    'hour': (4, '240', 'Garde les éléments de l’heure sur la même ligne. Utilise des espaces insécables entre les nombres et le symbole.'),
+    'up': ('report', None, 'La ligne du dessus a de la place pour le symbole. Fais-le remonter et recopie le signe dans la marge de sa ligne de départ. Avec une autre mise en page, tout le groupe pourrait plutôt descendre.'),
+    'down': ('report', None, 'La ligne du dessus est pleine. Fais descendre le premier élément avec le second sur la ligne suivante. Recopie le signe dans la marge de la ligne de départ.'),
+    'optional': (5, '237', 'Un tiret conditionnel apparaît seulement si le mot est coupé à cet endroit. Un trait d’union ordinaire resterait visible même après un changement de mise en page.'),
 }
 
 def s(correct, alternate, rule, good_at_start=False):

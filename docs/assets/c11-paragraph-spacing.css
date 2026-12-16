@@ -1,4 +1,7 @@
 .cps-card{margin-bottom:1rem}
+.cps-card[data-result=wrong]{background:#fff1f0;border-color:#b52c2c}
+.cps-card[data-result=correct]{background:#f0f8f2;border-color:#247846}
+.cps-card[data-result=pending]{background:#fff8e6;border-color:#966700}
 .cps-options{margin-bottom:.65rem}
 .cps-paper{box-sizing:border-box;position:relative;max-inline-size:39ch;padding:.8rem;margin-bottom:.6rem;border:1px solid #b7c8d9;border-radius:.4rem;background:#fff;font:1.08rem/1.72 Georgia,"Times New Roman",serif}
 .cps-copy{white-space:pre-wrap;overflow-wrap:normal;margin:0;text-align:left}

@@ -1,6 +1,6 @@
 const $=id=>document.getElementById(id), root=$('c11-practical-workshop'), proof=$('wp-proof');
 const cards=Object.fromEntries(DATA.cards.map(c=>[c.id,c]));
-let state={text:{},margin:{}}, history=[], selected=null, erasing=false, zones=false, assessment=null, drag=null, touch=null, suppressClick=false;
+let state={text:{},margin:{}}, history=[], selected=null, erasing=false, zones=false, assessment=null, drag=null, touch=null, suppressClick=false, emptyHintUsed=false;
 const escape=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const announce=message=>{$('wp-live').textContent=message;};
 function clearFeedback(){assessment=null;$('wp-feedback').hidden=true;$('wp-corrected').hidden=true;root.dataset.result='ready';}
@@ -99,6 +99,13 @@ function touchScroll(){if(!touch?.started)return;const r=$('wp-board-scroll').ge
 function endTouch(event,cancelled){if(!touch||touch.id!==event.pointerId)return;if(touch.started){event.preventDefault();if(!cancelled)place(resolve(document.elementFromPoint(event.clientX,event.clientY),event.clientX,event.clientY,touch.payload.card),touch.payload);suppressClick=true;setTimeout(()=>{suppressClick=false;},350);}cancelAnimationFrame(touch.frame);touch.ghost?.remove();touch=null;drag=null;clearHover();setInsertionMode();}
 root.addEventListener('pointerup',event=>endTouch(event,false));root.addEventListener('pointercancel',event=>endTouch(event,true));
 function validate(){
+ if(!Object.keys(state.text).length&&!Object.keys(state.margin).length&&!emptyHintUsed){
+  emptyHintUsed=true;root.dataset.result='pending';
+  const feedback=$('wp-feedback');feedback.className='wp-feedback';
+  feedback.innerHTML='<h3>Un indice</h3><p>Relis la commande, puis cherche les lettres, les mots et les espaces à corriger. Pour chaque changement, il faut un signe dans le texte et une indication dans la marge.</p><p>Fais une tentative. Si tu vérifies encore sans rien placer, tu verras les explications du corrigé.</p>';
+  feedback.hidden=false;feedback.focus();announce('Un indice est affiché, sans le corrigé.');return;
+ }
+ const showAnswer=!Object.keys(state.text).length&&!Object.keys(state.margin).length;
  const keysFor=expected=>expected.acceptedKeys||[expected.key];
  const result={text:{},margin:{},missing:new Set()}, issues=[],expectedKeys=new Set(DATA.expected.flatMap(keysFor));let correctText=0,correctMargin=0;
  for(const key of Object.keys(state.text))result.text[key]='wp-wrong';
@@ -130,6 +137,10 @@ function validate(){
  selected=null;erasing=false;assessment=result;render();root.dataset.result=success?'success':'checked';
  const feedback=$('wp-feedback');feedback.hidden=false;feedback.classList.toggle('success',success);
  feedback.innerHTML='<h3>'+(success?'Tu as corrigé toute l’épreuve!':'Regarde tes placements')+'</h3><p><strong>'+correctText+' / 7 repérages</strong> dans le texte · <strong>'+correctMargin+' / 7 rectifications</strong> sur la bonne ligne.</p>'+(success?'<p>Les indications suivent aussi le bon ordre dans chaque marge.</p>':'<p>Vert : bon emplacement. Rouge : à revoir. Orange : ordre à revoir ou repérage manquant.</p><ul>'+issues.map(s=>'<li>'+escape(s)+'</li>').join('')+'</ul>');
+ if(showAnswer){
+  const solution=document.createElement('div'),heading=document.createElement('h4');
+  heading.textContent='Texte corrigé';solution.append(heading,$('wp-corrected').querySelector('p').cloneNode(true));feedback.append(solution);
+ }
  $('wp-corrected').hidden=!success;announce(success?'Atelier réussi : les sept corrections et les marges sont bien placées.':correctText+' repérages et '+correctMargin+' rectifications bien placés. Consulte les conseils sous l’épreuve.');
  feedback.scrollIntoView({block:'start',behavior:'instant'});
 }
@@ -137,7 +148,7 @@ $('wp-check').addEventListener('click',validate);
 $('wp-undo').addEventListener('click',()=>{if(!history.length)return;state=JSON.parse(history.pop());clearFeedback();render();announce('Dernier geste annulé.');});
 $('wp-erase').addEventListener('click',()=>{erasing=!erasing;selected=null;render();});
 $('wp-zones').addEventListener('click',()=>{zones=!zones;render();});
-$('wp-reset').addEventListener('click',()=>{remember();state={text:{},margin:{}};selected=null;erasing=false;render();announce('Épreuve remise à zéro. Tu peux annuler ce geste.');});
+$('wp-reset').addEventListener('click',()=>{emptyHintUsed=false;remember();state={text:{},margin:{}};selected=null;erasing=false;render();announce('Épreuve remise à zéro. Tu peux annuler ce geste.');});
 const review=$('c11-lesson-review');
 function updateWidth(){document.body.classList.toggle('workshop-active',!review.hidden&&!$('wp-workshop-view').hidden);}
 document.querySelectorAll('[data-practice-view]').forEach(button=>button.addEventListener('click',()=>{

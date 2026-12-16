@@ -2,22 +2,22 @@
 from .number_series import row
 
 RULES = {
-    'after_comma': (1, '234', 'Colle la virgule au mot qui précède, puis laisse une espace sécable.'),
-    'sentence': (1, '234', 'Après un point, mets une seule espace sécable si une phrase commence sur la même ligne.'),
-    'unit': (2, '235', 'L’espace insécable évite de séparer la valeur et son symbole d’unité en fin de ligne.'),
-    'name': (2, '240', 'L’espace insécable garde le titre de civilité abrégé et le nom sur la même ligne.'),
-    'quotes_web': (2, '233-234', 'Protège les deux extrémités de la citation. Sur le Web dans le cours, utilise une espace insécable de largeur normale à l’intérieur de chaque guillemet. Le tableau imprimé du Modulo emploie la fine insécable.'),
-    'colon_web': (2, '234', 'Devant le deux-points, garde une espace insécable. Dans ces exemples Web, elle est de largeur normale; dans le tableau imprimé, le Modulo montre une fine insécable.'),
-    'colon_print': (2, '234', 'Le devis choisit la fine, comme dans le tableau du Modulo. Pour le cours, une insécable de largeur normale est aussi possible si on la garde partout dans le document.'),
-    'symbol_fine': (3, '235', 'Dans ce contexte imprimé, applique la fine insécable indiquée dans le devis avant le symbole. Ne sépare pas le nombre de son symbole.'),
-    'high_web': (4, '234', 'Sur le Web dans le cours, on colle le signe au mot. Le tableau imprimé du Modulo montre plutôt une fine insécable. N’utilise pas d’espace sécable avant ce signe.'),
-    'high_print': (4, '234', 'Pour ce travail imprimé dans InDesign, mets une fine insécable avant ce signe, comme dans le tableau imprimé du Modulo.'),
-    'decimal': (5, '234', 'Une virgule décimale est collée aux chiffres des deux côtés.'),
-    'apostrophe': (5, '234', 'L’apostrophe d’élision se colle aux caractères qui l’entourent.'),
-    'paren': (5, '234-235', 'Ne mets pas d’espace à l’intérieur des parenthèses. Si une virgule suit la parenthèse fermante, colle-la à la parenthèse.'),
-    'time': (5, '235', 'Dans l’heure affichée au format numérique, le deux-points se colle aux chiffres des deux côtés.'),
-    'url': (5, '233 et 235', 'Ne mets pas d’espace dans une adresse Web, notamment autour du deux-points et des barres obliques.'),
-    'incise': (7, '218-219 et 234', 'Dans le cours, mets une espace avant le tiret cadratin d’incise en texte courant. Le Modulo décrit aussi d’autres usages du tiret dans ces pages.'),
+    'after_comma': (1, '234', 'Colle la virgule au mot qui la précède. Mets ensuite une espace sécable, le blanc habituel entre les mots.'),
+    'sentence': (1, '234', 'Si une nouvelle phrase suit le point, mets une seule espace sécable après ce point.'),
+    'unit': (2, '235', 'Une espace insécable garde le nombre et son symbole d’unité sur la même ligne.'),
+    'name': (2, '240', 'Une espace insécable garde le titre abrégé, comme M., et le nom sur la même ligne.'),
+    'quotes_web': (2, '233-234', 'À l’intérieur des guillemets français, mets une espace insécable après le guillemet ouvrant et avant le guillemet fermant. Sur le Web dans ce cours, elle est de largeur normale. Le tableau imprimé du Modulo utilise la fine.'),
+    'colon_web': (2, '234', 'Avant le deux-points, mets une espace insécable. Dans ces exemples Web, elle est de largeur normale. Le tableau imprimé du Modulo utilise une fine.'),
+    'colon_print': (2, '234', 'Les consignes de ce travail demandent une fine, comme le tableau du Modulo. Dans le cours, une insécable de largeur normale est aussi acceptée si tu utilises la même partout dans le document.'),
+    'symbol_fine': (3, '235', 'Pour ce document imprimé, mets la fine insécable demandée avant le symbole. Le nombre et le symbole doivent rester ensemble.'),
+    'high_web': (4, '234', 'Sur le Web dans ce cours, colle ce signe au mot. Le tableau imprimé du Modulo utilise une fine insécable. Ne mets pas d’espace sécable avant le signe.'),
+    'high_print': (4, '234', 'Pour ce travail imprimé préparé dans InDesign, mets une fine insécable avant ce signe, comme dans le tableau du Modulo.'),
+    'decimal': (5, '234', 'La virgule qui sépare les décimales se colle aux chiffres avant et après elle.'),
+    'apostrophe': (5, '234', 'L’apostrophe qui remplace des lettres, comme dans l’école, se colle aux caractères de chaque côté.'),
+    'paren': (5, '234-235', 'Ne mets pas d’espace juste à l’intérieur des parenthèses. Si une virgule suit la parenthèse fermante, colle-la à cette parenthèse.'),
+    'time': (5, '235', 'Dans une heure écrite au format numérique, colle le deux-points aux chiffres de chaque côté.'),
+    'url': (5, '233 et 235', 'Une adresse Web ne contient pas d’espaces, même autour du deux-points ou des barres obliques.'),
+    'incise': (7, '218-219 et 234', 'Une incise est une information ajoutée au milieu d’une phrase. Dans le cours, mets une espace avant le tiret long qui la délimite. Le Modulo présente aussi d’autres usages du tiret.'),
 }
 
 N = '\u00a0'

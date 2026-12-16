@@ -65,8 +65,8 @@ def add_margin_order(html,sign,delete_sign):
     block=f'''
 <section id="c11-margin-order" class="margin-order" aria-labelledby="c11-margin-order-title">
  <h3 id="c11-margin-order-title" tabindex="-1">Dans quel ordre placer les signes dans la marge?</h3>
- <p class="margin-order-intro">Sur une même ligne, on suit l’ordre de lecture des erreurs. Dans la marge, la première indication se place près du paragraphe. Les suivantes se placent en s’en éloignant, vers l’extérieur.</p>
- <p class="margin-order-intro">Quand le texte est large ou qu’une marge manque de place, on peut répartir les corrections des deux côtés. <strong>Dans chaque marge, on va toujours de l’intérieur vers l’extérieur.</strong></p>
+ <p class="margin-order-intro">Lis les erreurs de gauche à droite sur la ligne. Dans la marge, place la première correction près du texte. Place les suivantes de plus en plus loin du texte.</p>
+ <p class="margin-order-intro">Si le texte est large ou si une marge est pleine, tu peux utiliser les deux marges. <strong>Dans chaque marge, on va toujours de l’intérieur vers l’extérieur.</strong></p>
  <div class="margin-order-modes" role="group" aria-label="Marge utilisée"><button class="margin-order-mode" data-order-mode="right" aria-pressed="true">Marge de droite</button><button class="margin-order-mode" data-order-mode="left" aria-pressed="false">Marge de gauche</button><button class="margin-order-mode" data-order-mode="both" aria-pressed="false">Deux marges</button></div>
  <p class="margin-order-help">Les numéros bleus servent seulement à suivre cette démonstration. Ils ne font pas partie des signes de correction. Sur un petit écran, fais glisser l’épreuve horizontalement pour voir les marges.</p>
  <div id="c11-order-scroll" class="margin-order-scroll" role="region" aria-label="Épreuve avec placement des corrections dans les marges" tabindex="0">
@@ -86,7 +86,7 @@ def add_margin_order(html,sign,delete_sign):
     controls_start=block.index(' <div class="c11-controls"',explanation_start)
     references_start=block.index(' <details class="order-source-examples"',controls_start)
     block=block[:explanation_start]+block[controls_start:references_start]+block[explanation_start:controls_start]+block[references_start:]
-    anchor='<div class="c11-bottom"><p>Le signe repère l’endroit; la rectification indique ce qu’il faut changer.</p>'
+    anchor='<div class="c11-bottom"><p>Le signe montre où corriger. La rectification, c’est ce qu’il faut changer ou écrire à cet endroit.</p>'
     assert anchor in html
     html=html.replace(anchor,block+anchor,1)
     intro='<ol class="c11-steps" aria-label="Étapes de la démonstration">'

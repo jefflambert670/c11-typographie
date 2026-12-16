@@ -56,7 +56,7 @@ def render_series(slug):
     rows = [[title,[{**row, 'parts':[{**part,'actions':actions(part,slug)}
                                      for part in row['parts']]} for row in items]] for title,items in rows]
     series_data = json.dumps({'rules': rules, 'series': rows, 'slug': slug}, ensure_ascii=False).replace('<', '\\u003c')
-    script_version = '?v=11'
+    script_version = '?v=12'
     orientation = '<p>Séries 1 à 4 : les cas courants. Séries 5 à 8 : des cas plus variés, puis un mélange de règles.</p>' if slug == 'capitales' else ''
     if slug == 'coupures':
         orientation = '<p>Le repère ⏎ montre la fin de ligne dans l’épreuve. Il ne fait pas partie du texte imprimé.</p>'
@@ -84,7 +84,7 @@ def render_reference(slug, source):
         before, remainder = source.split('</head>', 1)
         remainder = remainder.replace('<a href="#aller-plus-loin">Pour aller plus loin</a>', '<a href="#aller-plus-loin">Pour aller plus loin</a>'+series_link, 1)
         remainder = remainder.replace('<noscript><p>Active JavaScript pour faire les exercices interactifs.', series+'<noscript><p>Active JavaScript pour faire les exercices interactifs.', 1)
-        css = f'<link rel="stylesheet" href="../assets/{PRACTICE_CSS}">'
+        css = f'<link rel="stylesheet" href="../assets/{PRACTICE_CSS}?v=3">'
         return before+css+series_css+'</head>'+remainder
     if slug not in LESSONS:
         return source
@@ -117,7 +117,7 @@ def render_reference(slug, source):
     details = f'<details class="rp-details" id="detail"><summary>En savoir plus sur les règles</summary><div class="rp-rules"><p>Ouvre une règle pour voir des exemples et des cas à surveiller.</p>{details}</div></details>'
     before, n = re.subn(r'<p class="num-top"><a href="#(?:signes|pratique)">.*?</p>', '<p class="num-top"><a class="rp-jump" href="#exercices">Aller aux exercices ↓</a></p>', before, count=1, flags=re.S)
     assert n, slug
-    before = before.replace('</head>', f'<link rel="stylesheet" href="../assets/{PRACTICE_CSS}"></head>', 1)
+    before = before.replace('</head>', f'<link rel="stylesheet" href="../assets/{PRACTICE_CSS}?v=3"></head>', 1)
     proof = resolve_marks(src)
     bank = {key: {'label': MARKS[key], 'word': key in WORD_MARKS, **{k: signs[key][k] for k in ['texte','marge']}}
             for key in dict.fromkeys(line['key'] for line in proof if line['key'])}
@@ -133,7 +133,7 @@ def render_reference(slug, source):
     comparison = ''
     demo = ''
     if slug == 'espacements':
-        before = before.replace('</head>', '<link rel="stylesheet" href="../assets/c11-paragraph-spacing.css?v=5"></head>', 1)
+        before = before.replace('</head>', '<link rel="stylesheet" href="../assets/c11-paragraph-spacing.css?v=6"></head>', 1)
         comparison_link = '<a href="#espaces-justifies">Paragraphes justifiés</a>'
         comparison = render_paragraph_spacing()
         demo = render_hidden_demo()
@@ -159,6 +159,6 @@ def render_reference(slug, source):
 {comparison}{series}<noscript><p>Active JavaScript pour faire les activités. Le mémo et ses détails restent accessibles.</p></noscript></div>
 <p class="num-top"><a href="#memo">Revenir au tableau mémo</a></p>
 <script type="application/json" id="rp-data">{config}</script>
-<script defer src="../assets/{PRACTICE_JS}?v=2"></script>
+<script defer src="../assets/{PRACTICE_JS}?v=3"></script>
 '''
     return before+details+demo+practice+after

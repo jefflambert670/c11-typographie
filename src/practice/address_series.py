@@ -5,20 +5,20 @@ conventions du cours quand le manuel décrit aussi d’autres présentations.
 from .number_series import row
 
 RULES = {
-    'civic_text': (1, '247-248', 'Dans un texte courant, écris le numéro d’immeuble en chiffres, puis sépare-le du nom de la voie par une virgule.'),
-    'civic_block': (1, '247-249', 'Dans le modèle de bloc postal du C11, ne mets pas de virgule entre le numéro d’immeuble et la voie. Le Modulo illustre aussi des blocs composés autrement.'),
-    'civic_number': (1, '247-248 et 258', 'Le numéro d’immeuble est un identifiant, pas une quantité : ne sépare pas ses chiffres en tranches de trois.'),
-    'civic_letter': (1, '249', 'La lettre qui fait partie du numéro d’immeuble se colle aux chiffres.'),
-    'street': (2, '178 et 248', 'Dans un texte courant, le type de voie écrit avant le nom distinctif prend généralement une minuscule, tandis que le nom distinctif garde sa capitale.'),
-    'ordinal': (2, '178 et 248', 'Après un ordinal qui identifie la voie, le générique prend une capitale. Dans le C11, une espace insécable garde par exemple 8ᵉ et Avenue sur la même ligne.'),
-    'cardinal': (3, '167-168 et 249', 'Quand un point cardinal fait partie du nom de la voie, reproduis la graphie officielle, avec une capitale et à la bonne place. Une simple direction reste en minuscule.'),
-    'unit_text': (4, '249-250', 'En texte courant, indique l’unité après la voie, précédée d’une virgule. N’utilise pas le croisillon à la place d’appartement ou de bureau.'),
-    'unit_block': (4, '249-250', 'Dans le modèle compact du C11, place le numéro d’unité avant le numéro d’immeuble et relie-les par un trait d’union, sans app. ni bureau devant. Le Modulo présente aussi l’unité au long.'),
-    'province': (5, '248-249', 'Pour ce cours, écris (Québec), au long, avec son accent et ses parenthèses, et non QC.'),
-    'demi': (5, '248-249', 'Le manuel prévoit un blanc de deux espaces avant le code postal. Dans InDesign, le C11 obtient ce blanc avec un seul demi-cadratin : le GREP qui enlève les doubles espaces sécables ne supprime donc pas cet espacement.'),
-    'postal_inner': (5, '248', 'Une espace insécable sépare les deux groupes de trois caractères du code postal. N’ajoute pas de trait d’union.'),
-    'postal_case': (5, '248', 'Les lettres du code postal prennent des capitales, même dans un bloc composé en capitales et minuscules.'),
-    'block': (6, '248-249', 'Sur l’enveloppe du C11, le destinataire vient en haut; le numéro d’immeuble et la voie suivent, puis la municipalité, la province et le code postal. Aligne les lignes à gauche.'),
+    'civic_text': (1, '247-248', 'Dans une phrase, écris le numéro d’immeuble en chiffres. Mets une virgule entre le numéro et le nom de la voie.'),
+    'civic_block': (1, '247-249', 'Dans le bloc postal du C11, ne mets pas de virgule entre le numéro d’immeuble et la voie. Le Modulo montre aussi d’autres façons de présenter un bloc postal.'),
+    'civic_number': (1, '247-248 et 258', 'Le numéro sert à reconnaître l’immeuble, pas à compter une quantité. Garde ses chiffres ensemble, sans espaces.'),
+    'civic_letter': (1, '249', 'Si une lettre fait partie du numéro d’immeuble, colle-la aux chiffres.'),
+    'street': (2, '178 et 248', 'Dans une phrase, le mot qui indique le type de voie reste généralement en minuscule quand il est avant le nom. Le nom de la voie garde sa majuscule.'),
+    'ordinal': (2, '178 et 248', 'Un ordinal indique un rang, comme 8ᵉ. Si le type de voie vient après ce nombre, il prend une majuscule. Une espace insécable garde 8ᵉ et Avenue ensemble dans le C11.'),
+    'cardinal': (3, '167-168 et 249', 'Si nord, sud, est ou ouest fait partie du nom officiel de la voie, garde sa majuscule et sa place dans le nom. Pour une simple direction, garde la minuscule.'),
+    'unit_text': (4, '249-250', 'Dans une phrase, place l’appartement ou le bureau après la voie, précédé d’une virgule. N’utilise pas le signe # à la place du mot.'),
+    'unit_block': (4, '249-250', 'Dans le modèle compact du C11, place le numéro d’appartement ou de bureau avant le numéro d’immeuble, avec un trait d’union entre eux. N’ajoute pas app. ni bureau devant. Le Modulo montre aussi des unités écrites au long.'),
+    'province': (5, '248-249', 'Dans ce cours, écris (Québec) au long, avec l’accent et les parenthèses. N’écris pas QC.'),
+    'demi': (5, '248-249', 'Le manuel prévoit un blanc de deux espaces avant le code postal. Dans InDesign, le C11 utilise un seul demi-cadratin, un blanc de largeur fixe. La recherche GREP qui réduit les doubles espaces ne change pas ce caractère.'),
+    'postal_inner': (5, '248', 'Mets une espace insécable entre les deux groupes de trois caractères du code postal. Ne mets pas de trait d’union.'),
+    'postal_case': (5, '248', 'Les lettres du code postal sont des capitales, même si le reste de l’adresse contient aussi des minuscules.'),
+    'block': (6, '248-249', 'Sur l’enveloppe du C11, écris d’abord le nom de la personne ou de l’organisme qui reçoit le courrier. Place ensuite le numéro et la voie, puis la municipalité, la province et le code postal. Aligne les lignes à gauche.'),
 }
 
 

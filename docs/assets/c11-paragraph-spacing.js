@@ -4,6 +4,8 @@
   if (!root) return;
   const {nearest,geometry,overlay} = window.C11Annotation;
   for (const card of root.querySelectorAll(".cps-card")) {
+    const assessment=document.createElement("p");assessment.className="rp-assessment";assessment.hidden=true;
+    card.querySelector("h4").after(assessment);
     const paper = card.querySelector(".cps-paper");
     const copy = card.querySelector(".cps-copy");
     const marks = card.querySelector(".cps-marks");
@@ -23,7 +25,7 @@
     const value = copy.textContent;
     const gaps = [...value.matchAll(/ +/g)].map(m=>[m.index,m.index+m[0].length]);
     const selected = new Set();
-    let active = -1;
+    let active = -1,hintUsed=false;
     const dotsShown = () => toggle.getAttribute("aria-pressed")==="true";
     function paint() {
       marks.replaceChildren();
@@ -56,6 +58,7 @@
       if (index<0 || check.disabled) return;
       if (sign.getAttribute("aria-pressed")!=="true"){status.textContent="Choisis d’abord le signe « Rapprocher sans joindre ».";return;}
       if (selected.has(index)) selected.delete(index); else selected.add(index);
+      delete card.dataset.result;assessment.hidden=true;
       status.textContent=total(selected.size)+".";
       paint();
     }
@@ -84,12 +87,19 @@
     });
     copy.addEventListener("blur",paint);
     check.addEventListener("click",()=>{
+      if(!selected.size&&!hintUsed){
+        hintUsed=true;card.dataset.result="pending";assessment.textContent="À essayer";assessment.hidden=false;
+        status.textContent="Un indice. Compare les blancs sur une même ligne, car la justification peut les élargir. Certains paragraphes sont déjà justes. Vérifie encore sans rien marquer pour voir le corrigé.";
+        return;
+      }
       let found=0,missed=0,extra=0;
       gaps.forEach(([a,b],i)=>{
         const marked=selected.has(i);
         if (b-a>1) {if (marked) found++; else missed++;}
         else if (marked) extra++;
       });
+      card.dataset.result=missed||extra?"wrong":"correct";
+      assessment.textContent=missed||extra?"À revoir":"Réponse juste";assessment.hidden=false;
       status.textContent=missed||extra ? `Doubles espaces repérées : ${found}. Oubliées : ${missed}. Marques sur des espaces simples : ${extra}.` :
         found ? "Toutes les doubles espaces sont repérées." : "Bien vu : aucune double espace.";
       answer.hidden=false;
@@ -101,6 +111,8 @@
     toggle.addEventListener("click",()=>{reveal(!dotsShown());paint();});
     card.querySelector("[data-reset]").addEventListener("click",()=>{
       active=-1;selected.clear();check.disabled=false;sign.setAttribute("aria-pressed","false");
+      hintUsed=false;
+      delete card.dataset.result;assessment.hidden=true;
       reveal(false);toggle.hidden=true;answer.hidden=true;
       status.textContent="Les marques sont effacées.";
       paint();copy.focus({preventScroll:true});

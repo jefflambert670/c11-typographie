@@ -24,6 +24,15 @@
     for(const s of ["space","nbsp","fine"]){keys.add(s);keys.add("swap_"+s);}
   }
   const chars=new Set(["cap","lower","delete","replace_char"]);
+  const hints={
+    abreviations:"Observe les points, les lettres gardées dans les abréviations et les symboles d’unités.",
+    adressage:"Compare la façon d’écrire une adresse dans une phrase et dans un bloc postal. Regarde aussi les espaces et les majuscules.",
+    capitales:"Demande-toi ce que le mot nomme et où il se trouve dans la phrase. Vérifie aussi les accents.",
+    coupures:"Observe les endroits où les mots ou les groupes passent à la ligne. Demande-toi quels éléments doivent rester ensemble.",
+    espacements:"Regarde les blancs entre les mots, les nombres et les signes. Compare-les sur la même ligne.",
+    italiques:"Demande-toi si le passage est un titre, un nom particulier, un mot dont on parle ou un mot utilisé normalement.",
+    nombres:"Demande-toi si le nombre indique une quantité, un numéro, une date ou une mesure. Vérifie sa présentation.",
+  };
   function material(row){
     let text="",fixed="";
     const originalStyles=[],fixedStyles=[], marks=[];
@@ -127,6 +136,7 @@
       const individual=[...text.matchAll(/[\s\S]/gu)].map(m=>[m.index,m.index+m[0].length]);
       const gaps=Array.from({length:text.length+1},(_,n)=>[n,n]);
       const item=el("li");
+      const assessment=el("p",undefined,"cs-assessment");assessment.hidden=true;
       const layout=el("div",undefined,"cs-proof-layout");
       const paper=el("div",undefined,"cs-paper");
       const line=el("p",undefined,"cs-sentence");line.tabIndex=0;
@@ -193,6 +203,7 @@
       paper.paint=paint;observer?.observe(paper);
       function close(){selected=base=undefined;extending=false;editor.hidden=true;paint();if(activeClose===close)activeClose=null;}
       function renderNotes(){
+        if(feedback.hidden){delete item.dataset.result;assessment.hidden=true;}
         notes.sort((a,b)=>a.a-b.a||a.b-b.b);
         notesList.replaceChildren();
         marginList.replaceChildren();
@@ -374,14 +385,22 @@
         if(["Enter"," "].includes(e.key)) (editor.querySelector("textarea")||editor.querySelector("button"))?.focus();
       });
       editor.addEventListener("keydown",e=>{if(e.key==="Escape"){e.preventDefault();close();line.focus({preventScroll:true});}});
-      item.append(layout,editor,notesList,feedback);list.append(item);
-      return {model,feedback,close,notes:()=>notes,margin:()=>marginNotes};
+      item.append(assessment,layout,editor,notesList,feedback);list.append(item);
+      return {item,assessment,model,feedback,close,progress:{hintUsed:false},notes:()=>notes,margin:()=>marginNotes};
     });
     const check=button("Vérifier la série",()=>{
-      let count=0;
-      states.forEach(({model,feedback,close,notes,margin},n)=>{
+      let count=0,pending=0;
+      const anyAttempt=states.some(state=>state.notes().length||state.margin().length);
+      states.forEach(({item,assessment,model,feedback,close,progress,notes,margin},n)=>{
         close();
         const placed=notes();
+        if(!placed.length&&!margin().length&&(model.marks.length||!anyAttempt)&&!progress.hintUsed){
+          progress.hintUsed=true;pending++;item.dataset.result="pending";
+          assessment.textContent="À essayer";assessment.hidden=false;
+          feedback.replaceChildren(el("strong","Un indice"),el("p",hints[data.slug]),
+            el("p","Certaines phrases sont déjà justes. Fais une tentative. Si tu vérifies encore sans rien ajouter, tu verras le corrigé."));
+          feedback.hidden=false;return;
+        }
         // Compare the covered characters, allowing grouped case changes and
         // styling word by word. Keep one margin report per sign actually placed.
         const remaining=placed.flatMap(note=>units(note,model.text));
@@ -400,6 +419,8 @@
         const marginOK=entries.length===inOrder.length && inOrder.every((note,i)=>
           entries[i]?.kind===note.kind && norm(entries[i].payload||"")===norm(note.payload||""));
         const ok=textOK&&marginOK;if(ok)count++;
+        item.dataset.result=ok?"correct":"wrong";
+        assessment.textContent=ok?"Réponse juste":"À revoir";assessment.hidden=false;
         const label=el("strong",ok?model.marks.length?"Bien corrigé.":"Bien vu : rien à changer.":"À revoir.");
         const solution=el("p",undefined,"cs-preserve");
         show(solution,model.fixed,model.fixedStyles);
@@ -431,7 +452,7 @@
         if(!ok&&!model.marks.length)feedback.append(el("p","La phrase de départ était déjà juste."));
         feedback.hidden=false;
       });
-      status.textContent=`${count} phrases justes sur ${rows.length}. Le corrigé se trouve sous chaque phrase.`;
+      status.textContent=`${count} phrases justes sur ${rows.length}. ${pending?`${pending} phrases ont un indice sans leur réponse. `:""}Les phrases à revoir sont indiquées en rouge. Le corrigé apparaît sous les phrases évaluées.`;
       status.focus();
     });
     const footer=el("div",undefined,"rp-btns cs-actions");
