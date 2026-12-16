@@ -133,7 +133,12 @@ LESSONS = {
  row('La séance dure 30 min.',why='Le symbole reste invariable. Le point ferme la phrase.'),
  row('Le projecteur est incliné à 45° vers la scène.',why='Pour un angle, le symbole ° se colle au nombre.')],
  'detail':{
- 'regle-1':['Dans « p. ex. », une espace insécable garde les deux parties ensemble. Si la place ne manque pas dans une phrase, écris « par exemple » au long.'],
+ 'regle-1':['Dans appartement → app., on retranche artement. La coupure se fait avant le a, après une consonne; le point remplace la fin supprimée.'],
+ 'regle-7':['Pour compagnie, conserve le C initial et les lettres finales ie. Le e final reste présent : ne mets pas de point, que les lettres finales soient en exposant ou en bas de casse.'],
+ 'regle-8':['Dans qqch., le h n’est pas la dernière lettre de chose : le point est nécessaire. Dans qqn, le n final de quelqu’un est conservé : pas de point.'],
+ 'regle-9':['Pour annoncer plusieurs pages, écris p. 6 et 7. La forme MM. est consacrée pour messieurs, mais elle ne justifie pas pp. pour pages.'],
+ 'regle-10':['Dans 1ᵉʳ et 1ʳᵉ, les lettres er et re sont en exposant. Le chiffre reste sur la ligne de base.'],
+ 'regle-11':['Dans 30°, le signe ° remplace degré. Ne le confonds pas avec le o en exposant de nᵒ, qui appartient à l’abréviation de numéro.'],
  'regle-2':['M. Roy signifie Monsieur Roy; Mᵉ Roy signifie Maître Roy. Dans les deux cas, le titre reste lié au nom.'],
  'regle-3':['Compare « plan nᵒ 6 » et « plans nᵒˢ 6 et 7 ». L’abréviation change de forme au pluriel, contrairement à p. dans « p. 18 et 19 ».'],
  'regle-4':['Dans « Du papier, des règles, etc. », le point de etc. sert aussi de point final : ne le double pas.'],

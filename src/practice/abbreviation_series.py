@@ -3,8 +3,8 @@ from .number_series import row
 
 RULES = {
     'cut': (1, '118', 'Quand tu retranches la fin du mot, le point marque la coupure.'),
-    'end': (1, '118', 'Si tu gardes la dernière lettre du mot après avoir retranché des lettres à l’intérieur, n’ajoute pas de point.'),
-    'single': (1, '118', 'Une abréviation comme M. ne conserve que la première lettre; le point marque ce qui a été retranché.'),
+    'end': (7, '118', 'Si tu gardes la dernière lettre du mot après avoir retranché des lettres à l’intérieur, n’ajoute pas de point.'),
+    'single': (9, '118', 'Une abréviation comme M. ne conserve que la première lettre; le point marque ce qui a été retranché.'),
     'pages': (3, '119', 'Pour une page ou plusieurs pages, écris p., puis lie-le au numéro de page avec une espace insécable.'),
     'number': (3, '118', 'Dans l’abréviation de numéro, le o est en exposant. Comme c’est la dernière lettre du mot, il n’y a pas de point.'),
     'numbers': (3, '118', 'Dans l’abréviation de numéros, le o et le s final sont en exposant. Il n’y a pas de point.'),
