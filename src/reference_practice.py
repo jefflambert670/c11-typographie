@@ -56,7 +56,7 @@ def render_series(slug):
     rows = [[title,[{**row, 'parts':[{**part,'actions':actions(part,slug)}
                                      for part in row['parts']]} for row in items]] for title,items in rows]
     series_data = json.dumps({'rules': rules, 'series': rows, 'slug': slug}, ensure_ascii=False).replace('<', '\\u003c')
-    script_version = '?v=13'
+    script_version = '?v=14'
     orientation = '<p>Séries 1 à 4 : les cas courants. Séries 5 à 8 : des cas plus variés, puis un mélange de règles.</p>' if slug == 'capitales' else ''
     if slug == 'coupures':
         orientation = '<p>Le repère ⏎ montre la fin de ligne dans l’épreuve. Il ne fait pas partie du texte imprimé.</p>'
@@ -68,7 +68,7 @@ def render_series(slug):
     series = f'''<section class="rp-section" id="series" aria-labelledby="series-title">
 <h3 id="series-title">Séries de 10 phrases</h3>
 <p>Relis dix phrases à la fois. Certaines sont déjà justes.</p>{orientation}
-<p>La petite palette de signes reste accessible pendant le défilement. Les noms des signes sont dans la banque au début de la série.<span class="cs-palette-mobile-help">Sur petit écran, fais glisser la palette pour voir les autres signes.</span></p>
+<p>Sur ordinateur, la petite palette suit la phrase que tu pointes ou utilises. Les noms des signes restent dans la banque au début de la série.<span class="cs-palette-mobile-help">Sur petit écran, la palette reste en haut. Fais-la glisser pour voir les autres signes.</span></p>
 <ol class="c11-instructions"><li>Repère une erreur et choisis un signe DIV.</li><li>Pose le signe dans le texte. Pour un passage plus long, sélectionne-le ou utilise « Étendre la sélection ».</li><li>Reporte les signes dans la marge de la même phrase, dans l’ordre du texte. Pour les déplacer, glisse-les ou touche un signe et utilise les flèches.</li><li>Vérifie la série. Le corrigé et les références apparaissent sous chaque phrase.</li></ol>
 <details id="cs-keys"><summary>Au clavier</summary><p>Sur une phrase, utilise les flèches pour parcourir le texte (Maj pour étendre la sélection), puis Entrée pour passer aux commandes.</p></details>
 <div class="rp-btns cs-lots" role="group" aria-label="Choisir une série"></div>

@@ -123,6 +123,8 @@
     const workspace=el("div",undefined,"cs-workspace");
     const palette=el("div",undefined,"cs-palette");
     palette.setAttribute("role","toolbar");palette.setAttribute("aria-label","Signes de correction, accès rapide");
+    const context=el("p","Phrase 1","cs-palette-context");context.id="cs-palette-context";
+    palette.append(context);palette.setAttribute("aria-describedby",context.id);
     const compact=matchMedia("(max-width:899px)");
     const orient=()=>palette.setAttribute("aria-orientation",compact.matches?"horizontal":"vertical");
     orient();compact.addEventListener("change",orient);
@@ -498,8 +500,58 @@
     footer.append(check,button("Recommencer cette série",()=>openLot(index)));
     if(i+1<data.series.length)footer.append(button("Série suivante",()=>openLot(index+1)));
     status.textContent="";
-    workspace.append(palette,list);
-    host.replaceChildren(heading,tray,choice,workspace,footer);
+    workspace.append(palette,list,footer);
+    host.replaceChildren(heading,tray,choice,workspace);
+    let activeQuestion=0,positionFrame=0,offsetY=0,scrollRequested=false,activated=false;
+    function positionPalette(){
+      positionFrame=0;
+      const area=workspace.getBoundingClientRect(),height=innerHeight,pad=10;
+      if(area.bottom<=0||area.top>=height){offsetY=0;palette.style.transform="";scrollRequested=false;return;}
+      if(scrollRequested&&!activated){
+        let closest=Infinity;
+        states.forEach((state,n)=>{
+          const box=state.item.getBoundingClientRect();
+          if(box.bottom<=pad||box.top>=height-pad)return;
+          const center=(Math.max(pad,box.top)+Math.min(height-pad,box.bottom))/2;
+          const distance=Math.abs(center-height/2);
+          if(distance<closest){closest=distance;activeQuestion=n;}
+        });
+      }
+      scrollRequested=false;activated=false;
+      context.textContent=`Phrase ${activeQuestion+1}`;palette.dataset.activeQuestion=String(activeQuestion+1);
+      if(compact.matches){offsetY=0;palette.style.transform="";return;}
+      const question=states[activeQuestion].item.getBoundingClientRect();
+      const paletteBox=palette.getBoundingClientRect(),baseTop=paletteBox.top-offsetY;
+      const minTop=Math.max(pad,area.top),maxTop=Math.min(height-pad,area.bottom)-paletteBox.height;
+      if(maxTop<minTop){offsetY=0;palette.style.transform="";return;}
+      const center=(Math.max(pad,question.top)+Math.min(height-pad,question.bottom))/2;
+      const target=Math.max(minTop,Math.min(maxTop,center-paletteBox.height/2));
+      offsetY=target-baseTop;palette.style.transform=`translateY(${offsetY}px)`;
+    }
+    function queuePosition(scroll=false){
+      scrollRequested=scrollRequested||scroll;
+      if(!positionFrame)positionFrame=requestAnimationFrame(positionPalette);
+    }
+    function activateQuestion(event){
+      const n=states.findIndex(state=>state.item.contains(event.target));
+      if(n<0)return;
+      activeQuestion=n;activated=true;queuePosition();
+    }
+    list.addEventListener("pointerdown",activateQuestion);
+    list.addEventListener("focusin",activateQuestion);
+    list.addEventListener("pointerover",event=>{
+      if(event.pointerType==="mouse"&&event.target.closest(".cs-sentence"))activateQuestion(event);
+    });
+    const onScroll=()=>queuePosition(true),onResize=()=>queuePosition();
+    addEventListener("scroll",onScroll,{passive:true});addEventListener("resize",onResize);
+    const layoutObserver=typeof ResizeObserver==="function"?new ResizeObserver(()=>queuePosition()):null;
+    layoutObserver?.observe(workspace);layoutObserver?.observe(palette);
+    const cleanOrientation=paletteCleanup;
+    paletteCleanup=()=>{
+      cleanOrientation();removeEventListener("scroll",onScroll);removeEventListener("resize",onResize);
+      layoutObserver?.disconnect();cancelAnimationFrame(positionFrame);
+    };
+    queuePosition(true);
     if(focus)heading.focus();
   }
   data.series.forEach((_,i)=>controls.append(button(`Série ${i+1}`,()=>openLot(i))));
