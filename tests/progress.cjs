@@ -80,7 +80,7 @@ const key='c11:abreviations:progress:v1';
   const pdfDownload=page.waitForEvent('download');
   await page.locator('.c11-export').getByRole('button',{name:'Télécharger mon rapport PDF',exact:true}).click();
   const pdf=await pdfDownload;
-  assert.equal(pdf.suggestedFilename(),'Bilan-abreviations.pdf');
+  assert.equal(pdf.suggestedFilename(),'Bilan-Abreviations-Élève-fictif-b-Essai-b.pdf');
   await pdf.saveAs('/tmp/c11-rapport-abreviations.pdf');
   const buffer=fs.readFileSync('/tmp/c11-rapport-abreviations.pdf');
   assert.equal(buffer.subarray(0,5).toString(),'%PDF-');

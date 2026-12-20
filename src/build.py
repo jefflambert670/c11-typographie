@@ -12,6 +12,9 @@ SOURCE = ROOT / 'src'
 COURSE = SOURCE / 'correction_epreuves'
 DOCS = ROOT / 'docs'
 
+from report_catalog import write_catalog
+write_catalog(ROOT)
+
 
 def french_quotes(html):
     # The references preserve deliberate fine nonbreaking spaces (U+202F).

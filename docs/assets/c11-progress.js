@@ -170,10 +170,10 @@
       if(token!==exportToken)return;
       const blob=await window.pdfMake.createPdf(buildReport(studentName)).getBlob();
       if(token!==exportToken)return;
-      const url=URL.createObjectURL(blob),a=node('a');a.href=url;a.download='Bilan-abreviations.pdf';a.click();
+      const url=URL.createObjectURL(blob),a=node('a');a.href=url;a.download='Bilan-Abreviations-'+(studentName.normalize('NFC').replace(/[^\p{L}\p{M}\p{N}]+/gu,'-').replace(/^-+|-+$/g,'').slice(0,80)||'Eleve')+'.pdf';a.click();
       setTimeout(()=>URL.revokeObjectURL(url),1000);
       name.value='';dialog.close();
-      message.textContent='Ton PDF a été téléchargé. Ouvre « Bilan-abreviations.pdf » dans tes téléchargements, puis remets-le à ton enseignant.';
+      message.textContent='Ton PDF a été téléchargé avec ton nom dans le nom du fichier. Retrouve-le dans tes téléchargements, puis remets-le à ton enseignant.';
     }catch{
       if(token===exportToken)exportStatus.textContent='Le PDF n’a pas pu être préparé. Vérifie que les fichiers du site sont accessibles, puis réessaie. Ta progression est conservée.';
     }finally{studentName='';if(token===exportToken)submit.disabled=false;}
