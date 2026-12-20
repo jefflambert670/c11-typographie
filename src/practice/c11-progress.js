@@ -22,7 +22,7 @@
   }
   function register(id,group,prompt,solution,why,definition){
     const signature=JSON.stringify([definition,solution,why]);
-    definitions.set(id,{group,prompt,solution,why,topics:questionTopics(id,definition),code:questionCode(id)});
+    definitions.set(id,{group,prompt,solution,why,topics:questionTopics(id,definition),code:questionCode(id),cue:questionCue(id,definition)});
     if(saved.questions[id]?.signature!==signature) saved.questions[id]={signature,state:null,attempts:0,hint:false,revealed:false};
     refresh();return saved.questions[id];
   }
@@ -88,25 +88,26 @@
     if(margin)review.push(`Report des signes en marge (${margin} à revoir)`);
     return {strong,review,help,unknown};
   }
-  function exportData(){
-    if(!saved.dossierId){saved.dossierId=crypto.randomUUID();persist();}
-    const rows=reportRows();
-    const data={format:'c11-abreviations',version:2,dossier_id:saved.dossierId,exporte_le:new Date().toISOString(),
-      lecture:'Un dossier correspond à une progression dans un navigateur, pas à une identité vérifiée. Pour plusieurs exports du même dossier, garder le plus récent. Comparer les questions par identifiant et énoncé; séparer les versions modifiées. Calculer les taux sur les questions évaluées, en indiquant aussi les non évaluées. Distinguer réussite sans aide, après aide et corrigé affiché. Une question avec plusieurs notions ne permet pas de localiser à elle seule la difficulté. Un problème de marge ne prouve pas une difficulté sur la règle. Ne pas compter les indices ou les non évaluées comme des erreurs. Les essais sont des réponses différentes vérifiées, pas tous les clics. Indices et corrigés comptent les questions concernées, pas les affichages répétés.',
-      total:stats(rows),notions:topics,bilan:evaluation(rows),
-      questions:rows.map(({id,code,group,prompt,topics:tags,record:r})=>({id,code,activite:group,enonce:prompt,notions:tags,
-        resultat:resultFor(r)==='correct'?'juste':resultFor(r)==='wrong'?'a_revoir':'non_evaluee',reponse_modifiee:Boolean(r.dirty),
-        essais:r.attempts,indice_affiche:r.hint,corrige_affiche:r.revealed,
-        reussite_sans_aide:resultFor(r)==='correct'?r.success?.help===false:null,
-        diagnostic:resultFor(r)==='wrong'?r.detail||null:null}))};
-    const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json;charset=utf-8'});
-    const url=URL.createObjectURL(blob),a=node('a');a.href=url;a.download=`c11-abreviations-${saved.dossierId.slice(0,8)}.json`;a.click();
-    setTimeout(()=>URL.revokeObjectURL(url),1000);
+  function questionCue(id,definition){
+    if(id.startsWith('series-'))return definition.parts.map(p=>p.choices[p.start]).join('/').replace(/[ᵒᵐᵉˢʳ]+/gu,s=>'^('+s.normalize('NFKC')+')').replace(/\s/gu,' ').slice(0,26);
+    const labels={
+      'rp-base':['Page : p. 7','Symbole : kg','Titre : maître','Sigle : PME','Figure','Numéro','inc. et ?'],
+      'rp-advanced':['Pages : p./pp.','Durée : min','Numéros','Angle / °C','Volt : V/v','Liste : etc.'],
+      middle:['p.','min','PME'],proof:['p.7','6kg','24 v','pME','30 min.','45°']
+    };
+    const [,group,n]=id.match(/^(.*)-(\d+)$/);return labels[group][Number(n)-1];
+  }
+  function rowResult(r){
+    if(r.dirty)return 'MOD';
+    const result=resultFor(r);
+    return result==='correct'?(r.success?.help===false?'J':'JA'):result==='wrong'?(r.detail==='Report en marge à revoir.'?'ARM':'AR'):'NE';
   }
   function buildReport(studentName){
+    if(!saved.dossierId){saved.dossierId=crypto.randomUUID();persist();}
     const rows=reportRows(),total=stats(rows),bilan=evaluation(rows);
     const text=(text,style='body')=>({text,style});
-    const content=[text('Abréviations, bilan sommatif','title'),text(`Nom : ${studentName}`,'name'),text(`Date : ${new Date().toLocaleDateString('fr-CA')} · ${total.justes+total.a_revoir} questions évaluées sur ${total.questions}`)];
+    const content=[text('Abréviations, bilan sommatif','title'),text(`Nom : ${studentName}`,'name'),text(`Date : ${new Date().toLocaleString('fr-CA')} · ${total.justes+total.a_revoir} questions évaluées sur ${total.questions}`)];
+    content.push(text(`Rapport v3 · Dossier : ${saved.dossierId}`,'note'));
     const groups=[...new Set(rows.map(q=>q.group))];
     const lines=groups.map(group=>{const c=stats(rows.filter(q=>q.group===group));return [group,c.justes,c.a_revoir,c.non_evaluees,c.indices,c.essais];});
     lines.push(['TOTAL',total.justes,total.a_revoir,total.non_evaluees,total.indices,total.essais]);
@@ -126,11 +127,11 @@
     content.push({...text('Résultats par question','heading'),pageBreak:'before'});
     content.push(text('E : choix de réponses · A : associations · EP : épreuve · P : pour aller plus loin · S1Q1 : série 1, question 1.','note'));
     content.push(text(Object.entries(topics).map(([id,label])=>`${id} : ${label}`).join(' · '),'note'));
-    content.push(text('J : juste · AR : à revoir · NE : non évaluée · I : indice affiché · C : corrigé affiché · 1 : oui, 0 : non.','note'));
+    content.push(text('J : juste sans aide · JA : juste après aide · AR : à revoir · ARM : marge seule à revoir · NE : non évaluée · MOD : réponse modifiée, non vérifiée. I : indice; C : corrigé affiché; 1 = oui, 0 = non. ^(…) : lettres en exposant dans le repère.','note'));
     const half=Math.ceil(rows.length/2);
-    const columns=[rows.slice(0,half),rows.slice(half)].map(part=>({table:{headerRows:1,widths:[44,36,38,25,12,12],body:[['Question','Notion','Résultat','Essais','I','C'].map(text=>({text,bold:true,fillColor:'#e4edf6'})),...part.map(q=>[q.code,q.topics.join('/'),{text:resultFor(q.record)==='correct'?'J':resultFor(q.record)==='wrong'?'AR':'NE',color:resultFor(q.record)==='correct'?'#246136':resultFor(q.record)==='wrong'?'#a72525':'#555555'},q.record.attempts,q.record.hint?1:0,q.record.revealed?1:0].map(v=>typeof v==='object'?v:{text:String(v)}))]},fontSize:8,layout:'lightHorizontalLines'}));
-    content.push({columns,columnGap:14,margin:[0,8,0,10]});
-    content.push(text('Pour une analyse de groupe par un LLM, joindre les fichiers JSON sans nom : ils contiennent les énoncés, les notions et les résultats des 62 questions.','note'));
+    const columns=[rows.slice(0,half),rows.slice(half)].map(part=>({table:{headerRows:1,widths:[34,64,27,23,24,9,9],body:[['Question','Repère','Notion','État','Essais','I','C'].map(text=>({text,bold:true,fillColor:'#e4edf6'})),...part.map(q=>[q.code,q.cue,q.topics.join('/'),{text:rowResult(q.record),color:resultFor(q.record)==='correct'?'#246136':resultFor(q.record)==='wrong'?'#a72525':'#555555'},q.record.attempts,q.record.hint?1:0,q.record.revealed?1:0].map(v=>typeof v==='object'?v:{text:String(v)}))]},fontSize:8,layout:{hLineWidth:()=>0.5,vLineWidth:()=>0,hLineColor:()=>'#b9c1ca',paddingLeft:()=>3,paddingRight:()=>3,paddingTop:()=>3,paddingBottom:()=>3}}));
+    content.push({columns,columnGap:12,margin:[0,5,0,8]});
+    content.push(text('Lecture pour analyse de groupe : ce PDF contient toutes les données du bilan. Comparer les mêmes codes de question et repères. Calculer les taux de réussite sur J + JA + AR + ARM; exclure NE et MOD, en signalant leur nombre. Distinguer J de JA et les erreurs de marge des autres erreurs. Les essais mesurent des réponses différentes vérifiées. Garder le PDF le plus récent par dossier pour éviter les doublons. Un dossier représente une progression dans un navigateur, pas une identité vérifiée.','note'));
     return {pageSize:'A4',pageMargins:[36,32,36,32],defaultStyle:{font:'Roboto',fontSize:10,lineHeight:1.15},
       styles:{title:{fontSize:19,bold:true,color:'#164d80',margin:[0,0,0,10]},name:{fontSize:11,bold:true,margin:[0,0,0,5]},heading:{fontSize:13,bold:true,color:'#164d80',margin:[0,10,0,7]},body:{margin:[0,0,0,7]},note:{fontSize:8.5,color:'#4b5563',margin:[0,0,0,7]}},
       info:{title:'Bilan sommatif - Abréviations',author:'C11 Typographie'},content,footer:(current,total)=>({text:`C11 Typographie · Abréviations · ${current} / ${total}`,alignment:'center',fontSize:8,color:'#555555',margin:[0,8,0,0]})};
@@ -180,7 +181,7 @@
   name.addEventListener('input',()=>name.setCustomValidity(''));
   form.append(title,label,name,help,submit,button('Annuler',()=>dialog.close()),exportStatus);dialog.append(form);document.body.append(dialog);
   dialog.addEventListener('close',()=>{exportToken++;name.value='';name.setCustomValidity('');exportStatus.textContent='';submit.disabled=false;});
-  actions.append(button('Télécharger mon rapport PDF',()=>dialog.showModal()),button('Données pour analyse (.json, sans nom)',exportData),button('Effacer toute ma progression',()=>{
+  actions.append(button('Télécharger mon rapport PDF',()=>dialog.showModal()),button('Effacer toute ma progression',()=>{
     if(!confirm('Effacer toutes tes réponses et ton bilan dans Abréviations sur ce navigateur? Exporte ton rapport avant de continuer.'))return;
     try{localStorage.removeItem(key);}catch{message.textContent='Impossible d’effacer la sauvegarde. Vérifie les réglages du navigateur.';return;}
     location.reload();
