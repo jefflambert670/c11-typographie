@@ -1,5 +1,7 @@
 # Bilan de classe C11
 
+**Version en ligne, sans installation : [ouvrir le bilan de classe](https://jefflambert670.github.io/c11-typographie/bilan-classe/).** Elle lit les PDF dans le navigateur, sans les téléverser. Elle fonctionne sur un autre ordinateur où les rapports sont disponibles. Les instructions ci-dessous concernent la version Python locale conservée en complément.
+
 Double-cliquer sur **Lancer.command**, puis choisir les PDF originaux téléchargés dans Abréviations. L’outil ouvre une fenêtre de navigateur à une adresse locale `127.0.0.1`. Créer le bilan, le relire et télécharger **Bilan-classe-Abreviations.md**. Ce fichier texte est le seul document de groupe à donner au LLM. Les élèves remettent toujours un seul PDF nominatif.
 
 Les PDF sont lus en mémoire, sans fichier temporaire ni service externe. Le serveur écoute uniquement sur la boucle locale, sur un port libre. Aucun nom, nom de fichier, identifiant de dossier, horodatage de remise ou détail individuel n’entre dans le bilan. Les textes des repères et les notions proviennent du catalogue public du cours, jamais de champs libres des PDF. Les PDF originaux sont préservés. Le navigateur affiche localement les noms des fichiers choisis pour permettre leur gestion; ces noms ne sont pas exportés.

@@ -53,6 +53,8 @@ shutil.copy2(SOURCE / 'site.css', DOCS / 'assets/site.css')
 for asset in (PRACTICE_CSS, PRACTICE_JS, "c11-annotation.js", "c11-series.css", "c11-series.js", "c11-progress.js", "c11-progress.css", "c11-paragraph-spacing.css", "c11-paragraph-spacing.js", "c11-hidden.css", "InDesignHidden-Regular.otf", "InDesignHidden-LICENCE.txt"):
     shutil.copy2(SOURCE / 'practice' / asset, DOCS / 'assets' / asset)
 shutil.copytree(SOURCE / 'practice' / 'vendor', DOCS / 'assets' / 'vendor', dirs_exist_ok=True)
+shutil.copytree(SOURCE / 'bilan_classe', DOCS / 'bilan-classe', dirs_exist_ok=True)
+shutil.copy2(ROOT / 'outils/bilan-classe/catalogue.json', DOCS / 'bilan-classe/catalogue.json')
 shutil.copy2(SOURCE / 'favicon.svg', DOCS / 'assets/favicon.svg')
 (DOCS / '.nojekyll').touch()
 runpy.run_path(str(COURSE / 'build_demo.py'), run_name='__main__')

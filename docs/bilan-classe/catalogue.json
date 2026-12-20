@@ -1,0 +1,392 @@
+{
+  "section": "Abréviations",
+  "notions": {
+    "F": "Former une abréviation",
+    "PN": "Pages et numéros",
+    "S": "Sigles et capitales",
+    "U": "Symboles et unités",
+    "P": "Ponctuation des abréviations",
+    "R": "Reconnaître les différentes formes"
+  },
+  "questions": {
+    "E1": {
+      "repere": "Page : p. 7",
+      "notions": [
+        "F"
+      ]
+    },
+    "E2": {
+      "repere": "Symbole : kg",
+      "notions": [
+        "U"
+      ]
+    },
+    "E3": {
+      "repere": "Titre : maître",
+      "notions": [
+        "F"
+      ]
+    },
+    "E4": {
+      "repere": "Sigle : PME",
+      "notions": [
+        "S"
+      ]
+    },
+    "E5": {
+      "repere": "Figure",
+      "notions": [
+        "F"
+      ]
+    },
+    "E6": {
+      "repere": "Numéro",
+      "notions": [
+        "PN"
+      ]
+    },
+    "E7": {
+      "repere": "inc. et ?",
+      "notions": [
+        "P"
+      ]
+    },
+    "A1": {
+      "repere": "p.",
+      "notions": [
+        "R"
+      ]
+    },
+    "A2": {
+      "repere": "min",
+      "notions": [
+        "R"
+      ]
+    },
+    "A3": {
+      "repere": "PME",
+      "notions": [
+        "R"
+      ]
+    },
+    "EP1": {
+      "repere": "p.7",
+      "notions": [
+        "PN"
+      ]
+    },
+    "EP2": {
+      "repere": "6kg",
+      "notions": [
+        "U"
+      ]
+    },
+    "EP3": {
+      "repere": "24 v",
+      "notions": [
+        "U"
+      ]
+    },
+    "EP4": {
+      "repere": "pME",
+      "notions": [
+        "S"
+      ]
+    },
+    "EP5": {
+      "repere": "30 min.",
+      "notions": [
+        "U"
+      ]
+    },
+    "EP6": {
+      "repere": "45°",
+      "notions": [
+        "U"
+      ]
+    },
+    "P1": {
+      "repere": "Pages : p./pp.",
+      "notions": [
+        "PN"
+      ]
+    },
+    "P2": {
+      "repere": "Durée : min",
+      "notions": [
+        "U"
+      ]
+    },
+    "P3": {
+      "repere": "Numéros",
+      "notions": [
+        "PN"
+      ]
+    },
+    "P4": {
+      "repere": "Angle / °C",
+      "notions": [
+        "U"
+      ]
+    },
+    "P5": {
+      "repere": "Volt : V/v",
+      "notions": [
+        "U"
+      ]
+    },
+    "P6": {
+      "repere": "Liste : etc.",
+      "notions": [
+        "P"
+      ]
+    },
+    "S1Q1": {
+      "repere": "fig",
+      "notions": [
+        "F"
+      ]
+    },
+    "S1Q2": {
+      "repere": "pp.",
+      "notions": [
+        "PN"
+      ]
+    },
+    "S1Q3": {
+      "repere": "app",
+      "notions": [
+        "F"
+      ]
+    },
+    "S1Q4": {
+      "repere": "M",
+      "notions": [
+        "F"
+      ]
+    },
+    "S1Q5": {
+      "repere": "25 kgs",
+      "notions": [
+        "U"
+      ]
+    },
+    "S1Q6": {
+      "repere": "Gps",
+      "notions": [
+        "S"
+      ]
+    },
+    "S1Q7": {
+      "repere": "env",
+      "notions": [
+        "F"
+      ]
+    },
+    "S1Q8": {
+      "repere": "p",
+      "notions": [
+        "PN"
+      ]
+    },
+    "S1Q9": {
+      "repere": "40 min",
+      "notions": [
+        "U"
+      ]
+    },
+    "S1Q10": {
+      "repere": "app.",
+      "notions": [
+        "F"
+      ]
+    },
+    "S2Q1": {
+      "repere": "n^(o)./p",
+      "notions": [
+        "PN"
+      ]
+    },
+    "S2Q2": {
+      "repere": "etc..",
+      "notions": [
+        "P"
+      ]
+    },
+    "S2Q3": {
+      "repere": "inc?",
+      "notions": [
+        "P"
+      ]
+    },
+    "S2Q4": {
+      "repere": "M^(me).",
+      "notions": [
+        "F"
+      ]
+    },
+    "S2Q5": {
+      "repere": "12 v",
+      "notions": [
+        "U"
+      ]
+    },
+    "S2Q6": {
+      "repere": "3kg",
+      "notions": [
+        "U"
+      ]
+    },
+    "S2Q7": {
+      "repere": "P.M.E.",
+      "notions": [
+        "S"
+      ]
+    },
+    "S2Q8": {
+      "repere": "p. ex",
+      "notions": [
+        "F"
+      ]
+    },
+    "S2Q9": {
+      "repere": "15°",
+      "notions": [
+        "U"
+      ]
+    },
+    "S2Q10": {
+      "repere": "inc.",
+      "notions": [
+        "P"
+      ]
+    },
+    "S3Q1": {
+      "repere": "p/fig",
+      "notions": [
+        "PN",
+        "F"
+      ]
+    },
+    "S3Q2": {
+      "repere": "n^(os)./app",
+      "notions": [
+        "PN",
+        "F"
+      ]
+    },
+    "S3Q3": {
+      "repere": "24 v/18°C",
+      "notions": [
+        "U"
+      ]
+    },
+    "S3Q4": {
+      "repere": " etc.",
+      "notions": [
+        "P"
+      ]
+    },
+    "S3Q5": {
+      "repere": "inc?",
+      "notions": [
+        "P"
+      ]
+    },
+    "S3Q6": {
+      "repere": "tél,",
+      "notions": [
+        "P"
+      ]
+    },
+    "S3Q7": {
+      "repere": "M.",
+      "notions": [
+        "F"
+      ]
+    },
+    "S3Q8": {
+      "repere": "pp./chap",
+      "notions": [
+        "PN",
+        "F"
+      ]
+    },
+    "S3Q9": {
+      "repere": "10 ms/15 mins",
+      "notions": [
+        "U"
+      ]
+    },
+    "S3Q10": {
+      "repere": "GPS",
+      "notions": [
+        "S"
+      ]
+    },
+    "S4Q1": {
+      "repere": "M/pp./fig",
+      "notions": [
+        "F",
+        "PN"
+      ]
+    },
+    "S4Q2": {
+      "repere": "n^(o)./20°C/30 °",
+      "notions": [
+        "PN",
+        "U"
+      ]
+    },
+    "S4Q3": {
+      "repere": "8 ms/12 v/5 mins",
+      "notions": [
+        "U"
+      ]
+    },
+    "S4Q4": {
+      "repere": "tél,/inc..",
+      "notions": [
+        "P"
+      ]
+    },
+    "S4Q5": {
+      "repere": "p. ex",
+      "notions": [
+        "F"
+      ]
+    },
+    "S4Q6": {
+      "repere": "n^(os)./Pme",
+      "notions": [
+        "PN",
+        "S"
+      ]
+    },
+    "S4Q7": {
+      "repere": "M^(me)/app.",
+      "notions": [
+        "F"
+      ]
+    },
+    "S4Q8": {
+      "repere": " etc.",
+      "notions": [
+        "P"
+      ]
+    },
+    "S4Q9": {
+      "repere": "fig./p.",
+      "notions": [
+        "F",
+        "PN"
+      ]
+    },
+    "S4Q10": {
+      "repere": "inc?",
+      "notions": [
+        "P"
+      ]
+    }
+  }
+}

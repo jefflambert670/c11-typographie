@@ -18,11 +18,17 @@ Le bouton « Télécharger mon rapport PDF » enregistre directement le fichier,
 
 Le site contient un accueil et une section de correction d’épreuves : méthode, lettres, mots, espaces, mise en forme et révision. L’atelier permet de placer les signes dans le texte et les deux marges.
 
-## Outil enseignant local
+## Bilan de classe dans le navigateur
 
-[Ouvrir le guide du bilan de classe](outils/bilan-classe/README.md). Le lanceur `outils/bilan-classe/Lancer.command` ouvre une interface locale pour sélectionner les PDF. Il produit un bilan Markdown par question et par notion, sans noms ni identifiants individuels. Les PDF ne sont ni téléversés vers un service externe ni enregistrés par l’outil. Les rapports incompatibles bloquent l’analyse; les doublons d’un même dossier sont départagés par date. Ce code est distinct du site publié dans `docs/`.
+[Ouvrir le bilan de classe](https://jefflambert670.github.io/c11-typographie/bilan-classe/). Accessible depuis le lien « Enseignants : bilan de classe » de l’accueil. Sélectionner les PDF d’Abréviations, créer le bilan et télécharger le fichier Markdown à remettre au LLM. Aucune installation ni compte requis.
 
-Validation après génération des PDF fictifs par `node tests/progress.cjs` : `python tests/class-report.py`, puis `node tests/local-class.cjs` (Python du projet avec pdfplumber). L’essai d’interface crée cinq rapports fictifs, vérifie le bilan, les doublons, les fichiers invalides, l’absence d’informations nominatives dans l’export et la préservation des originaux.
+La page est hébergée sur GitHub Pages; la lecture des PDF et le regroupement se font dans le navigateur de l’appareil utilisé. Les PDF ne sont jamais téléversés. Seuls le code du lecteur PDF.js 6.5.438 et le catalogue public sont chargés depuis le site. Aucun CDN, service d’analyse, stockage du navigateur ni serveur de résultats. Les PDF doivent être disponibles sur l’appareil utilisé; le site ne les sauvegarde pas.
+
+Le lecteur contrôle les 62 questions et les totaux, refuse les fichiers invalides et garde le dernier export par dossier. Les identifiants ne sont utilisés qu’en mémoire pour éviter les doublons; le bilan exporté ne contient que les statistiques de groupe et les libellés publics du catalogue. Les précautions relatives aux petits groupes restent applicables.
+
+Sources : `src/bilan_classe/`, copiées dans `docs/bilan-classe/` lors de la reconstruction. `node tests/web-class.cjs`, inclus dans `npm test`, vérifie la lecture de cinq PDF fictifs, les 62 questions, les doublons, les états particuliers, les fichiers invalides, les requêtes réseau limitées aux ressources publiques autorisées et le stockage vide. `C11_WEB_CLASS_URL` permet de répéter ce test sur le site publié.
+
+La [version Python locale](outils/bilan-classe/README.md) et son lanceur restent disponibles en complément. Ses tests sont `python tests/class-report.py` après génération des PDF fictifs, puis `node tests/local-class.cjs`.
 
 ## Organisation
 
