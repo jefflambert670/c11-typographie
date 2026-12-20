@@ -4,6 +4,16 @@
 
 Site pédagogique de Jeff Lambert pour la compétence 11. Les ressources de couleur et de Photoshop C04 sont dans un projet distinct.
 
+## Progression locale dans Abréviations
+
+Les 62 questions des exercices guidés, de l’épreuve et des quatre séries enregistrent leur progression dans le navigateur, sans compte ni transmission. Les réponses, les reports en marge et le dernier exemple ou la dernière série sont restaurés. Le nom est demandé uniquement pour préparer le rapport PDF, puis retiré du formulaire et du rapport après impression. Il n’est jamais sauvegardé.
+
+Le bilan distingue les réponses non faites, modifiées, justes et à revoir, les réponses différentes vérifiées, les indices et les corrigés affichés. Une vérification identique n’ajoute pas d’essai. Une vérification vide donnant un indice ou un corrigé n’est pas une tentative. Un corrigé affiché ne prouve pas sa lecture. Les questions non terminées figurent dans le rapport, sans leur solution si elle n’a pas été affichée dans l’exercice.
+
+Les données restent propres au navigateur et disparaissent si ses données sont effacées. Un bouton permet d’effacer la progression sur un appareil partagé. En cas de stockage indisponible, les exercices et le rapport restent utilisables pendant la visite avec un avertissement visible. Une modification de l’énoncé, de la solution ou de l’explication réinitialise uniquement la question concernée. Les autres sections n’utilisent pas ce stockage.
+
+L’export utilise l’option « Enregistrer au format PDF » du navigateur. Validation ciblée : `node tests/progress.cjs`, inclus dans `npm test`. Le test génère un PDF fictif dans `/tmp/`, sans données réelles.
+
 Le site contient un accueil et une section de correction d’épreuves : méthode, lettres, mots, espaces, mise en forme et révision. L’atelier permet de placer les signes dans le texte et les deux marges.
 
 ## Organisation

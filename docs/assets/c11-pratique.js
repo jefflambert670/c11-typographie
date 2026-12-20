@@ -1,5 +1,6 @@
 (() => {
   "use strict";
+  const tracking=window.C11Progress;
   const data = JSON.parse(document.getElementById("rp-data").textContent);
   const el = (tag, cls, text) => {
     const n = document.createElement(tag);
@@ -61,9 +62,12 @@
   jumpToRule();
 
   function cards(host, questions) {
-    let index = 0;
+    const group=host.id==='rp-base'?'L’essentiel, choix de réponses':'Pour aller plus loin';
+    questions.forEach((q,n)=>tracking?.register(`${host.id}-${n+1}`,group,`Question ${n+1}. ${q[0]}`,q[1][q[2]],q[3],q));
+    let index = Math.min(tracking?.position(host.id)||0,questions.length-1);
     function show(focus = false) {
       const [prompt, options, correct, why] = questions[index];
+      const id=`${host.id}-${index+1}`,record=tracking?.get(id);
       const question = el("p", "rp-question", prompt);
       question.tabIndex = -1;
       const choices = el("div", "rp-btns rp-options");
@@ -71,6 +75,7 @@
       const note = result();
       const next = control(index === questions.length - 1 ? "Reprendre" : "Exemple suivant", () => {
         index = (index + 1) % questions.length;
+        tracking?.position(host.id,index);
         show(true);
       });
       next.disabled = true;
@@ -80,10 +85,17 @@
           buttons.forEach(x=>delete x.dataset.result);b.dataset.result=i===correct?"correct":"wrong";
           output(note, (i === correct ? "Oui. " : "Pas tout à fait. ") + why, [], i===correct);
           next.disabled = false;
+          tracking?.assess(id,i,{ok:i===correct});tracking?.answer(id,options[i]);
         });
         b.setAttribute("aria-pressed", "false");
         return b;
       });
+      if(record?.state!==null && record?.state!==undefined){
+        const chosen=record.state;
+        buttons[chosen]?.setAttribute('aria-pressed','true');
+        if(buttons[chosen])buttons[chosen].dataset.result=chosen===correct?'correct':'wrong';
+        output(note,(chosen===correct?'Oui. ':'Pas tout à fait. ')+why,[],chosen===correct);next.disabled=false;
+      }
       choices.append(...buttons);
       actions.append(next);
       host.replaceChildren(el("p", "rp-counter", `Exemple ${index + 1} sur ${questions.length}`), question, choices, note, actions);
@@ -96,9 +108,10 @@
   const middle = document.getElementById("rp-middle");
   if (data.middle) {
     const {labels, rows} = data.middle;
+    rows.forEach((row,n)=>tracking?.register(`middle-${n+1}`,'L’essentiel, associations',`Question ${n+1}. ${row[0]}`,labels[row[1]],row[2],row));
     const grid = el("div", "rp-match");
     const note = result();
-    const selects = rows.map(([example]) => {
+    const selects = rows.map(([example],n) => {
       const label = el("label", "rp-match-row");
       label.append(el("span", "", example));
       const select = el("select", "rp-select");
@@ -109,7 +122,12 @@
         option.value = String(index);
         return option;
       }));
+      select.value=tracking?.get(`middle-${n+1}`).state??'';
+      const record=tracking?.get(`middle-${n+1}`);
+      if(record?.result && !record.dirty)label.dataset.result=record.result;
       select.addEventListener("change", () => {
+        tracking?.edit(`middle-${n+1}`,select.value);
+        tracking?.answer(`middle-${n+1}`,select.value===''?'Aucune réponse.':labels[Number(select.value)]);
         delete label.dataset.result;delete note.dataset.result;
         note.replaceChildren();
         check.disabled = !selects.every(n => n.value !== "");
@@ -122,14 +140,16 @@
       const evaluation = rows.map(([example, answer, why], i) => {
         const ok = selects[i].value === String(answer);
         selects[i].closest("label").dataset.result=ok?"correct":"wrong";
+        tracking?.assess(`middle-${i+1}`,selects[i].value,{ok});
+        tracking?.answer(`middle-${i+1}`,labels[Number(selects[i].value)]);
         return {ok, text: (ok ? "Juste." : "À revoir.") + " " + why};
       });
       output(note, evaluation.every(e=>e.ok) ? "Toutes les associations sont justes." : "Compare avec le corrigé.", evaluation.map(e=>e.text), evaluation.every(e=>e.ok));
     });
-    check.disabled = true;
+    check.disabled = !selects.every(n=>n.value!=="");
     const actions = el("div", "rp-btns");
     actions.append(check, control("Recommencer", () => {
-      for (const field of selects) {field.value = "";delete field.closest("label").dataset.result;}
+      for (const [n,field] of selects.entries()) {field.value = "";delete field.closest("label").dataset.result;tracking?.edit(`middle-${n+1}`,"");tracking?.answer(`middle-${n+1}`,"Aucune réponse.");}
       delete note.dataset.result;
       check.disabled = true;
       note.replaceChildren();
@@ -275,6 +295,11 @@
     for (const key of m.side) m.margin.insertAdjacentHTML("beforeend", signs[key].marge);
     m.margin.setAttribute("aria-label", `Marge, ligne ${m.index+1}${m.side.size ? ": " + [...m.side].map(k => signs[k].label).join(", ") : ""}`);
   }
+  function proofSnapshot(m){return {marks:[...m.marks],side:[...m.side],hintUsed:m.hintUsed};}
+  function saveProof(m){
+    tracking?.edit(m.id,proofSnapshot(m));
+    tracking?.answer(m.id,[...m.marks.values()].map(x=>`${signs[x.key].label} sur « ${m.text.slice(x.point.a,x.point.b)||'point d’insertion '+x.point.a} »`).join('; ')+`. Marge : ${[...m.side].map(k=>signs[k].label).join(', ')||'aucun report'}`);
+  }
   function change(m, point) {
     if (!mode) { status.textContent = "Choisis d’abord un signe."; return; }
     if (!point) return;
@@ -283,9 +308,11 @@
     else m.marks.set(point.a, {point, key: mode});
     feedback.replaceChildren();
     drawMarks(m);
-    drawCaret(m);
+    drawCaret(m);saveProof(m);
   }
   data.proof.forEach((line, index) => {
+    const id=`proof-${index+1}`;
+    const record=tracking?.register(id,'Épreuve sans indices',`Ligne ${index+1}. ${line.text}`,line.key?`${signs[line.key].label}, position ${line.pos+1}, avec report en marge.`:'Aucun changement.',line.why,line);
     const row = el("div", "rp-row");
     const body = el("div", "rp-line");
     const label = document.createElement("span");
@@ -297,7 +324,7 @@
     body.setAttribute("aria-label", `Ligne ${index + 1} : ${line.text}`);
     body.tabIndex = 0;
     const m = {
-      body,node,index,row,text:line.text,marks:new Map(),side:new Set(),cursor:0,caret:null,keyboard:false,hintUsed:false,
+      id,body,node,index,row,text:line.text,marks:new Map(),side:new Set(),cursor:0,caret:null,keyboard:false,hintUsed:false,
       gaps:Array.from({length:line.text.length+1},(_,a)=>({a,b:a})),
       chars:[...line.text].flatMap((c,a)=>letters.test(c)?[{a,b:a+1}]:[]),
       words:[...line.text.matchAll(/[\p{L}\p{N}]+(?:[’'-][\p{L}\p{N}]+)*\.?/gu)].map(w=>({a:w.index,b:w.index+w[0].length}))
@@ -309,7 +336,7 @@
       if (mode === "erase") m.side.clear();
       else if (m.side.has(mode)) m.side.delete(mode);
       else m.side.add(mode);
-      margin(m);
+      margin(m);saveProof(m);
       feedback.replaceChildren();
     }, "rp-margin");
     body.addEventListener("click", event => {
@@ -339,6 +366,8 @@
       }
     });
     body.addEventListener("blur", () => { m.keyboard = false; drawCaret(m); });
+    if(record?.state){m.marks=new Map(record.state.marks);m.side=new Set(record.state.side);m.hintUsed=record.state.hintUsed;}
+    if(record?.result && !record.dirty){m.row.dataset.result=record.result;m.assessment.hidden=false;m.assessment.textContent=record.result==='pending'?'À essayer':record.result==='correct'?'Réponse juste':'À revoir';}
     margin(m);
     models.push(m);
     row.append(body,m.margin);
@@ -351,11 +380,14 @@
       const m = models[i];
       if(!m.marks.size&&!m.side.size&&(line.key||!anyAttempt)&&!m.hintUsed){
         m.hintUsed=true;m.row.dataset.result="pending";
+        tracking?.assess(m.id,proofSnapshot(m),{hint:true,attempt:false});
         m.assessment.textContent="À essayer";m.assessment.hidden=false;
         return {ok:false,pending:true,text:"Indice. Compare cette ligne avec les règles du mémo. Regarde les lettres, les espaces et la ponctuation. Certaines lignes sont déjà correctes. Vérifie encore sans rien ajouter pour voir le corrigé."};
       }
       const mark = !line.key ? !m.marks.size : m.marks.size === 1 && m.marks.get(line.pos)?.key === line.key;
       const marginOk = !line.key ? !m.side.size : m.side.size === 1 && m.side.has(line.key);
+      tracking?.assess(m.id,proofSnapshot(m),{ok:mark&&marginOk,attempt:Boolean(m.marks.size||m.side.size)||!line.key,detail:!mark?'Signes dans le texte à revoir.':!marginOk?'Report en marge à revoir.':'Texte et marge justes.'});
+      if(tracking&&!tracking.get(m.id).answer)tracking.answer(m.id,'Aucune annotation (ligne laissée telle quelle).');
       m.row.dataset.result=mark&&marginOk?"correct":"wrong";
       m.assessment.textContent=mark&&marginOk?"Réponse juste":"À revoir";m.assessment.hidden=false;
       return {ok:mark && marginOk, text:`${mark && marginOk ? "Juste" : "À revoir"}. ${line.why}${mark && !marginOk ? " Vérifie le signe en marge." : ""}`};
@@ -367,12 +399,13 @@
       m.marks.clear();m.side.clear();m.cursor=0;m.keyboard=false;
       m.hintUsed=false;
       delete m.row.dataset.result;m.assessment.hidden=true;
-      drawMarks(m);drawCaret(m);margin(m);
+      drawMarks(m);drawCaret(m);margin(m);saveProof(m);
     }
     mode="";bank.forEach(b=>b.setAttribute("aria-pressed","false"));
     status.textContent="Choisis un signe pour commencer.";
     output(feedback,"Épreuve remise à zéro.");
   }));
   proof.append(bar,status,paper,main,feedback);
+  requestAnimationFrame(()=>models.forEach(m=>drawMarks(m)));
   if (typeof ResizeObserver==="function") new ResizeObserver(()=>models.forEach(m=>{drawMarks(m);drawCaret(m);})).observe(paper);
 })();

@@ -47,7 +47,7 @@ for reference in sorted((SOURCE / 'references').glob('*.html')):
     html = mobile_memo(french_quotes(render_reference(reference.stem, reference.read_text())))
     (destination / 'index.html').write_text(html)
 shutil.copy2(SOURCE / 'site.css', DOCS / 'assets/site.css')
-for asset in (PRACTICE_CSS, PRACTICE_JS, "c11-annotation.js", "c11-series.css", "c11-series.js", "c11-paragraph-spacing.css", "c11-paragraph-spacing.js", "c11-hidden.css", "InDesignHidden-Regular.otf", "InDesignHidden-LICENCE.txt"):
+for asset in (PRACTICE_CSS, PRACTICE_JS, "c11-annotation.js", "c11-series.css", "c11-series.js", "c11-progress.js", "c11-progress.css", "c11-paragraph-spacing.css", "c11-paragraph-spacing.js", "c11-hidden.css", "InDesignHidden-Regular.otf", "InDesignHidden-LICENCE.txt"):
     shutil.copy2(SOURCE / 'practice' / asset, DOCS / 'assets' / asset)
 shutil.copy2(SOURCE / 'favicon.svg', DOCS / 'assets/favicon.svg')
 (DOCS / '.nojekyll').touch()

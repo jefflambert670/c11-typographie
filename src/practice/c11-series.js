@@ -6,6 +6,8 @@
   const {nearest,overlay,geometry}=window.C11Annotation, bank=window.C11Signs;
   const host=root.querySelector(".cs-host"), status=root.querySelector(".cs-status"), controls=root.querySelector(".cs-lots");
   const keys=new Set(data.series.flatMap(([,rows])=>rows.flatMap(row=>row.parts.flatMap(part=>part.actions.flatMap(a=>a.other?[a.kind,a.other[0]]:[a.kind])))));
+  const tracking=window.C11Progress;
+  const questionId=(lot,row)=>`series-${lot+1}-${row+1}`;
   let observer,index=0,paletteCleanup;
   const el=(tag,text,cls)=>{
     const n=document.createElement(tag);if(text!==undefined)n.textContent=text;if(cls)n.className=cls;return n;
@@ -111,7 +113,7 @@
     observer?.disconnect();
     paletteCleanup?.();
     observer=typeof ResizeObserver==="function"?new ResizeObserver(entries=>entries.forEach(e=>e.target.paint?.())):null;
-    index=i;
+    index=i;tracking?.position("series",i);
     const [title,rows]=data.series[i];
     [...controls.children].forEach((b,j)=>b.setAttribute("aria-pressed",String(j===i)));
     const heading=el("h4",`Série ${i+1} · ${title}`);heading.tabIndex=-1;
@@ -171,6 +173,15 @@
     });
     const states=rows.map((row,rowIndex)=>{
       const model=material(row),{text}=model;
+      const id=questionId(i,rowIndex),record=tracking?.get(id),restored=record?.state;
+      const progress={hintUsed:restored?.hintUsed||false};
+      let ready=false;
+      const snapshot=()=>({notes,marginNotes,hintUsed:progress.hintUsed});
+      function saveProgress(){
+        if(!ready||!tracking)return;
+        tracking.edit(id,snapshot());
+        tracking.answer(id,notes.length?notes.map(n=>`${bank[n.kind].label} sur « ${text.slice(n.a,n.b)} »${n.payload?` → ${n.payload}`:''}`).join('; ')+`. Marge : ${marginNotes.map(n=>bank[n.kind].label+(n.payload?' '+n.payload:'')).join(', ')||'aucun report'}`:'Aucune annotation.');
+      }
       const words=[...text.matchAll(/[\p{L}\p{M}\p{N}]+(?:[’'‑-][\p{L}\p{M}\p{N}]+)*|[^\s]/gu)].map(m=>[m.index,m.index+m[0].length]);
       const visible=[...text.matchAll(/[^\s]/gu)].map(m=>[m.index,m.index+m[0].length]);
       const blanks=[...text.matchAll(/\s+/gu)].map(m=>[m.index,m.index+m[0].length]);
@@ -244,6 +255,7 @@
       paper.paint=paint;observer?.observe(paper);
       function close(){selected=base=undefined;extending=false;editor.hidden=true;paint();if(activeClose===close)activeClose=null;}
       function renderNotes(){
+        saveProgress();
         if(feedback.hidden){delete item.dataset.result;assessment.hidden=true;}
         notes.sort((a,b)=>a.a-b.a||a.b-b.b);
         notesList.replaceChildren();
@@ -331,7 +343,16 @@
         selectedMargin=null;
         feedback.hidden=true;renderNotes();marginButton.focus({preventScroll:true});
       }
-      renderNotes();
+      if(restored){
+        notes=restored.notes||[];marginNotes=restored.marginNotes||[];
+        counter=Math.max(0,...notes.map(n=>n.id));marginCounter=Math.max(0,...marginNotes.map(n=>n.id));
+      }
+      renderNotes();ready=true;
+      if(record?.result && !record.dirty){
+        item.dataset.result=record.result;assessment.hidden=false;
+        assessment.textContent=record.result==='pending'?'À essayer':record.result==='correct'?'Réponse juste':'À revoir';
+        if(record.feedback){feedback.replaceChildren(...record.feedback.map(text=>el("p",text)));feedback.hidden=false;}
+      }
       function candidates(){
         if(mode==="delete"||mode==="replace_char")return individual;
         if(chars.has(mode))return visible;
@@ -427,12 +448,12 @@
       });
       editor.addEventListener("keydown",e=>{if(e.key==="Escape"){e.preventDefault();close();line.focus({preventScroll:true});}});
       item.append(assessment,layout,editor,notesList,feedback);list.append(item);
-      return {item,assessment,model,feedback,close,progress:{hintUsed:false},notes:()=>notes,margin:()=>marginNotes};
+      return {id,snapshot,item,assessment,model,feedback,close,progress,notes:()=>notes,margin:()=>marginNotes};
     });
     const check=button("Vérifier la série",()=>{
       let count=0,pending=0;
       const anyAttempt=states.some(state=>state.notes().length||state.margin().length);
-      states.forEach(({item,assessment,model,feedback,close,progress,notes,margin},n)=>{
+      states.forEach(({id,snapshot,item,assessment,model,feedback,close,progress,notes,margin},n)=>{
         close();
         const placed=notes();
         if(!placed.length&&!margin().length&&(model.marks.length||!anyAttempt)&&!progress.hintUsed){
@@ -440,7 +461,10 @@
           assessment.textContent="À essayer";assessment.hidden=false;
           feedback.replaceChildren(el("strong","Un indice"),el("p",hints[data.slug]),
             el("p","Certaines phrases sont déjà justes. Fais une tentative. Si tu vérifies encore sans rien ajouter, tu verras le corrigé."));
-          feedback.hidden=false;return;
+          feedback.hidden=false;
+          tracking?.assess(id,snapshot(),{hint:true,attempt:false});
+          if(tracking){tracking.get(id).feedback=[...feedback.children].map(n=>n.textContent);tracking.answer(id,tracking.get(id).answer||'Aucune annotation.');}
+          return;
         }
         // Compare the covered characters, allowing grouped case changes and
         // styling word by word. Keep one margin report per sign actually placed.
@@ -492,12 +516,17 @@
         if(refs.children.length)feedback.append(refs);
         if(!ok&&!model.marks.length)feedback.append(el("p","La phrase de départ était déjà juste."));
         feedback.hidden=false;
+        tracking?.assess(id,snapshot(),{ok,attempt:Boolean(placed.length||entries.length)||!model.marks.length,detail:!textOK?'Signes dans le texte à revoir.':!marginOK?'Report en marge à revoir.':'Texte et marge justes.'});
+        if(tracking){tracking.get(id).feedback=[...feedback.children].map(n=>n.textContent);tracking.answer(id,tracking.get(id).answer||'Aucune annotation (phrase laissée telle quelle).');}
       });
       status.textContent=`${count} phrases justes sur ${rows.length}. ${pending?`${pending} phrases ont un indice sans leur réponse. `:""}Les phrases à revoir sont indiquées en rouge. Le corrigé apparaît sous les phrases évaluées.`;
       status.focus();
     });
     const footer=el("div",undefined,"rp-btns cs-actions");
-    footer.append(check,button("Recommencer cette série",()=>openLot(index)));
+    footer.append(check,button("Recommencer cette série",()=>{
+      if(tracking)states.forEach(state=>tracking.edit(state.id,{notes:[],marginNotes:[],hintUsed:false}));
+      openLot(index);
+    }));
     if(i+1<data.series.length)footer.append(button("Série suivante",()=>openLot(index+1)));
     status.textContent="";
     workspace.append(palette,list,footer);
@@ -554,6 +583,10 @@
     queuePosition(true);
     if(focus)heading.focus();
   }
+  if(tracking) data.series.forEach(([title,rows],lot)=>rows.forEach((row,n)=>{
+    const model=material(row),why=row.parts.filter(p=>p.start!==0).map(p=>data.rules[p.rule][2]).join(' ');
+    tracking.register(questionId(lot,n),`Série ${lot+1} · ${title}`,`Question ${n+1}. ${model.text}`,model.fixed,why,row);
+  }));
   data.series.forEach((_,i)=>controls.append(button(`Série ${i+1}`,()=>openLot(i))));
-  openLot(0,false);
+  openLot(tracking?.position("series")<data.series.length?tracking.position("series"):0,false);
 })();

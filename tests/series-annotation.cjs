@@ -9,6 +9,7 @@ const url=slug=>pathToFileURL(path.resolve(__dirname,'../docs',slug,'index.html'
  const b=await chromium.launch(exe?{executablePath:exe,args:['--no-sandbox','--single-process']}:{headless:true,channel:'chrome'});
  try{
   const p=await b.newPage(),errors=[];
+  await p.addInitScript(()=>localStorage.removeItem('c11:abreviations:progress:v1'));
   p.on('pageerror',e=>errors.push(e.message));
   for(const width of [320,1440]){
    await p.setViewportSize({width,height:950});

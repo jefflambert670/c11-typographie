@@ -8,6 +8,7 @@ const sections=['abreviations','adressage','capitales','coupures','espacements',
  const browser=await chromium.launch(exe?{executablePath:exe,args:['--no-sandbox','--single-process']}:{headless:true,channel:'chrome'});
  try{
   const page=await browser.newPage(),errors=[];
+  await page.addInitScript(()=>localStorage.removeItem('c11:abreviations:progress:v1'));
   page.on('pageerror',error=>errors.push(error.message));
   let checked=0;
   for(const width of [320,1440]){
@@ -87,6 +88,7 @@ const sections=['abreviations','adressage','capitales','coupures','espacements',
      for(const mode of ['grouped','split']){
       data.series.forEach(([,rows],lot)=>{
        root.querySelectorAll('.cs-lots button')[lot].click();
+       button(root,'Recommencer cette série').click();
        const cards=[...root.querySelectorAll('.cs-lines>li')];
        rows.forEach((row,i)=>annotate(cards[i],marks(row,mode)));
        button(root,'Vérifier la série').click();

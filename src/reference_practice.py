@@ -56,7 +56,7 @@ def render_series(slug):
     rows = [[title,[{**row, 'parts':[{**part,'actions':actions(part,slug)}
                                      for part in row['parts']]} for row in items]] for title,items in rows]
     series_data = json.dumps({'rules': rules, 'series': rows, 'slug': slug}, ensure_ascii=False).replace('<', '\\u003c')
-    script_version = '?v=14'
+    script_version = '?v=15'
     orientation = '<p>Séries 1 à 4 : les cas courants. Séries 5 à 8 : des cas plus variés, puis un mélange de règles.</p>' if slug == 'capitales' else ''
     if slug == 'coupures':
         orientation = '<p>Le repère ⏎ montre la fin de ligne dans l’épreuve. Il ne fait pas partie du texte imprimé.</p>'
@@ -89,6 +89,8 @@ def render_reference(slug, source):
         return before+css+series_css+'</head>'+remainder
     if slug not in LESSONS:
         return source
+    if slug == 'abreviations':
+        source = source.replace('</head>', '<link rel="stylesheet" href="../assets/c11-progress.css?v=1"><script defer src="../assets/c11-progress.js?v=1"></script></head>', 1)
     src = LESSONS[slug]
     signs = json.loads(re.search(r'const signs=(\{.*?\});', source, re.S)[1])
     practice_start = min(source.index(f'<section id="{key}"') for key in ('signes', 'pratique'))
@@ -160,6 +162,6 @@ def render_reference(slug, source):
 {comparison}{series}<noscript><p>Active JavaScript pour faire les activités. Le mémo et ses détails restent accessibles.</p></noscript></div>
 <p class="num-top"><a href="#memo">Revenir au tableau mémo</a></p>
 <script type="application/json" id="rp-data">{config}</script>
-<script defer src="../assets/{PRACTICE_JS}?v=3"></script>
+<script defer src="../assets/{PRACTICE_JS}?v=4"></script>
 '''
     return before+details+demo+practice+after
