@@ -7,6 +7,7 @@
     "test": "python3 tests/series-actions.py && node tests/portal.cjs && node tests/course.cjs && node tests/workshop.cjs && node tests/reference-proof.cjs && node tests/series-annotation.cjs && node tests/palette.cjs && node tests/series-equivalences.cjs && node tests/assessment.cjs && node tests/paragraph-spacing.cjs && node tests/margin-order.cjs && node tests/hidden-characters.cjs && node tests/no-hyphenation.cjs && node tests/progress.cjs"
   },
   "devDependencies": {
+    "pdfmake": "0.3.16",
     "playwright": "1.62.1"
   }
 }

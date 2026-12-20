@@ -90,7 +90,7 @@ def render_reference(slug, source):
     if slug not in LESSONS:
         return source
     if slug == 'abreviations':
-        source = source.replace('</head>', '<link rel="stylesheet" href="../assets/c11-progress.css?v=1"><script defer src="../assets/c11-progress.js?v=1"></script></head>', 1)
+        source = source.replace('</head>', '<link rel="stylesheet" href="../assets/c11-progress.css?v=2"><script defer src="../assets/c11-progress.js?v=2"></script></head>', 1)
     src = LESSONS[slug]
     signs = json.loads(re.search(r'const signs=(\{.*?\});', source, re.S)[1])
     practice_start = min(source.index(f'<section id="{key}"') for key in ('signes', 'pratique'))
