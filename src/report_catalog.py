@@ -2,6 +2,9 @@
 import json
 import re
 import unicodedata
+import hashlib
+from html import unescape
+from pathlib import Path
 from practice.lessons import LESSONS
 from practice.abbreviation_series import SERIES
 
@@ -10,7 +13,7 @@ TOPICS = {'F': 'Former une abréviation', 'PN': 'Pages et numéros', 'S': 'Sigle
           'R': 'Reconnaître les différentes formes'}
 
 
-def write_catalog(root):
+def abbreviation_catalog():
     lesson = LESSONS['abreviations']
     questions = {}
     labels = [
@@ -38,6 +41,75 @@ def write_catalog(root):
             tags = list(dict.fromkeys(rule_topics[p['rule']] for p in row['parts']))
             questions[f'S{lot}Q{n}'] = {'repere': cue, 'notions': tags}
     assert len(questions) == 62
-    destination = root / 'outils/bilan-classe/catalogue.json'
-    destination.write_text(json.dumps({'section': 'Abréviations', 'notions': TOPICS, 'questions': questions},
-                                      ensure_ascii=False, indent=2) + '\n')
+    return {'section':'Abréviations','notions':TOPICS,'questions':questions}
+
+TITLES={'abreviations':'Abréviations','capitales':'Capitales','nombres':'Nombres','espacements':'Espacements',
+        'coupures':'Coupures','italiques':'Italiques','adressage':'Adressage','correction-epreuves':'Correction d’épreuves'}
+def plain(text):
+    return re.sub(r'\s+',' ',unescape(re.sub('<[^>]*>','',text))).strip()
+def cue(text):
+    text=re.sub('[ᵒᵐᵉˢʳ]+',lambda m:'^('+unicodedata.normalize('NFKC',m[0])+')',plain(text))
+    return text.replace('⏎','/').replace('\u00ad','-')[:14]
+def revision(value):
+    return hashlib.sha256(json.dumps(value,ensure_ascii=False,sort_keys=True).encode()).hexdigest()[:12]
+def js_array(source,name):
+    raw=re.search(r'const '+name+r'\s*=\s*(\[.*?\n\]);',source,re.S)[1]
+    return json.loads(re.sub(r'([{,])\s*(\w+)\s*:',r'\1"\2":',raw))
+def italic_data():
+    source=(Path(__file__).parent/'practice/c11-italiques.js').read_text()
+    result={k:js_array(source,k) for k in ['simple','duo','steps']}
+    for name,host in [('mini','pilot-mini'),('advanced','pilot-advanced')]:
+        raw=re.search(r'exercise\(document.querySelector\("#'+host+r'"\),\s*(\[.*?\n\])\);',source,re.S)[1]
+        result[name]=json.loads(re.sub(r'([{,])\s*(\w+)\s*:',r'\1"\2":',raw))
+    return result
+
+def section_catalog(slug):
+    from reference_practice import SERIES_BY_SECTION
+    if slug=='abreviations':
+        result=abbreviation_catalog()
+        for code,q in result['questions'].items():
+            if code.startswith('S'):
+                lot,n=re.fullmatch(r'S(\d+)Q(\d+)',code).groups();q['id']=f'series-{lot}-{n}';q['group']=f'Série {lot}'
+            else:
+                prefix,n=re.fullmatch(r'([A-Z]+)(\d+)',code).groups()
+                q['id']={'E':'rp-base','P':'rp-advanced','A':'middle','EP':'proof'}[prefix]+'-'+n
+                q['group']={'E':'L’essentiel, choix de réponses','A':'L’essentiel, associations','EP':'Épreuve sans indices','P':'Pour aller plus loin'}[prefix]
+        result.update(slug=slug);result['revision']=revision(result);return result
+    source=(Path(__file__).parent/'references'/f'{slug}.html').read_text()
+    titles={int(n):plain(title) for n,title in re.findall(r'id="regle-(\d+)"[^>]*>\s*<h3[^>]*>(.*?)</h3>',source,re.S)}
+    topics={'G':'Décisions en contexte','A':'Associations et ordre','EP':'Signes dans le texte et en marge'}
+    questions={}
+    def add(code,id,group,text,tags,definition):
+        questions[code]={'id':id,'group':group,'repere':cue(text),'notions':list(dict.fromkeys(tags)), 'revision':revision(definition)}
+    rules,series=SERIES_BY_SECTION[slug]
+    for key,(number,_,why) in rules.items():
+        tag='R'+str(number) if str(number).isdigit() else 'EP'
+        topics[tag]=titles.get(number,plain(why)[:48])
+    if slug in LESSONS:
+        l=LESSONS[slug]
+        for prefix,key,group in [('E','base','L’essentiel, choix de réponses'),('P','advanced','Pour aller plus loin')]:
+            for n,q in enumerate(l[key],1):add(f'{prefix}{n}',f'rp-{key}-{n}',group,q[0],['G'],q)
+        if 'middle' in l:
+            for n,row in enumerate(l['middle']['rows'],1):add(f'A{n}',f'middle-{n}','L’essentiel, associations',row[0],['A'],row)
+        else:add('A1','order-1','L’ordre du bloc','Ordre de l’adresse',['A'],l['order'])
+        for n,row in enumerate(l['proof'],1):add(f'EP{n}',f'proof-{n}','Épreuve sans indices',row[0],['EP'],row)
+    else:
+        for key,group,prefix in [('simple','Choisir italique ou romain','E'),('duo','Le mot et son contexte','D'),('mini','Choisir les mots','M'),('advanced','Pour aller plus loin','P'),('steps','Épreuve sans indices','EP')]:
+            for n,q in enumerate(italic_data()[key],1):add(f'{prefix}{n}',f'ital-{key}-{n}',group,q.get('text',q.get('a','')+q.get('w','')+q.get('z','')),['EP' if key=='steps' else 'G'],q)
+    if slug=='espacements':
+        from practice.paragraph_spacing import SAMPLES
+        topics['DS']='Repérer les doubles espaces'
+        for n,sample in enumerate(SAMPLES,1):add(f'DS{n}',f'paragraph-{n}','Paragraphes justifiés',sample[0],['DS'],sample)
+    for lot,(_,rows) in enumerate(series,1):
+        for n,row in enumerate(rows,1):
+            tags=['R'+str(rules[p['rule']][0]) if str(rules[p['rule']][0]).isdigit() else 'EP' for p in row['parts']]
+            add(f'S{lot}Q{n}',f'series-{lot}-{n}',f'Série {lot}','/'.join(p['choices'][p['start']] for p in row['parts']),tags,row)
+    topics={key:value for key,value in topics.items() if any(key in q['notions'] for q in questions.values())}
+    result={'slug':slug,'section':TITLES[slug],'notions':topics,'questions':questions}
+    result['revision']=revision(result);return result
+
+def write_catalog(root):
+    catalogs={slug:section_catalog(slug) for slug in TITLES if slug!='correction-epreuves'}
+    (root/'outils/bilan-classe/catalogue.json').write_text(json.dumps(abbreviation_catalog(),ensure_ascii=False,indent=2)+'\n')
+    (root/'outils/bilan-classe/catalogues.json').write_text(json.dumps({'sections':catalogs},ensure_ascii=False,indent=2)+'\n')
+    return catalogs

@@ -7,6 +7,7 @@ const path=require('node:path');
  const b=await chromium.launch(exe?{executablePath:exe,args:['--no-sandbox','--single-process']}:{headless:true,channel:'chrome'});
  try{
   const p=await b.newPage(),errors=[];
+  await p.addInitScript(()=>Object.keys(localStorage).filter(k=>k.startsWith('c11:')).forEach(k=>localStorage.removeItem(k)));
   p.on('pageerror',e=>errors.push(e.message));
   async function open(slug){await p.goto(pathToFileURL(path.resolve(__dirname,'../docs',slug,'index.html')).href);}
   for(const width of [320,1440]){

@@ -54,7 +54,7 @@ const root=path.resolve(__dirname,'..');
   assert.match(text,/\| E1 \| Page : p\. 7 \| F \| 3 \| 0 \| 2 \| 0 \| 0 \| 0 \| 5 \| 60\.0 \| 60\.0 \| 0 \| 5 \| 5 \|/);
   assert.doesNotMatch(text,/Fictif|Confidentialite|\.pdf|[0-9a-f]{8}-[0-9a-f-]{27}|\/tmp\//i);
   assert.equal((text.match(/^\| (?:E\d+|A\d+|EP\d+|P\d+|S\d+Q\d+) \|/gm)||[]).length,62);
-  const allowed=new Set(['','style.css?v=1','app.js?v=1','analyse.js','catalogue.json','vendor/pdfjs-6.5.438.min.mjs','vendor/pdfjs-worker-6.5.438.min.mjs'].map(p=>new URL(p,url).href));
+  const allowed=new Set(['','style.css?v=1','app.js?v=2','analyse.js?v=2','catalogues.json?v=2','vendor/pdfjs-6.5.438.min.mjs','vendor/pdfjs-worker-6.5.438.min.mjs'].map(p=>new URL(p,url).href));
   assert.ok(requests.every(r=>r.method==='GET'&&r.body===null&&(allowed.has(r.url)||r.url.startsWith('blob:'))),JSON.stringify(requests));
   assert.ok(requests.every(r=>!/Fictif|Confidentialite/.test(r.url)));
   assert.equal(await local.evaluate(()=>localStorage.length+sessionStorage.length),0);

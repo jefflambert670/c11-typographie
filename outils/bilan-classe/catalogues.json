@@ -1,0 +1,4785 @@
+{
+  "sections": {
+    "abreviations": {
+      "section": "Abréviations",
+      "notions": {
+        "F": "Former une abréviation",
+        "PN": "Pages et numéros",
+        "S": "Sigles et capitales",
+        "U": "Symboles et unités",
+        "P": "Ponctuation des abréviations",
+        "R": "Reconnaître les différentes formes"
+      },
+      "questions": {
+        "E1": {
+          "repere": "Page : p. 7",
+          "notions": [
+            "F"
+          ],
+          "id": "rp-base-1",
+          "group": "L’essentiel, choix de réponses"
+        },
+        "E2": {
+          "repere": "Symbole : kg",
+          "notions": [
+            "U"
+          ],
+          "id": "rp-base-2",
+          "group": "L’essentiel, choix de réponses"
+        },
+        "E3": {
+          "repere": "Titre : maître",
+          "notions": [
+            "F"
+          ],
+          "id": "rp-base-3",
+          "group": "L’essentiel, choix de réponses"
+        },
+        "E4": {
+          "repere": "Sigle : PME",
+          "notions": [
+            "S"
+          ],
+          "id": "rp-base-4",
+          "group": "L’essentiel, choix de réponses"
+        },
+        "E5": {
+          "repere": "Figure",
+          "notions": [
+            "F"
+          ],
+          "id": "rp-base-5",
+          "group": "L’essentiel, choix de réponses"
+        },
+        "E6": {
+          "repere": "Numéro",
+          "notions": [
+            "PN"
+          ],
+          "id": "rp-base-6",
+          "group": "L’essentiel, choix de réponses"
+        },
+        "E7": {
+          "repere": "inc. et ?",
+          "notions": [
+            "P"
+          ],
+          "id": "rp-base-7",
+          "group": "L’essentiel, choix de réponses"
+        },
+        "A1": {
+          "repere": "p.",
+          "notions": [
+            "R"
+          ],
+          "id": "middle-1",
+          "group": "L’essentiel, associations"
+        },
+        "A2": {
+          "repere": "min",
+          "notions": [
+            "R"
+          ],
+          "id": "middle-2",
+          "group": "L’essentiel, associations"
+        },
+        "A3": {
+          "repere": "PME",
+          "notions": [
+            "R"
+          ],
+          "id": "middle-3",
+          "group": "L’essentiel, associations"
+        },
+        "EP1": {
+          "repere": "p.7",
+          "notions": [
+            "PN"
+          ],
+          "id": "proof-1",
+          "group": "Épreuve sans indices"
+        },
+        "EP2": {
+          "repere": "6kg",
+          "notions": [
+            "U"
+          ],
+          "id": "proof-2",
+          "group": "Épreuve sans indices"
+        },
+        "EP3": {
+          "repere": "24 v",
+          "notions": [
+            "U"
+          ],
+          "id": "proof-3",
+          "group": "Épreuve sans indices"
+        },
+        "EP4": {
+          "repere": "pME",
+          "notions": [
+            "S"
+          ],
+          "id": "proof-4",
+          "group": "Épreuve sans indices"
+        },
+        "EP5": {
+          "repere": "30 min.",
+          "notions": [
+            "U"
+          ],
+          "id": "proof-5",
+          "group": "Épreuve sans indices"
+        },
+        "EP6": {
+          "repere": "45°",
+          "notions": [
+            "U"
+          ],
+          "id": "proof-6",
+          "group": "Épreuve sans indices"
+        },
+        "P1": {
+          "repere": "Pages : p./pp.",
+          "notions": [
+            "PN"
+          ],
+          "id": "rp-advanced-1",
+          "group": "Pour aller plus loin"
+        },
+        "P2": {
+          "repere": "Durée : min",
+          "notions": [
+            "U"
+          ],
+          "id": "rp-advanced-2",
+          "group": "Pour aller plus loin"
+        },
+        "P3": {
+          "repere": "Numéros",
+          "notions": [
+            "PN"
+          ],
+          "id": "rp-advanced-3",
+          "group": "Pour aller plus loin"
+        },
+        "P4": {
+          "repere": "Angle / °C",
+          "notions": [
+            "U"
+          ],
+          "id": "rp-advanced-4",
+          "group": "Pour aller plus loin"
+        },
+        "P5": {
+          "repere": "Volt : V/v",
+          "notions": [
+            "U"
+          ],
+          "id": "rp-advanced-5",
+          "group": "Pour aller plus loin"
+        },
+        "P6": {
+          "repere": "Liste : etc.",
+          "notions": [
+            "P"
+          ],
+          "id": "rp-advanced-6",
+          "group": "Pour aller plus loin"
+        },
+        "S1Q1": {
+          "repere": "fig",
+          "notions": [
+            "F"
+          ],
+          "id": "series-1-1",
+          "group": "Série 1"
+        },
+        "S1Q2": {
+          "repere": "pp.",
+          "notions": [
+            "PN"
+          ],
+          "id": "series-1-2",
+          "group": "Série 1"
+        },
+        "S1Q3": {
+          "repere": "app",
+          "notions": [
+            "F"
+          ],
+          "id": "series-1-3",
+          "group": "Série 1"
+        },
+        "S1Q4": {
+          "repere": "M",
+          "notions": [
+            "F"
+          ],
+          "id": "series-1-4",
+          "group": "Série 1"
+        },
+        "S1Q5": {
+          "repere": "25 kgs",
+          "notions": [
+            "U"
+          ],
+          "id": "series-1-5",
+          "group": "Série 1"
+        },
+        "S1Q6": {
+          "repere": "Gps",
+          "notions": [
+            "S"
+          ],
+          "id": "series-1-6",
+          "group": "Série 1"
+        },
+        "S1Q7": {
+          "repere": "env",
+          "notions": [
+            "F"
+          ],
+          "id": "series-1-7",
+          "group": "Série 1"
+        },
+        "S1Q8": {
+          "repere": "p",
+          "notions": [
+            "PN"
+          ],
+          "id": "series-1-8",
+          "group": "Série 1"
+        },
+        "S1Q9": {
+          "repere": "40 min",
+          "notions": [
+            "U"
+          ],
+          "id": "series-1-9",
+          "group": "Série 1"
+        },
+        "S1Q10": {
+          "repere": "app.",
+          "notions": [
+            "F"
+          ],
+          "id": "series-1-10",
+          "group": "Série 1"
+        },
+        "S2Q1": {
+          "repere": "n^(o)./p",
+          "notions": [
+            "PN"
+          ],
+          "id": "series-2-1",
+          "group": "Série 2"
+        },
+        "S2Q2": {
+          "repere": "etc..",
+          "notions": [
+            "P"
+          ],
+          "id": "series-2-2",
+          "group": "Série 2"
+        },
+        "S2Q3": {
+          "repere": "inc?",
+          "notions": [
+            "P"
+          ],
+          "id": "series-2-3",
+          "group": "Série 2"
+        },
+        "S2Q4": {
+          "repere": "M^(me).",
+          "notions": [
+            "F"
+          ],
+          "id": "series-2-4",
+          "group": "Série 2"
+        },
+        "S2Q5": {
+          "repere": "12 v",
+          "notions": [
+            "U"
+          ],
+          "id": "series-2-5",
+          "group": "Série 2"
+        },
+        "S2Q6": {
+          "repere": "3kg",
+          "notions": [
+            "U"
+          ],
+          "id": "series-2-6",
+          "group": "Série 2"
+        },
+        "S2Q7": {
+          "repere": "P.M.E.",
+          "notions": [
+            "S"
+          ],
+          "id": "series-2-7",
+          "group": "Série 2"
+        },
+        "S2Q8": {
+          "repere": "p. ex",
+          "notions": [
+            "F"
+          ],
+          "id": "series-2-8",
+          "group": "Série 2"
+        },
+        "S2Q9": {
+          "repere": "15°",
+          "notions": [
+            "U"
+          ],
+          "id": "series-2-9",
+          "group": "Série 2"
+        },
+        "S2Q10": {
+          "repere": "inc.",
+          "notions": [
+            "P"
+          ],
+          "id": "series-2-10",
+          "group": "Série 2"
+        },
+        "S3Q1": {
+          "repere": "p/fig",
+          "notions": [
+            "PN",
+            "F"
+          ],
+          "id": "series-3-1",
+          "group": "Série 3"
+        },
+        "S3Q2": {
+          "repere": "n^(os)./app",
+          "notions": [
+            "PN",
+            "F"
+          ],
+          "id": "series-3-2",
+          "group": "Série 3"
+        },
+        "S3Q3": {
+          "repere": "24 v/18°C",
+          "notions": [
+            "U"
+          ],
+          "id": "series-3-3",
+          "group": "Série 3"
+        },
+        "S3Q4": {
+          "repere": " etc.",
+          "notions": [
+            "P"
+          ],
+          "id": "series-3-4",
+          "group": "Série 3"
+        },
+        "S3Q5": {
+          "repere": "inc?",
+          "notions": [
+            "P"
+          ],
+          "id": "series-3-5",
+          "group": "Série 3"
+        },
+        "S3Q6": {
+          "repere": "tél,",
+          "notions": [
+            "P"
+          ],
+          "id": "series-3-6",
+          "group": "Série 3"
+        },
+        "S3Q7": {
+          "repere": "M.",
+          "notions": [
+            "F"
+          ],
+          "id": "series-3-7",
+          "group": "Série 3"
+        },
+        "S3Q8": {
+          "repere": "pp./chap",
+          "notions": [
+            "PN",
+            "F"
+          ],
+          "id": "series-3-8",
+          "group": "Série 3"
+        },
+        "S3Q9": {
+          "repere": "10 ms/15 mins",
+          "notions": [
+            "U"
+          ],
+          "id": "series-3-9",
+          "group": "Série 3"
+        },
+        "S3Q10": {
+          "repere": "GPS",
+          "notions": [
+            "S"
+          ],
+          "id": "series-3-10",
+          "group": "Série 3"
+        },
+        "S4Q1": {
+          "repere": "M/pp./fig",
+          "notions": [
+            "F",
+            "PN"
+          ],
+          "id": "series-4-1",
+          "group": "Série 4"
+        },
+        "S4Q2": {
+          "repere": "n^(o)./20°C/30 °",
+          "notions": [
+            "PN",
+            "U"
+          ],
+          "id": "series-4-2",
+          "group": "Série 4"
+        },
+        "S4Q3": {
+          "repere": "8 ms/12 v/5 mins",
+          "notions": [
+            "U"
+          ],
+          "id": "series-4-3",
+          "group": "Série 4"
+        },
+        "S4Q4": {
+          "repere": "tél,/inc..",
+          "notions": [
+            "P"
+          ],
+          "id": "series-4-4",
+          "group": "Série 4"
+        },
+        "S4Q5": {
+          "repere": "p. ex",
+          "notions": [
+            "F"
+          ],
+          "id": "series-4-5",
+          "group": "Série 4"
+        },
+        "S4Q6": {
+          "repere": "n^(os)./Pme",
+          "notions": [
+            "PN",
+            "S"
+          ],
+          "id": "series-4-6",
+          "group": "Série 4"
+        },
+        "S4Q7": {
+          "repere": "M^(me)/app.",
+          "notions": [
+            "F"
+          ],
+          "id": "series-4-7",
+          "group": "Série 4"
+        },
+        "S4Q8": {
+          "repere": " etc.",
+          "notions": [
+            "P"
+          ],
+          "id": "series-4-8",
+          "group": "Série 4"
+        },
+        "S4Q9": {
+          "repere": "fig./p.",
+          "notions": [
+            "F",
+            "PN"
+          ],
+          "id": "series-4-9",
+          "group": "Série 4"
+        },
+        "S4Q10": {
+          "repere": "inc?",
+          "notions": [
+            "P"
+          ],
+          "id": "series-4-10",
+          "group": "Série 4"
+        }
+      },
+      "slug": "abreviations",
+      "revision": "9e145b3fa363"
+    },
+    "capitales": {
+      "slug": "capitales",
+      "section": "Capitales",
+      "notions": {
+        "G": "Décisions en contexte",
+        "A": "Associations et ordre",
+        "EP": "Signes dans le texte et en marge",
+        "R1": "Ministères et organismes",
+        "R2": "Titres d’œuvres",
+        "R3": "Jours, mois et dates",
+        "R4": "Adresses et points cardinaux",
+        "R5": "Titres de fonction",
+        "R6": "Peuples, habitants et langues",
+        "R7": "Manifestations, fêtes et événements",
+        "R8": "Accents et capitales de composition",
+        "R9": "Noms propres de lieux et de marques",
+        "R10": "Astres, planètes et constellations",
+        "R11": "Époques et événements historiques",
+        "R12": "Cours, tribunaux et État",
+        "R13": "Prix, trophées et distinctions",
+        "R14": "Monuments, bâtiments et lieux publics",
+        "R15": "Marques, produits et noms d’artistes",
+        "R16": "Noms de famille et particules"
+      },
+      "questions": {
+        "E1": {
+          "id": "rp-base-1",
+          "group": "L’essentiel, choix de réponses",
+          "repere": "Quel jour est ",
+          "notions": [
+            "G"
+          ],
+          "revision": "268e41d14131"
+        },
+        "E2": {
+          "id": "rp-base-2",
+          "group": "L’essentiel, choix de réponses",
+          "repere": "Choisis la bon",
+          "notions": [
+            "G"
+          ],
+          "revision": "cdde8f9faa6b"
+        },
+        "E3": {
+          "id": "rp-base-3",
+          "group": "L’essentiel, choix de réponses",
+          "repere": "Où est la capi",
+          "notions": [
+            "G"
+          ],
+          "revision": "0462ad9f856b"
+        },
+        "E4": {
+          "id": "rp-base-4",
+          "group": "L’essentiel, choix de réponses",
+          "repere": "Quel titre gar",
+          "notions": [
+            "G"
+          ],
+          "revision": "bc41e4d8252b"
+        },
+        "P1": {
+          "id": "rp-advanced-1",
+          "group": "Pour aller plus loin",
+          "repere": "Tu nommes le m",
+          "notions": [
+            "G"
+          ],
+          "revision": "0444279cc5c6"
+        },
+        "P2": {
+          "id": "rp-advanced-2",
+          "group": "Pour aller plus loin",
+          "repere": "Le ministère d",
+          "notions": [
+            "G"
+          ],
+          "revision": "5274fed484da"
+        },
+        "P3": {
+          "id": "rp-advanced-3",
+          "group": "Pour aller plus loin",
+          "repere": "Tu écris direc",
+          "notions": [
+            "G"
+          ],
+          "revision": "3b2cde6c4cb2"
+        },
+        "P4": {
+          "id": "rp-advanced-4",
+          "group": "Pour aller plus loin",
+          "repere": "Dans un rappor",
+          "notions": [
+            "G"
+          ],
+          "revision": "ea10e1a46221"
+        },
+        "P5": {
+          "id": "rp-advanced-5",
+          "group": "Pour aller plus loin",
+          "repere": "Le récit inven",
+          "notions": [
+            "G"
+          ],
+          "revision": "ed2410a98c69"
+        },
+        "P6": {
+          "id": "rp-advanced-6",
+          "group": "Pour aller plus loin",
+          "repere": "Indique une da",
+          "notions": [
+            "G"
+          ],
+          "revision": "4f3ce2b3dc0a"
+        },
+        "P7": {
+          "id": "rp-advanced-7",
+          "group": "Pour aller plus loin",
+          "repere": "Écris le nom d",
+          "notions": [
+            "G"
+          ],
+          "revision": "aeb0d5c785b0"
+        },
+        "P8": {
+          "id": "rp-advanced-8",
+          "group": "Pour aller plus loin",
+          "repere": "Ici, sud fait ",
+          "notions": [
+            "G"
+          ],
+          "revision": "36ca80a58098"
+        },
+        "P9": {
+          "id": "rp-advanced-9",
+          "group": "Pour aller plus loin",
+          "repere": "Ici, nord indi",
+          "notions": [
+            "G"
+          ],
+          "revision": "09be304a60bd"
+        },
+        "P10": {
+          "id": "rp-advanced-10",
+          "group": "Pour aller plus loin",
+          "repere": "Tu parles d’un",
+          "notions": [
+            "G"
+          ],
+          "revision": "2873c56f1bf0"
+        },
+        "P11": {
+          "id": "rp-advanced-11",
+          "group": "Pour aller plus loin",
+          "repere": "Tu décris une ",
+          "notions": [
+            "G"
+          ],
+          "revision": "bb0cccc0629d"
+        },
+        "P12": {
+          "id": "rp-advanced-12",
+          "group": "Pour aller plus loin",
+          "repere": "Quel texte écr",
+          "notions": [
+            "G"
+          ],
+          "revision": "eb2af56850e8"
+        },
+        "P13": {
+          "id": "rp-advanced-13",
+          "group": "Pour aller plus loin",
+          "repere": "Ce titre est e",
+          "notions": [
+            "G"
+          ],
+          "revision": "4655e39ba81f"
+        },
+        "A1": {
+          "id": "middle-1",
+          "group": "L’essentiel, associations",
+          "repere": "vendredi",
+          "notions": [
+            "A"
+          ],
+          "revision": "bae92f6866d0"
+        },
+        "A2": {
+          "id": "middle-2",
+          "group": "L’essentiel, associations",
+          "repere": "la directrice",
+          "notions": [
+            "A"
+          ],
+          "revision": "0482acb8418e"
+        },
+        "A3": {
+          "id": "middle-3",
+          "group": "L’essentiel, associations",
+          "repere": "rue des Érable",
+          "notions": [
+            "A"
+          ],
+          "revision": "b193119dc78c"
+        },
+        "EP1": {
+          "id": "proof-1",
+          "group": "Épreuve sans indices",
+          "repere": "L’école prépar",
+          "notions": [
+            "EP"
+          ],
+          "revision": "450f72fdebb4"
+        },
+        "EP2": {
+          "id": "proof-2",
+          "group": "Épreuve sans indices",
+          "repere": "L’équipe se ré",
+          "notions": [
+            "EP"
+          ],
+          "revision": "07fafdf12c69"
+        },
+        "EP3": {
+          "id": "proof-3",
+          "group": "Épreuve sans indices",
+          "repere": "La Directrice ",
+          "notions": [
+            "EP"
+          ],
+          "revision": "a4111db5984c"
+        },
+        "EP4": {
+          "id": "proof-4",
+          "group": "Épreuve sans indices",
+          "repere": "Le projet reço",
+          "notions": [
+            "EP"
+          ],
+          "revision": "359eea7a0aab"
+        },
+        "EP5": {
+          "id": "proof-5",
+          "group": "Épreuve sans indices",
+          "repere": "Le jury invite",
+          "notions": [
+            "EP"
+          ],
+          "revision": "e7ecf1a0af53"
+        },
+        "EP6": {
+          "id": "proof-6",
+          "group": "Épreuve sans indices",
+          "repere": "Une artiste ga",
+          "notions": [
+            "EP"
+          ],
+          "revision": "6d91cc15980a"
+        },
+        "EP7": {
+          "id": "proof-7",
+          "group": "Épreuve sans indices",
+          "repere": "Son atelier se",
+          "notions": [
+            "EP"
+          ],
+          "revision": "b83b37e17280"
+        },
+        "EP8": {
+          "id": "proof-8",
+          "group": "Épreuve sans indices",
+          "repere": "Le public entr",
+          "notions": [
+            "EP"
+          ],
+          "revision": "fdcebeae79a3"
+        },
+        "EP9": {
+          "id": "proof-9",
+          "group": "Épreuve sans indices",
+          "repere": "La salle donne",
+          "notions": [
+            "EP"
+          ],
+          "revision": "4528ec400d2e"
+        },
+        "EP10": {
+          "id": "proof-10",
+          "group": "Épreuve sans indices",
+          "repere": "Un dessin mont",
+          "notions": [
+            "EP"
+          ],
+          "revision": "63e9fe2cee84"
+        },
+        "EP11": {
+          "id": "proof-11",
+          "group": "Épreuve sans indices",
+          "repere": "L’exposition s",
+          "notions": [
+            "EP"
+          ],
+          "revision": "cf605d6b4d2d"
+        },
+        "EP12": {
+          "id": "proof-12",
+          "group": "Épreuve sans indices",
+          "repere": "Vendredi, on r",
+          "notions": [
+            "EP"
+          ],
+          "revision": "d40a33e8f981"
+        },
+        "S1Q1": {
+          "id": "series-1-1",
+          "group": "Série 1",
+          "repere": "Vendredi",
+          "notions": [
+            "R3"
+          ],
+          "revision": "54602e9ac6cb"
+        },
+        "S1Q2": {
+          "id": "series-1-2",
+          "group": "Série 1",
+          "repere": "Directrice",
+          "notions": [
+            "R5"
+          ],
+          "revision": "24b0c4a4142a"
+        },
+        "S1Q3": {
+          "id": "series-1-3",
+          "group": "Série 1",
+          "repere": "montréalais",
+          "notions": [
+            "R6"
+          ],
+          "revision": "d873aefcf85e"
+        },
+        "S1Q4": {
+          "id": "series-1-4",
+          "group": "Série 1",
+          "repere": "Montréalaise",
+          "notions": [
+            "R6"
+          ],
+          "revision": "59cb3ca5f188"
+        },
+        "S1Q5": {
+          "id": "series-1-5",
+          "group": "Série 1",
+          "repere": "Rue des tilleu",
+          "notions": [
+            "R4"
+          ],
+          "revision": "2ccdeb402ad4"
+        },
+        "S1Q6": {
+          "id": "series-1-6",
+          "group": "Série 1",
+          "repere": "Nord",
+          "notions": [
+            "R4"
+          ],
+          "revision": "ff8f7fb53984"
+        },
+        "S1Q7": {
+          "id": "series-1-7",
+          "group": "Série 1",
+          "repere": "ENTREE",
+          "notions": [
+            "R8"
+          ],
+          "revision": "438059c07616"
+        },
+        "S1Q8": {
+          "id": "series-1-8",
+          "group": "Série 1",
+          "repere": "noël",
+          "notions": [
+            "R7"
+          ],
+          "revision": "40cd4e11c1c5"
+        },
+        "S1Q9": {
+          "id": "series-1-9",
+          "group": "Série 1",
+          "repere": "Mercredi",
+          "notions": [
+            "R3"
+          ],
+          "revision": "169fa3307343"
+        },
+        "S1Q10": {
+          "id": "series-1-10",
+          "group": "Série 1",
+          "repere": "lac Saint-Loui",
+          "notions": [
+            "R9"
+          ],
+          "revision": "15b7c610552e"
+        },
+        "S2Q1": {
+          "id": "series-2-1",
+          "group": "Série 2",
+          "repere": "Ministère de l",
+          "notions": [
+            "R1"
+          ],
+          "revision": "47a0296eed8f"
+        },
+        "S2Q2": {
+          "id": "series-2-2",
+          "group": "Série 2",
+          "repere": "Ministère",
+          "notions": [
+            "R1"
+          ],
+          "revision": "36ae28fa5873"
+        },
+        "S2Q3": {
+          "id": "series-2-3",
+          "group": "Série 2",
+          "repere": "Ministère",
+          "notions": [
+            "R1"
+          ],
+          "revision": "a6352da85ba5"
+        },
+        "S2Q4": {
+          "id": "series-2-4",
+          "group": "Série 2",
+          "repere": "Bibliothèque e",
+          "notions": [
+            "R1"
+          ],
+          "revision": "8cba7cdca184"
+        },
+        "S2Q5": {
+          "id": "series-2-5",
+          "group": "Série 2",
+          "repere": "Le Ciel de Mon",
+          "notions": [
+            "R2"
+          ],
+          "revision": "ee3e554b4015"
+        },
+        "S2Q6": {
+          "id": "series-2-6",
+          "group": "Série 2",
+          "repere": "9, 8^(e) avenu",
+          "notions": [
+            "R4",
+            "R3"
+          ],
+          "revision": "40ec99079850"
+        },
+        "S2Q7": {
+          "id": "series-2-7",
+          "group": "Série 2",
+          "repere": "Madame la dire",
+          "notions": [
+            "R5"
+          ],
+          "revision": "57fc1d93cca7"
+        },
+        "S2Q8": {
+          "id": "series-2-8",
+          "group": "Série 2",
+          "repere": "rue du Parc es",
+          "notions": [
+            "R4"
+          ],
+          "revision": "fc3008fabb81"
+        },
+        "S2Q9": {
+          "id": "series-2-9",
+          "group": "Série 2",
+          "repere": "Gaspésiens",
+          "notions": [
+            "R6"
+          ],
+          "revision": "7fec056dd023"
+        },
+        "S2Q10": {
+          "id": "series-2-10",
+          "group": "Série 2",
+          "repere": "Jour de l’an",
+          "notions": [
+            "R7"
+          ],
+          "revision": "e026f1052530"
+        },
+        "S3Q1": {
+          "id": "series-3-1",
+          "group": "Série 3",
+          "repere": "Directrice/Jeu",
+          "notions": [
+            "R5",
+            "R3"
+          ],
+          "revision": "356a318e38cb"
+        },
+        "S3Q2": {
+          "id": "series-3-2",
+          "group": "Série 3",
+          "repere": "Ministère de l",
+          "notions": [
+            "R1",
+            "R2"
+          ],
+          "revision": "0260bceb5d2c"
+        },
+        "S3Q3": {
+          "id": "series-3-3",
+          "group": "Série 3",
+          "repere": "10^(e) avenue/",
+          "notions": [
+            "R4"
+          ],
+          "revision": "8ad103c0c8f8"
+        },
+        "S3Q4": {
+          "id": "series-3-4",
+          "group": "Série 3",
+          "repere": "lavalloise/Lav",
+          "notions": [
+            "R6"
+          ],
+          "revision": "4ed711f15ee3"
+        },
+        "S3Q5": {
+          "id": "series-3-5",
+          "group": "Série 3",
+          "repere": "Avril/Lac des ",
+          "notions": [
+            "R3",
+            "R9"
+          ],
+          "revision": "7ff060abfcbf"
+        },
+        "S3Q6": {
+          "id": "series-3-6",
+          "group": "Série 3",
+          "repere": "Bibliothèque e",
+          "notions": [
+            "R1"
+          ],
+          "revision": "1b4a92d7033d"
+        },
+        "S3Q7": {
+          "id": "series-3-7",
+          "group": "Série 3",
+          "repere": "noël/ACCES LIB",
+          "notions": [
+            "R7",
+            "R8"
+          ],
+          "revision": "a6f2f446470c"
+        },
+        "S3Q8": {
+          "id": "series-3-8",
+          "group": "Série 3",
+          "repere": "Directrice",
+          "notions": [
+            "R5"
+          ],
+          "revision": "687e4d7e5458"
+        },
+        "S3Q9": {
+          "id": "series-3-9",
+          "group": "Série 3",
+          "repere": "Rue des érable",
+          "notions": [
+            "R4"
+          ],
+          "revision": "05d34ba665ac"
+        },
+        "S3Q10": {
+          "id": "series-3-10",
+          "group": "Série 3",
+          "repere": "lundi",
+          "notions": [
+            "R3"
+          ],
+          "revision": "47c59bbfa3b0"
+        },
+        "S4Q1": {
+          "id": "series-4-1",
+          "group": "Série 4",
+          "repere": "Ministère de l",
+          "notions": [
+            "R1",
+            "R5",
+            "R3"
+          ],
+          "revision": "38fa248570d1"
+        },
+        "S4Q2": {
+          "id": "series-4-2",
+          "group": "Série 4",
+          "repere": "La Lumière du ",
+          "notions": [
+            "R2",
+            "R3",
+            "R4"
+          ],
+          "revision": "8922c5d7ada5"
+        },
+        "S4Q3": {
+          "id": "series-4-3",
+          "group": "Série 4",
+          "repere": "Montréalaise/L",
+          "notions": [
+            "R6",
+            "R9",
+            "R4"
+          ],
+          "revision": "cb51633c484b"
+        },
+        "S4Q4": {
+          "id": "series-4-4",
+          "group": "Série 4",
+          "repere": "Jour de l’an/F",
+          "notions": [
+            "R7",
+            "R8"
+          ],
+          "revision": "f03db4b45c2e"
+        },
+        "S4Q5": {
+          "id": "series-4-5",
+          "group": "Série 4",
+          "repere": "MINISTÈRE",
+          "notions": [
+            "R1"
+          ],
+          "revision": "1729a65a0133"
+        },
+        "S4Q6": {
+          "id": "series-4-6",
+          "group": "Série 4",
+          "repere": "Madame la dire",
+          "notions": [
+            "R5"
+          ],
+          "revision": "4044eb15659d"
+        },
+        "S4Q7": {
+          "id": "series-4-7",
+          "group": "Série 4",
+          "repere": "Les Bateaux de",
+          "notions": [
+            "R2",
+            "R3"
+          ],
+          "revision": "8ef871f9dc74"
+        },
+        "S4Q8": {
+          "id": "series-4-8",
+          "group": "Série 4",
+          "repere": "Ministère de l",
+          "notions": [
+            "R1"
+          ],
+          "revision": "6c64bd6848a0"
+        },
+        "S4Q9": {
+          "id": "series-4-9",
+          "group": "Série 4",
+          "repere": "vendredi/sud",
+          "notions": [
+            "R3",
+            "R4"
+          ],
+          "revision": "0357dc76781c"
+        },
+        "S4Q10": {
+          "id": "series-4-10",
+          "group": "Série 4",
+          "repere": "rue des Érable",
+          "notions": [
+            "R4"
+          ],
+          "revision": "4d461e6cc62a"
+        },
+        "S5Q1": {
+          "id": "series-5-1",
+          "group": "Série 5",
+          "repere": "terre/soleil",
+          "notions": [
+            "R10"
+          ],
+          "revision": "0f7b13632ce3"
+        },
+        "S5Q2": {
+          "id": "series-5-2",
+          "group": "Série 5",
+          "repere": "Lune",
+          "notions": [
+            "R10"
+          ],
+          "revision": "3f02b75897a3"
+        },
+        "S5Q3": {
+          "id": "series-5-3",
+          "group": "Série 5",
+          "repere": "grande Ourse",
+          "notions": [
+            "R10"
+          ],
+          "revision": "4272d2861485"
+        },
+        "S5Q4": {
+          "id": "series-5-4",
+          "group": "Série 5",
+          "repere": "Planète jupite",
+          "notions": [
+            "R10"
+          ],
+          "revision": "79d1986c6699"
+        },
+        "S5Q5": {
+          "id": "series-5-5",
+          "group": "Série 5",
+          "repere": "moyen âge/rena",
+          "notions": [
+            "R11"
+          ],
+          "revision": "bfe4c92e9c12"
+        },
+        "S5Q6": {
+          "id": "series-5-6",
+          "group": "Série 5",
+          "repere": "Crise d’octobr",
+          "notions": [
+            "R11"
+          ],
+          "revision": "d6636b7d8ebb"
+        },
+        "S5Q7": {
+          "id": "series-5-7",
+          "group": "Série 5",
+          "repere": "Tour eiffel",
+          "notions": [
+            "R14"
+          ],
+          "revision": "aecb6b8a3e69"
+        },
+        "S5Q8": {
+          "id": "series-5-8",
+          "group": "Série 5",
+          "repere": "Terrasse duffe",
+          "notions": [
+            "R14"
+          ],
+          "revision": "7a011d964ffa"
+        },
+        "S5Q9": {
+          "id": "series-5-9",
+          "group": "Série 5",
+          "repere": "statue de la L",
+          "notions": [
+            "R14"
+          ],
+          "revision": "5531c042aefd"
+        },
+        "S5Q10": {
+          "id": "series-5-10",
+          "group": "Série 5",
+          "repere": "soleil",
+          "notions": [
+            "R10"
+          ],
+          "revision": "49d34bbd6085"
+        },
+        "S6Q1": {
+          "id": "series-6-1",
+          "group": "Série 6",
+          "repere": "cour du Québec",
+          "notions": [
+            "R12"
+          ],
+          "revision": "5f7cbcc10402"
+        },
+        "S6Q2": {
+          "id": "series-6-2",
+          "group": "Série 6",
+          "repere": "cour Suprême d",
+          "notions": [
+            "R12"
+          ],
+          "revision": "f011a4d88470"
+        },
+        "S6Q3": {
+          "id": "series-6-3",
+          "group": "Série 6",
+          "repere": "État",
+          "notions": [
+            "R12"
+          ],
+          "revision": "ca594fdad7a1"
+        },
+        "S6Q4": {
+          "id": "series-6-4",
+          "group": "Série 6",
+          "repere": "Prix nobel",
+          "notions": [
+            "R13"
+          ],
+          "revision": "aa4b51ebbb8d"
+        },
+        "S6Q5": {
+          "id": "series-6-5",
+          "group": "Série 6",
+          "repere": "médaille de la",
+          "notions": [
+            "R13"
+          ],
+          "revision": "6864c71fade8"
+        },
+        "S6Q6": {
+          "id": "series-6-6",
+          "group": "Série 6",
+          "repere": "Coupe stanley",
+          "notions": [
+            "R13"
+          ],
+          "revision": "556d5245da10"
+        },
+        "S6Q7": {
+          "id": "series-6-7",
+          "group": "Série 6",
+          "repere": "Chapelle sixti",
+          "notions": [
+            "R14"
+          ],
+          "revision": "6d808364cc8d"
+        },
+        "S6Q8": {
+          "id": "series-6-8",
+          "group": "Série 6",
+          "repere": "Fontaine de to",
+          "notions": [
+            "R14"
+          ],
+          "revision": "c9cacf0c2dcf"
+        },
+        "S6Q9": {
+          "id": "series-6-9",
+          "group": "Série 6",
+          "repere": "prix Goncourt",
+          "notions": [
+            "R13"
+          ],
+          "revision": "2a934df83e22"
+        },
+        "S6Q10": {
+          "id": "series-6-10",
+          "group": "Série 6",
+          "repere": "porte Saint-Je",
+          "notions": [
+            "R14"
+          ],
+          "revision": "6f43842fc6bd"
+        },
+        "S7Q1": {
+          "id": "series-7-1",
+          "group": "Série 7",
+          "repere": "Cheddar/perrie",
+          "notions": [
+            "R15"
+          ],
+          "revision": "6918812e6e7f"
+        },
+        "S7Q2": {
+          "id": "series-7-2",
+          "group": "Série 7",
+          "repere": "riopelle/renai",
+          "notions": [
+            "R15",
+            "R11"
+          ],
+          "revision": "963f9141fe05"
+        },
+        "S7Q3": {
+          "id": "series-7-3",
+          "group": "Série 7",
+          "repere": "Complexe desja",
+          "notions": [
+            "R14"
+          ],
+          "revision": "bb019584f4c0"
+        },
+        "S7Q4": {
+          "id": "series-7-4",
+          "group": "Série 7",
+          "repere": "André le Nôtre",
+          "notions": [
+            "R16"
+          ],
+          "revision": "165a8f1c825d"
+        },
+        "S7Q5": {
+          "id": "series-7-5",
+          "group": "Série 7",
+          "repere": "Charles De Gau",
+          "notions": [
+            "R16"
+          ],
+          "revision": "6b1c4183e1a8"
+        },
+        "S7Q6": {
+          "id": "series-7-6",
+          "group": "Série 7",
+          "repere": "raphaël/Prix g",
+          "notions": [
+            "R15",
+            "R13"
+          ],
+          "revision": "d08d7b7cbc0e"
+        },
+        "S7Q7": {
+          "id": "series-7-7",
+          "group": "Série 7",
+          "repere": "bastille/État",
+          "notions": [
+            "R14",
+            "R12"
+          ],
+          "revision": "1234cc9bb442"
+        },
+        "S7Q8": {
+          "id": "series-7-8",
+          "group": "Série 7",
+          "repere": "Planète mars/s",
+          "notions": [
+            "R10"
+          ],
+          "revision": "8c9ea25422d9"
+        },
+        "S7Q9": {
+          "id": "series-7-9",
+          "group": "Série 7",
+          "repere": "Raphaël",
+          "notions": [
+            "R15"
+          ],
+          "revision": "68658116c0eb"
+        },
+        "S7Q10": {
+          "id": "series-7-10",
+          "group": "Série 7",
+          "repere": "camembert",
+          "notions": [
+            "R15"
+          ],
+          "revision": "9080fcef92cc"
+        },
+        "S8Q1": {
+          "id": "series-8-1",
+          "group": "Série 8",
+          "repere": "renaissance/To",
+          "notions": [
+            "R11",
+            "R14",
+            "R10"
+          ],
+          "revision": "c69fd362da56"
+        },
+        "S8Q2": {
+          "id": "series-8-2",
+          "group": "Série 8",
+          "repere": "Crise d’octobr",
+          "notions": [
+            "R11",
+            "R12"
+          ],
+          "revision": "9304f525fa9c"
+        },
+        "S8Q3": {
+          "id": "series-8-3",
+          "group": "Série 8",
+          "repere": "riopelle/Prix ",
+          "notions": [
+            "R15",
+            "R13",
+            "R16"
+          ],
+          "revision": "fc002495cdef"
+        },
+        "S8Q4": {
+          "id": "series-8-4",
+          "group": "Série 8",
+          "repere": "terre/soleil/S",
+          "notions": [
+            "R10"
+          ],
+          "revision": "ad6c5837b579"
+        },
+        "S8Q5": {
+          "id": "series-8-5",
+          "group": "Série 8",
+          "repere": "État/médaille ",
+          "notions": [
+            "R12",
+            "R13"
+          ],
+          "revision": "f00b25070322"
+        },
+        "S8Q6": {
+          "id": "series-8-6",
+          "group": "Série 8",
+          "repere": "Terrasse duffe",
+          "notions": [
+            "R14",
+            "R15"
+          ],
+          "revision": "2f81278bf5f4"
+        },
+        "S8Q7": {
+          "id": "series-8-7",
+          "group": "Série 8",
+          "repere": "moyen âge/raph",
+          "notions": [
+            "R11",
+            "R15"
+          ],
+          "revision": "ceda3a0227a4"
+        },
+        "S8Q8": {
+          "id": "series-8-8",
+          "group": "Série 8",
+          "repere": "cour Canadienn",
+          "notions": [
+            "R12"
+          ],
+          "revision": "32baa499e877"
+        },
+        "S8Q9": {
+          "id": "series-8-9",
+          "group": "Série 8",
+          "repere": "coupe Stanley",
+          "notions": [
+            "R13"
+          ],
+          "revision": "0ed4d7e46968"
+        },
+        "S8Q10": {
+          "id": "series-8-10",
+          "group": "Série 8",
+          "repere": "soleil",
+          "notions": [
+            "R10"
+          ],
+          "revision": "2d9e0f859fec"
+        }
+      },
+      "revision": "093b3983d58c"
+    },
+    "nombres": {
+      "slug": "nombres",
+      "section": "Nombres",
+      "notions": {
+        "G": "Décisions en contexte",
+        "A": "Associations et ordre",
+        "EP": "Signes dans le texte et en marge",
+        "R1": "Règle 1 · Les petits nombres en lettres",
+        "R3": "Règle 3 · Un nombre en début de phrase",
+        "R4": "Règle 4 · Les tranches de trois chiffres",
+        "R5": "Règle 5 · Les numéros sans regroupement",
+        "R12": "Règle 12 · L’année au complet",
+        "R6": "Règle 6 · Les montants suivis d’un symbole",
+        "R10": "Règle 10 · Les dates, heures, pages et rangs",
+        "R11": "Règle 11 · Les unités et les pourcentages"
+      },
+      "questions": {
+        "E1": {
+          "id": "rp-base-1",
+          "group": "L’essentiel, choix de réponses",
+          "repere": "Tu annonces un",
+          "notions": [
+            "G"
+          ],
+          "revision": "5cf4a59eada4"
+        },
+        "E2": {
+          "id": "rp-base-2",
+          "group": "L’essentiel, choix de réponses",
+          "repere": "Le carton pèse",
+          "notions": [
+            "G"
+          ],
+          "revision": "f79c606dda14"
+        },
+        "E3": {
+          "id": "rp-base-3",
+          "group": "L’essentiel, choix de réponses",
+          "repere": "Quel prix est ",
+          "notions": [
+            "G"
+          ],
+          "revision": "8ebf5830f73b"
+        },
+        "E4": {
+          "id": "rp-base-4",
+          "group": "L’essentiel, choix de réponses",
+          "repere": "Quelle forme c",
+          "notions": [
+            "G"
+          ],
+          "revision": "36f11dbcd0bf"
+        },
+        "P1": {
+          "id": "rp-advanced-1",
+          "group": "Pour aller plus loin",
+          "repere": "Deux ateliers ",
+          "notions": [
+            "G"
+          ],
+          "revision": "5be73dc116e2"
+        },
+        "P2": {
+          "id": "rp-advanced-2",
+          "group": "Pour aller plus loin",
+          "repere": "La fiche indiq",
+          "notions": [
+            "G"
+          ],
+          "revision": "b8653c8480fc"
+        },
+        "P3": {
+          "id": "rp-advanced-3",
+          "group": "Pour aller plus loin",
+          "repere": "Quel passage r",
+          "notions": [
+            "G"
+          ],
+          "revision": "5b447756d8aa"
+        },
+        "A1": {
+          "id": "middle-1",
+          "group": "L’essentiel, associations",
+          "repere": "12 500 exempla",
+          "notions": [
+            "A"
+          ],
+          "revision": "4db62893677a"
+        },
+        "A2": {
+          "id": "middle-2",
+          "group": "L’essentiel, associations",
+          "repere": "Dossier 12500",
+          "notions": [
+            "A"
+          ],
+          "revision": "0edcd5e2b790"
+        },
+        "A3": {
+          "id": "middle-3",
+          "group": "L’essentiel, associations",
+          "repere": "En 2026",
+          "notions": [
+            "A"
+          ],
+          "revision": "3cf0470bce86"
+        },
+        "EP1": {
+          "id": "proof-1",
+          "group": "Épreuve sans indices",
+          "repere": "Le carton pèse",
+          "notions": [
+            "EP"
+          ],
+          "revision": "6aa1a6c449e3"
+        },
+        "EP2": {
+          "id": "proof-2",
+          "group": "Épreuve sans indices",
+          "repere": "Le devis prévo",
+          "notions": [
+            "EP"
+          ],
+          "revision": "4907a06576c1"
+        },
+        "EP3": {
+          "id": "proof-3",
+          "group": "Épreuve sans indices",
+          "repere": "Le gabarit tou",
+          "notions": [
+            "EP"
+          ],
+          "revision": "7629a1479fce"
+        },
+        "EP4": {
+          "id": "proof-4",
+          "group": "Épreuve sans indices",
+          "repere": "Le tirage coût",
+          "notions": [
+            "EP"
+          ],
+          "revision": "778d4159cfa1"
+        },
+        "S1Q1": {
+          "id": "series-1-1",
+          "group": "Série 1",
+          "repere": "2 012",
+          "notions": [
+            "R12"
+          ],
+          "revision": "5b045728f988"
+        },
+        "S1Q2": {
+          "id": "series-1-2",
+          "group": "Série 1",
+          "repere": "6",
+          "notions": [
+            "R1"
+          ],
+          "revision": "1c227e0e027e"
+        },
+        "S1Q3": {
+          "id": "series-1-3",
+          "group": "Série 1",
+          "repere": "16300",
+          "notions": [
+            "R4"
+          ],
+          "revision": "9c3d4a90f273"
+        },
+        "S1Q4": {
+          "id": "series-1-4",
+          "group": "Série 1",
+          "repere": "1 024",
+          "notions": [
+            "R5"
+          ],
+          "revision": "8a383758262a"
+        },
+        "S1Q5": {
+          "id": "series-1-5",
+          "group": "Série 1",
+          "repere": "17h",
+          "notions": [
+            "R10"
+          ],
+          "revision": "b81260b090d6"
+        },
+        "S1Q6": {
+          "id": "series-1-6",
+          "group": "Série 1",
+          "repere": "5 kgs",
+          "notions": [
+            "R11"
+          ],
+          "revision": "42af9992bfca"
+        },
+        "S1Q7": {
+          "id": "series-1-7",
+          "group": "Série 1",
+          "repere": "14.50 $",
+          "notions": [
+            "R6"
+          ],
+          "revision": "ba6c1a3fdf48"
+        },
+        "S1Q8": {
+          "id": "series-1-8",
+          "group": "Série 1",
+          "repere": "21h",
+          "notions": [
+            "R10"
+          ],
+          "revision": "755ecd8ce648"
+        },
+        "S1Q9": {
+          "id": "series-1-9",
+          "group": "Série 1",
+          "repere": "1976",
+          "notions": [
+            "R12"
+          ],
+          "revision": "b848fc43497a"
+        },
+        "S1Q10": {
+          "id": "series-1-10",
+          "group": "Série 1",
+          "repere": "2208",
+          "notions": [
+            "R5"
+          ],
+          "revision": "0edd2aada754"
+        },
+        "S2Q1": {
+          "id": "series-2-1",
+          "group": "Série 2",
+          "repere": "28400/2 024",
+          "notions": [
+            "R4",
+            "R12"
+          ],
+          "revision": "8e204c09903b"
+        },
+        "S2Q2": {
+          "id": "series-2-2",
+          "group": "Série 2",
+          "repere": "20%/$16.80",
+          "notions": [
+            "R11",
+            "R6"
+          ],
+          "revision": "bee37191fcb4"
+        },
+        "S2Q3": {
+          "id": "series-2-3",
+          "group": "Série 2",
+          "repere": "1 juin",
+          "notions": [
+            "R10"
+          ],
+          "revision": "6779317510ab"
+        },
+        "S2Q4": {
+          "id": "series-2-4",
+          "group": "Série 2",
+          "repere": "1 406",
+          "notions": [
+            "R5"
+          ],
+          "revision": "ecf2d97c3d11"
+        },
+        "S2Q5": {
+          "id": "series-2-5",
+          "group": "Série 2",
+          "repere": "12°C",
+          "notions": [
+            "R11"
+          ],
+          "revision": "c000f30c5434"
+        },
+        "S2Q6": {
+          "id": "series-2-6",
+          "group": "Série 2",
+          "repere": "45 °",
+          "notions": [
+            "R11"
+          ],
+          "revision": "a2596aef1e3c"
+        },
+        "S2Q7": {
+          "id": "series-2-7",
+          "group": "Série 2",
+          "repere": "10 h",
+          "notions": [
+            "R10"
+          ],
+          "revision": "f6030a11687a"
+        },
+        "S2Q8": {
+          "id": "series-2-8",
+          "group": "Série 2",
+          "repere": "32",
+          "notions": [
+            "R3"
+          ],
+          "revision": "afae5518d9d7"
+        },
+        "S2Q9": {
+          "id": "series-2-9",
+          "group": "Série 2",
+          "repere": "4 ms",
+          "notions": [
+            "R11"
+          ],
+          "revision": "b363e0b3e6b8"
+        },
+        "S2Q10": {
+          "id": "series-2-10",
+          "group": "Série 2",
+          "repere": "2018",
+          "notions": [
+            "R12"
+          ],
+          "revision": "b6721eaf50f6"
+        },
+        "S3Q1": {
+          "id": "series-3-1",
+          "group": "Série 3",
+          "repere": "14650/3 152",
+          "notions": [
+            "R4",
+            "R5"
+          ],
+          "revision": "b2e84110803f"
+        },
+        "S3Q2": {
+          "id": "series-3-2",
+          "group": "Série 3",
+          "repere": "27/1 octobre",
+          "notions": [
+            "R3",
+            "R10"
+          ],
+          "revision": "60fb7ba935b9"
+        },
+        "S3Q3": {
+          "id": "series-3-3",
+          "group": "Série 3",
+          "repere": "18 ° C/30 °",
+          "notions": [
+            "R11"
+          ],
+          "revision": "186cdcaa692a"
+        },
+        "S3Q4": {
+          "id": "series-3-4",
+          "group": "Série 3",
+          "repere": "2 025/15%",
+          "notions": [
+            "R12",
+            "R11"
+          ],
+          "revision": "aa1f052ee9ee"
+        },
+        "S3Q5": {
+          "id": "series-3-5",
+          "group": "Série 3",
+          "repere": "29.95 $",
+          "notions": [
+            "R6"
+          ],
+          "revision": "6b87bd6eae70"
+        },
+        "S3Q6": {
+          "id": "series-3-6",
+          "group": "Série 3",
+          "repere": "7",
+          "notions": [
+            "R1"
+          ],
+          "revision": "c48504c71aac"
+        },
+        "S3Q7": {
+          "id": "series-3-7",
+          "group": "Série 3",
+          "repere": "8 m",
+          "notions": [
+            "R11"
+          ],
+          "revision": "c758e58fcbb8"
+        },
+        "S3Q8": {
+          "id": "series-3-8",
+          "group": "Série 3",
+          "repere": "18h",
+          "notions": [
+            "R10"
+          ],
+          "revision": "f3dc4f815142"
+        },
+        "S3Q9": {
+          "id": "series-3-9",
+          "group": "Série 3",
+          "repere": "41800/2 008",
+          "notions": [
+            "R4",
+            "R12"
+          ],
+          "revision": "d7a6d1ad0e0a"
+        },
+        "S3Q10": {
+          "id": "series-3-10",
+          "group": "Série 3",
+          "repere": "14 mai",
+          "notions": [
+            "R10"
+          ],
+          "revision": "c0d9c41709f0"
+        },
+        "S4Q1": {
+          "id": "series-4-1",
+          "group": "Série 4",
+          "repere": "2 023/12400/8.",
+          "notions": [
+            "R12",
+            "R4",
+            "R6"
+          ],
+          "revision": "a30fa09c4339"
+        },
+        "S4Q2": {
+          "id": "series-4-2",
+          "group": "Série 4",
+          "repere": "14/3 ms/15 °",
+          "notions": [
+            "R3",
+            "R11"
+          ],
+          "revision": "e5d41cc71895"
+        },
+        "S4Q3": {
+          "id": "series-4-3",
+          "group": "Série 4",
+          "repere": "2 305/12%/1 ju",
+          "notions": [
+            "R5",
+            "R11",
+            "R10"
+          ],
+          "revision": "03be4f79bba9"
+        },
+        "S4Q4": {
+          "id": "series-4-4",
+          "group": "Série 4",
+          "repere": "9h/22°C",
+          "notions": [
+            "R10",
+            "R11"
+          ],
+          "revision": "4b17fed672f1"
+        },
+        "S4Q5": {
+          "id": "series-4-5",
+          "group": "Série 4",
+          "repere": "8",
+          "notions": [
+            "R1"
+          ],
+          "revision": "6c6703b33d6a"
+        },
+        "S4Q6": {
+          "id": "series-4-6",
+          "group": "Série 4",
+          "repere": "32750/1 996",
+          "notions": [
+            "R4",
+            "R12"
+          ],
+          "revision": "f9c654f0aa7d"
+        },
+        "S4Q7": {
+          "id": "series-4-7",
+          "group": "Série 4",
+          "repere": "6 m",
+          "notions": [
+            "R11"
+          ],
+          "revision": "61e8026b91b1"
+        },
+        "S4Q8": {
+          "id": "series-4-8",
+          "group": "Série 4",
+          "repere": "19.25 $/12^(e)",
+          "notions": [
+            "R6",
+            "R10"
+          ],
+          "revision": "ac91d2671f3a"
+        },
+        "S4Q9": {
+          "id": "series-4-9",
+          "group": "Série 4",
+          "repere": "2021/1984",
+          "notions": [
+            "R12",
+            "R5"
+          ],
+          "revision": "067de40746f3"
+        },
+        "S4Q10": {
+          "id": "series-4-10",
+          "group": "Série 4",
+          "repere": "8%",
+          "notions": [
+            "R11"
+          ],
+          "revision": "f0ee714183f3"
+        }
+      },
+      "revision": "0a0c69ca2348"
+    },
+    "espacements": {
+      "slug": "espacements",
+      "section": "Espacements",
+      "notions": {
+        "G": "Décisions en contexte",
+        "A": "Associations et ordre",
+        "EP": "Signes dans le texte et en marge",
+        "R1": "Espace sécable",
+        "R2": "Espace insécable",
+        "R3": "Espace fine insécable",
+        "R4": "Point-virgule, interrogation et exclamation",
+        "R5": "Signes collés",
+        "R7": "Tirets d’incise",
+        "DS": "Repérer les doubles espaces"
+      },
+      "questions": {
+        "E1": {
+          "id": "rp-base-1",
+          "group": "L’essentiel, choix de réponses",
+          "repere": "Le personneld’",
+          "notions": [
+            "G"
+          ],
+          "revision": "3e92285a802d"
+        },
+        "E2": {
+          "id": "rp-base-2",
+          "group": "L’essentiel, choix de réponses",
+          "repere": "Le balcon surp",
+          "notions": [
+            "G"
+          ],
+          "revision": "88cc6c8b9164"
+        },
+        "E3": {
+          "id": "rp-base-3",
+          "group": "L’essentiel, choix de réponses",
+          "repere": "Pour l’annonce",
+          "notions": [
+            "G"
+          ],
+          "revision": "2195de9c9935"
+        },
+        "E4": {
+          "id": "rp-base-4",
+          "group": "L’essentiel, choix de réponses",
+          "repere": "Si le spectacl",
+          "notions": [
+            "G"
+          ],
+          "revision": "3b5da97ad4d1"
+        },
+        "P1": {
+          "id": "rp-advanced-1",
+          "group": "Pour aller plus loin",
+          "repere": "Sur l’affiche ",
+          "notions": [
+            "G"
+          ],
+          "revision": "c639b3fd233e"
+        },
+        "P2": {
+          "id": "rp-advanced-2",
+          "group": "Pour aller plus loin",
+          "repere": "Un cartel indi",
+          "notions": [
+            "G"
+          ],
+          "revision": "44286b87ba27"
+        },
+        "P3": {
+          "id": "rp-advanced-3",
+          "group": "Pour aller plus loin",
+          "repere": "Une affiche im",
+          "notions": [
+            "G"
+          ],
+          "revision": "52b6ce1804c9"
+        },
+        "P4": {
+          "id": "rp-advanced-4",
+          "group": "Pour aller plus loin",
+          "repere": "La dernière di",
+          "notions": [
+            "G"
+          ],
+          "revision": "adb63e22b522"
+        },
+        "P5": {
+          "id": "rp-advanced-5",
+          "group": "Pour aller plus loin",
+          "repere": "Sur la page d’",
+          "notions": [
+            "G"
+          ],
+          "revision": "f4526c3c4906"
+        },
+        "P6": {
+          "id": "rp-advanced-6",
+          "group": "Pour aller plus loin",
+          "repere": "Dans un déplia",
+          "notions": [
+            "G"
+          ],
+          "revision": "dec189988be1"
+        },
+        "A1": {
+          "id": "middle-1",
+          "group": "L’essentiel, associations",
+          "repere": "Après la répét",
+          "notions": [
+            "A"
+          ],
+          "revision": "06e8f4347485"
+        },
+        "A2": {
+          "id": "middle-2",
+          "group": "L’essentiel, associations",
+          "repere": "Dans son parco",
+          "notions": [
+            "A"
+          ],
+          "revision": "2504588641d8"
+        },
+        "A3": {
+          "id": "middle-3",
+          "group": "L’essentiel, associations",
+          "repere": "À la fin de la",
+          "notions": [
+            "A"
+          ],
+          "revision": "bba682b7b4d7"
+        },
+        "EP1": {
+          "id": "proof-1",
+          "group": "Épreuve sans indices",
+          "repere": "Samedi, la gal",
+          "notions": [
+            "EP"
+          ],
+          "revision": "4a5d293c8b5d"
+        },
+        "EP2": {
+          "id": "proof-2",
+          "group": "Épreuve sans indices",
+          "repere": "Une projection",
+          "notions": [
+            "EP"
+          ],
+          "revision": "ab19fddb6213"
+        },
+        "EP3": {
+          "id": "proof-3",
+          "group": "Épreuve sans indices",
+          "repere": "Les abonnés pr",
+          "notions": [
+            "EP"
+          ],
+          "revision": "bf2789b63e1b"
+        },
+        "EP4": {
+          "id": "proof-4",
+          "group": "Épreuve sans indices",
+          "repere": "Après la visit",
+          "notions": [
+            "EP"
+          ],
+          "revision": "8e478e62f6bd"
+        },
+        "EP5": {
+          "id": "proof-5",
+          "group": "Épreuve sans indices",
+          "repere": "Tu veux entend",
+          "notions": [
+            "EP"
+          ],
+          "revision": "e4c025ef4d21"
+        },
+        "EP6": {
+          "id": "proof-6",
+          "group": "Épreuve sans indices",
+          "repere": "Le projecteur ",
+          "notions": [
+            "EP"
+          ],
+          "revision": "0006826a5eb9"
+        },
+        "DS1": {
+          "id": "paragraph-1",
+          "group": "Paragraphes justifiés",
+          "repere": "Dans le studio",
+          "notions": [
+            "DS"
+          ],
+          "revision": "b4ba739837a6"
+        },
+        "DS2": {
+          "id": "paragraph-2",
+          "group": "Paragraphes justifiés",
+          "repere": "Une annonce au",
+          "notions": [
+            "DS"
+          ],
+          "revision": "0f1d71af7bd7"
+        },
+        "DS3": {
+          "id": "paragraph-3",
+          "group": "Paragraphes justifiés",
+          "repere": "Le départ de l",
+          "notions": [
+            "DS"
+          ],
+          "revision": "4c1c10f7bccc"
+        },
+        "DS4": {
+          "id": "paragraph-4",
+          "group": "Paragraphes justifiés",
+          "repere": "Au marché de q",
+          "notions": [
+            "DS"
+          ],
+          "revision": "6b71486d477e"
+        },
+        "S1Q1": {
+          "id": "series-1-1",
+          "group": "Série 1",
+          "repere": "granite , de s",
+          "notions": [
+            "R1"
+          ],
+          "revision": "6bd8534aff8b"
+        },
+        "S1Q2": {
+          "id": "series-1-2",
+          "group": "Série 1",
+          "repere": "analyses. Les",
+          "notions": [
+            "R1"
+          ],
+          "revision": "0a51a8a51cd4"
+        },
+        "S1Q3": {
+          "id": "series-1-3",
+          "group": "Série 1",
+          "repere": "( sauf urgence",
+          "notions": [
+            "R5"
+          ],
+          "revision": "3c6a15c77fe1"
+        },
+        "S1Q4": {
+          "id": "series-1-4",
+          "group": "Série 1",
+          "repere": "relieur,éditeu",
+          "notions": [
+            "R1"
+          ],
+          "revision": "c38a3e93ac9a"
+        },
+        "S1Q5": {
+          "id": "series-1-5",
+          "group": "Série 1",
+          "repere": "sec.On peut",
+          "notions": [
+            "R1"
+          ],
+          "revision": "b5183d04c316"
+        },
+        "S1Q6": {
+          "id": "series-1-6",
+          "group": "Série 1",
+          "repere": "l’ entrée",
+          "notions": [
+            "R5"
+          ],
+          "revision": "a9d3cd818942"
+        },
+        "S1Q7": {
+          "id": "series-1-7",
+          "group": "Série 1",
+          "repere": "4, 5 cm",
+          "notions": [
+            "R5"
+          ],
+          "revision": "57043a0232d4"
+        },
+        "S1Q8": {
+          "id": "series-1-8",
+          "group": "Série 1",
+          "repere": "(dossier vert)",
+          "notions": [
+            "R5"
+          ],
+          "revision": "8054b05cd1b5"
+        },
+        "S1Q9": {
+          "id": "series-1-9",
+          "group": "Série 1",
+          "repere": "l’itinéraire",
+          "notions": [
+            "R5"
+          ],
+          "revision": "56299abc6fed"
+        },
+        "S1Q10": {
+          "id": "series-1-10",
+          "group": "Série 1",
+          "repere": "l’artiste avan",
+          "notions": [
+            "R5"
+          ],
+          "revision": "e10c34692749"
+        },
+        "S2Q1": {
+          "id": "series-2-1",
+          "group": "Série 2",
+          "repere": "24 kg",
+          "notions": [
+            "R2"
+          ],
+          "revision": "423bde2737a2"
+        },
+        "S2Q2": {
+          "id": "series-2-2",
+          "group": "Série 2",
+          "repere": "12cm",
+          "notions": [
+            "R2"
+          ],
+          "revision": "37315e8b8031"
+        },
+        "S2Q3": {
+          "id": "series-2-3",
+          "group": "Série 2",
+          "repere": "M.Harel",
+          "notions": [
+            "R2"
+          ],
+          "revision": "4f237a4673fd"
+        },
+        "S2Q4": {
+          "id": "series-2-4",
+          "group": "Série 2",
+          "repere": "ceci: inscris",
+          "notions": [
+            "R2"
+          ],
+          "revision": "344e8d3f7628"
+        },
+        "S2Q5": {
+          "id": "series-2-5",
+          "group": "Série 2",
+          "repere": "8,75$",
+          "notions": [
+            "R3"
+          ],
+          "revision": "e3fc3e74d7fe"
+        },
+        "S2Q6": {
+          "id": "series-2-6",
+          "group": "Série 2",
+          "repere": "2-m/source de ",
+          "notions": [
+            "R2",
+            "R1"
+          ],
+          "revision": "28cc66bd86bd"
+        },
+        "S2Q7": {
+          "id": "series-2-7",
+          "group": "Série 2",
+          "repere": "ceci:",
+          "notions": [
+            "R2"
+          ],
+          "revision": "8f9f96ade459"
+        },
+        "S2Q8": {
+          "id": "series-2-8",
+          "group": "Série 2",
+          "repere": "08 : 30",
+          "notions": [
+            "R5"
+          ],
+          "revision": "912300e51b49"
+        },
+        "S2Q9": {
+          "id": "series-2-9",
+          "group": "Série 2",
+          "repere": "5 kg",
+          "notions": [
+            "R2"
+          ],
+          "revision": "0f121a4a1a19"
+        },
+        "S2Q10": {
+          "id": "series-2-10",
+          "group": "Série 2",
+          "repere": "https://exempl",
+          "notions": [
+            "R5"
+          ],
+          "revision": "74d0ba8e10dc"
+        },
+        "S3Q1": {
+          "id": "series-3-1",
+          "group": "Série 3",
+          "repere": "ouverte!",
+          "notions": [
+            "R4"
+          ],
+          "revision": "5bdc34894c5f"
+        },
+        "S3Q2": {
+          "id": "series-3-2",
+          "group": "Série 3",
+          "repere": "inscription ?",
+          "notions": [
+            "R4"
+          ],
+          "revision": "2b257990b4dd"
+        },
+        "S3Q3": {
+          "id": "series-3-3",
+          "group": "Série 3",
+          "repere": "prêt;",
+          "notions": [
+            "R4"
+          ],
+          "revision": "3fc860a6fc27"
+        },
+        "S3Q4": {
+          "id": "series-3-4",
+          "group": "Série 3",
+          "repere": "réglé ;",
+          "notions": [
+            "R4"
+          ],
+          "revision": "9e9f5f4e1b7f"
+        },
+        "S3Q5": {
+          "id": "series-3-5",
+          "group": "Série 3",
+          "repere": "Départ: galeri",
+          "notions": [
+            "R2"
+          ],
+          "revision": "80b28b8dd875"
+        },
+        "S3Q6": {
+          "id": "series-3-6",
+          "group": "Série 3",
+          "repere": "23$/15%",
+          "notions": [
+            "R3"
+          ],
+          "revision": "e13e27ac1d1b"
+        },
+        "S3Q7": {
+          "id": "series-3-7",
+          "group": "Série 3",
+          "repere": "ceci:/«Essai r",
+          "notions": [
+            "R2"
+          ],
+          "revision": "eee44a3038b9"
+        },
+        "S3Q8": {
+          "id": "series-3-8",
+          "group": "Série 3",
+          "repere": "vestiaire?",
+          "notions": [
+            "R4"
+          ],
+          "revision": "bc6e840b0c35"
+        },
+        "S3Q9": {
+          "id": "series-3-9",
+          "group": "Série 3",
+          "repere": "hall!",
+          "notions": [
+            "R4"
+          ],
+          "revision": "3021e8dac08c"
+        },
+        "S3Q10": {
+          "id": "series-3-10",
+          "group": "Série 3",
+          "repere": "17:42",
+          "notions": [
+            "R5"
+          ],
+          "revision": "1259806a7d10"
+        },
+        "S4Q1": {
+          "id": "series-4-1",
+          "group": "Série 4",
+          "repere": "observation. L",
+          "notions": [
+            "R1",
+            "R5"
+          ],
+          "revision": "960e2a38a224"
+        },
+        "S4Q2": {
+          "id": "series-4-2",
+          "group": "Série 4",
+          "repere": "ceci:/«Place l",
+          "notions": [
+            "R2",
+            "R5"
+          ],
+          "revision": "711ac33a4ea3"
+        },
+        "S4Q3": {
+          "id": "series-4-3",
+          "group": "Série 4",
+          "repere": "vestiaire?/6m/",
+          "notions": [
+            "R4",
+            "R2",
+            "R1"
+          ],
+          "revision": "9f8822de45eb"
+        },
+        "S4Q4": {
+          "id": "series-4-4",
+          "group": "Série 4",
+          "repere": "principal— enc",
+          "notions": [
+            "R7",
+            "R5"
+          ],
+          "revision": "0e68c46b76b5"
+        },
+        "S4Q5": {
+          "id": "series-4-5",
+          "group": "Série 4",
+          "repere": "M.Dumas/4$",
+          "notions": [
+            "R2",
+            "R3"
+          ],
+          "revision": "91a39cf27964"
+        },
+        "S4Q6": {
+          "id": "series-4-6",
+          "group": "Série 4",
+          "repere": "(dont un en ve",
+          "notions": [
+            "R5"
+          ],
+          "revision": "de9aba59fdbc"
+        },
+        "S4Q7": {
+          "id": "series-4-7",
+          "group": "Série 4",
+          "repere": "«Bienvenue!»/s",
+          "notions": [
+            "R2",
+            "R5"
+          ],
+          "revision": "146abade4c0e"
+        },
+        "S4Q8": {
+          "id": "series-4-8",
+          "group": "Série 4",
+          "repere": "https ://exemp",
+          "notions": [
+            "R5"
+          ],
+          "revision": "d5ac292db501"
+        },
+        "S4Q9": {
+          "id": "series-4-9",
+          "group": "Série 4",
+          "repere": "4 kg",
+          "notions": [
+            "R2"
+          ],
+          "revision": "f9fe3e0cdcad"
+        },
+        "S4Q10": {
+          "id": "series-4-10",
+          "group": "Série 4",
+          "repere": "grande salle?",
+          "notions": [
+            "R4"
+          ],
+          "revision": "64f0cdfb0c48"
+        }
+      },
+      "revision": "027b07e818c0"
+    },
+    "coupures": {
+      "slug": "coupures",
+      "section": "Coupures",
+      "notions": {
+        "G": "Décisions en contexte",
+        "A": "Associations et ordre",
+        "EP": "La ligne du dessus est pleine. Fais descendre le",
+        "R1": "Séparation fautive",
+        "R2": "Césure d’un mot en fin de ligne",
+        "R3": "Mots courts et noms propres",
+        "R4": "Éléments qui doivent rester ensemble",
+        "R5": "Réglages de composition"
+      },
+      "questions": {
+        "E1": {
+          "id": "rp-base-1",
+          "group": "L’essentiel, choix de réponses",
+          "repere": "Quel cas est u",
+          "notions": [
+            "G"
+          ],
+          "revision": "49b2489ff944"
+        },
+        "E2": {
+          "id": "rp-base-2",
+          "group": "L’essentiel, choix de réponses",
+          "repere": "Quel groupe do",
+          "notions": [
+            "G"
+          ],
+          "revision": "d6b937c69f9a"
+        },
+        "E3": {
+          "id": "rp-base-3",
+          "group": "L’essentiel, choix de réponses",
+          "repere": "L’épreuve cont",
+          "notions": [
+            "G"
+          ],
+          "revision": "659bd765f2c4"
+        },
+        "E4": {
+          "id": "rp-base-4",
+          "group": "L’essentiel, choix de réponses",
+          "repere": "Quel mot peut ",
+          "notions": [
+            "G"
+          ],
+          "revision": "484fa10eb278"
+        },
+        "P1": {
+          "id": "rp-advanced-1",
+          "group": "Pour aller plus loin",
+          "repere": "Un mot ne doit",
+          "notions": [
+            "G"
+          ],
+          "revision": "844db90cf958"
+        },
+        "P2": {
+          "id": "rp-advanced-2",
+          "group": "Pour aller plus loin",
+          "repere": "On demande de ",
+          "notions": [
+            "G"
+          ],
+          "revision": "a8b7b14d3b73"
+        },
+        "A1": {
+          "id": "middle-1",
+          "group": "L’essentiel, associations",
+          "repere": "com- / positio",
+          "notions": [
+            "A"
+          ],
+          "revision": "f50bd5d0f750"
+        },
+        "A2": {
+          "id": "middle-2",
+          "group": "L’essentiel, associations",
+          "repere": "12 / h 15",
+          "notions": [
+            "A"
+          ],
+          "revision": "bd4bcdb09a68"
+        },
+        "A3": {
+          "id": "middle-3",
+          "group": "L’essentiel, associations",
+          "repere": "Prépare / la m",
+          "notions": [
+            "A"
+          ],
+          "revision": "4cf30b76bac2"
+        },
+        "EP1": {
+          "id": "proof-1",
+          "group": "Épreuve sans indices",
+          "repere": "Le parcours du",
+          "notions": [
+            "EP"
+          ],
+          "revision": "c6966633e244"
+        },
+        "EP2": {
+          "id": "proof-2",
+          "group": "Épreuve sans indices",
+          "repere": "km et longe le",
+          "notions": [
+            "EP"
+          ],
+          "revision": "be416cdb18dd"
+        },
+        "EP3": {
+          "id": "proof-3",
+          "group": "Épreuve sans indices",
+          "repere": "Pour repérer l",
+          "notions": [
+            "EP"
+          ],
+          "revision": "1455509c0928"
+        },
+        "EP4": {
+          "id": "proof-4",
+          "group": "Épreuve sans indices",
+          "repere": "18, où figure ",
+          "notions": [
+            "EP"
+          ],
+          "revision": "ac29fade9fab"
+        },
+        "EP5": {
+          "id": "proof-5",
+          "group": "Épreuve sans indices",
+          "repere": "Le bali sage e",
+          "notions": [
+            "EP"
+          ],
+          "revision": "a48d324d2a47"
+        },
+        "EP6": {
+          "id": "proof-6",
+          "group": "Épreuve sans indices",
+          "repere": "voles réponden",
+          "notions": [
+            "EP"
+          ],
+          "revision": "6192a008ac2c"
+        },
+        "S1Q1": {
+          "id": "series-1-1",
+          "group": "Série 1",
+          "repere": "porte feuille",
+          "notions": [
+            "R1"
+          ],
+          "revision": "45b937c6411c"
+        },
+        "S1Q2": {
+          "id": "series-1-2",
+          "group": "Série 1",
+          "repere": "pl- / an",
+          "notions": [
+            "R3"
+          ],
+          "revision": "2d60172d9f0b"
+        },
+        "S1Q3": {
+          "id": "series-1-3",
+          "group": "Série 1",
+          "repere": "t- / ypographi",
+          "notions": [
+            "R2"
+          ],
+          "revision": "082ec00d69d8"
+        },
+        "S1Q4": {
+          "id": "series-1-4",
+          "group": "Série 1",
+          "repere": "porte manteau",
+          "notions": [
+            "R1"
+          ],
+          "revision": "f44223ad6a2d"
+        },
+        "S1Q5": {
+          "id": "series-1-5",
+          "group": "Série 1",
+          "repere": "tire-- / bouch",
+          "notions": [
+            "R2"
+          ],
+          "revision": "dd33fb9c9a3d"
+        },
+        "S1Q6": {
+          "id": "series-1-6",
+          "group": "Série 1",
+          "repere": "- / atelier",
+          "notions": [
+            "R2"
+          ],
+          "revision": "9b17869ecf77"
+        },
+        "S1Q7": {
+          "id": "series-1-7",
+          "group": "Série 1",
+          "repere": "P- / ME",
+          "notions": [
+            "R3"
+          ],
+          "revision": "454c4068c8cd"
+        },
+        "S1Q8": {
+          "id": "series-1-8",
+          "group": "Série 1",
+          "repere": "l- / ot",
+          "notions": [
+            "R3"
+          ],
+          "revision": "25a1dbca3966"
+        },
+        "S1Q9": {
+          "id": "series-1-9",
+          "group": "Série 1",
+          "repere": "trip- / tyque",
+          "notions": [
+            "R2"
+          ],
+          "revision": "36b6f9479f97"
+        },
+        "S1Q10": {
+          "id": "series-1-10",
+          "group": "Série 1",
+          "repere": "tour",
+          "notions": [
+            "R3"
+          ],
+          "revision": "c0f6e0f3ac19"
+        },
+        "S2Q1": {
+          "id": "series-2-1",
+          "group": "Série 2",
+          "repere": "24 / kg",
+          "notions": [
+            "R4"
+          ],
+          "revision": "df73d1f82dbf"
+        },
+        "S2Q2": {
+          "id": "series-2-2",
+          "group": "Série 2",
+          "repere": "p. / 18",
+          "notions": [
+            "R4"
+          ],
+          "revision": "f48dbd478fe5"
+        },
+        "S2Q3": {
+          "id": "series-2-3",
+          "group": "Série 2",
+          "repere": "8 / °C",
+          "notions": [
+            "R4"
+          ],
+          "revision": "ea81f364ddcc"
+        },
+        "S2Q4": {
+          "id": "series-2-4",
+          "group": "Série 2",
+          "repere": "14 h / 30",
+          "notions": [
+            "R4"
+          ],
+          "revision": "01c690c2e9e9"
+        },
+        "S2Q5": {
+          "id": "series-2-5",
+          "group": "Série 2",
+          "repere": "12 / 500",
+          "notions": [
+            "R4"
+          ],
+          "revision": "1d741c99221a"
+        },
+        "S2Q6": {
+          "id": "series-2-6",
+          "group": "Série 2",
+          "repere": "19 / °C/3 / m",
+          "notions": [
+            "R4"
+          ],
+          "revision": "81f8b37ad3b2"
+        },
+        "S2Q7": {
+          "id": "series-2-7",
+          "group": "Série 2",
+          "repere": "fig. / 7",
+          "notions": [
+            "R4"
+          ],
+          "revision": "56de46eae15f"
+        },
+        "S2Q8": {
+          "id": "series-2-8",
+          "group": "Série 2",
+          "repere": "J. / Tremblay",
+          "notions": [
+            "R4"
+          ],
+          "revision": "07b653d517b8"
+        },
+        "S2Q9": {
+          "id": "series-2-9",
+          "group": "Série 2",
+          "repere": "9 h 15",
+          "notions": [
+            "R4"
+          ],
+          "revision": "3823d680e5b1"
+        },
+        "S2Q10": {
+          "id": "series-2-10",
+          "group": "Série 2",
+          "repere": "n^(o) 3",
+          "notions": [
+            "R4"
+          ],
+          "revision": "3b84446ec4d4"
+        },
+        "S3Q1": {
+          "id": "series-3-1",
+          "group": "Série 3",
+          "repere": "Le dépôt est à",
+          "notions": [
+            "EP"
+          ],
+          "revision": "0dc834007dbb"
+        },
+        "S3Q2": {
+          "id": "series-3-2",
+          "group": "Série 3",
+          "repere": "La projection ",
+          "notions": [
+            "EP"
+          ],
+          "revision": "2b7fcb9af9d0"
+        },
+        "S3Q3": {
+          "id": "series-3-3",
+          "group": "Série 3",
+          "repere": "Mme / Bélanger",
+          "notions": [
+            "R4"
+          ],
+          "revision": "062681aa28fd"
+        },
+        "S3Q4": {
+          "id": "series-3-4",
+          "group": "Série 3",
+          "repere": "a- / tmosphère",
+          "notions": [
+            "R2"
+          ],
+          "revision": "9253fd39fed2"
+        },
+        "S3Q5": {
+          "id": "series-3-5",
+          "group": "Série 3",
+          "repere": "som maire/m- /",
+          "notions": [
+            "R1",
+            "R3"
+          ],
+          "revision": "29146651d233"
+        },
+        "S3Q6": {
+          "id": "series-3-6",
+          "group": "Série 3",
+          "repere": "Consulte la p.",
+          "notions": [
+            "EP"
+          ],
+          "revision": "c241990a7e0b"
+        },
+        "S3Q7": {
+          "id": "series-3-7",
+          "group": "Série 3",
+          "repere": "78, / 45 $/ta ",
+          "notions": [
+            "R4",
+            "R1"
+          ],
+          "revision": "b7704c4b8d75"
+        },
+        "S3Q8": {
+          "id": "series-3-8",
+          "group": "Série 3",
+          "repere": "A. / Morin",
+          "notions": [
+            "R4"
+          ],
+          "revision": "d7824a2f8e1d"
+        },
+        "S3Q9": {
+          "id": "series-3-9",
+          "group": "Série 3",
+          "repere": "La couturière ",
+          "notions": [
+            "R4"
+          ],
+          "revision": "ae5b4f65dd3d"
+        },
+        "S3Q10": {
+          "id": "series-3-10",
+          "group": "Série 3",
+          "repere": "trait d’union ",
+          "notions": [
+            "R5"
+          ],
+          "revision": "3c10ec82bfac"
+        },
+        "S4Q1": {
+          "id": "series-4-1",
+          "group": "Série 4",
+          "repere": "b- / ibliothèq",
+          "notions": [
+            "R2",
+            "R4"
+          ],
+          "revision": "1aac391160e9"
+        },
+        "S4Q2": {
+          "id": "series-4-2",
+          "group": "Série 4",
+          "repere": "Mme / Rousseau",
+          "notions": [
+            "R4"
+          ],
+          "revision": "fb23abb926dd"
+        },
+        "S4Q3": {
+          "id": "series-4-3",
+          "group": "Série 4",
+          "repere": "- / animation/",
+          "notions": [
+            "R2",
+            "R4",
+            "R3"
+          ],
+          "revision": "88c96642b0ad"
+        },
+        "S4Q4": {
+          "id": "series-4-4",
+          "group": "Série 4",
+          "repere": "125, / 75 $/p.",
+          "notions": [
+            "R4"
+          ],
+          "revision": "e3215710af87"
+        },
+        "S4Q5": {
+          "id": "series-4-5",
+          "group": "Série 4",
+          "repere": "passe-- / part",
+          "notions": [
+            "R2",
+            "R3"
+          ],
+          "revision": "28c5e6126b49"
+        },
+        "S4Q6": {
+          "id": "series-4-6",
+          "group": "Série 4",
+          "repere": "D. / Lavoie/7 ",
+          "notions": [
+            "R4"
+          ],
+          "revision": "6c79dc257296"
+        },
+        "S4Q7": {
+          "id": "series-4-7",
+          "group": "Série 4",
+          "repere": "compara ison/s",
+          "notions": [
+            "R1",
+            "R3"
+          ],
+          "revision": "235327e9c035"
+        },
+        "S4Q8": {
+          "id": "series-4-8",
+          "group": "Série 4",
+          "repere": "25 / m/11 / h",
+          "notions": [
+            "R4"
+          ],
+          "revision": "5fcb57e66738"
+        },
+        "S4Q9": {
+          "id": "series-4-9",
+          "group": "Série 4",
+          "repere": "p. 42",
+          "notions": [
+            "R4"
+          ],
+          "revision": "1aad268f2f8a"
+        },
+        "S4Q10": {
+          "id": "series-4-10",
+          "group": "Série 4",
+          "repere": "31 200",
+          "notions": [
+            "R4"
+          ],
+          "revision": "9a1f3ad6b910"
+        }
+      },
+      "revision": "01a451809bee"
+    },
+    "italiques": {
+      "slug": "italiques",
+      "section": "Italiques",
+      "notions": {
+        "G": "Décisions en contexte",
+        "EP": "Signes dans le texte et en marge",
+        "R1": "Le titre est en italique. Un signe qui termine l",
+        "R2": "Si tu nommes un chapitre ou un article avec l’œu",
+        "R3": "Un mot devenu courant en français, comme pizza o",
+        "R4": "La marque et le modèle peuvent désigner plusieur",
+        "R5": "Si le mot parle d’une chose et non de sa propre ",
+        "R6": "Le symbole d’une unité reste en caractères droit",
+        "R7": "La réplique reste en caractères droits : ce sont",
+        "R8": "Si les consignes demandent de faire ressortir un"
+      },
+      "questions": {
+        "E1": {
+          "id": "ital-simple-1",
+          "group": "Choisir italique ou romain",
+          "repere": "Titre d’un liv",
+          "notions": [
+            "G"
+          ],
+          "revision": "26821a1d6cfb"
+        },
+        "E2": {
+          "id": "ital-simple-2",
+          "group": "Choisir italique ou romain",
+          "repere": "Marque d’un ca",
+          "notions": [
+            "G"
+          ],
+          "revision": "a3a8c5828eb4"
+        },
+        "E3": {
+          "id": "ital-simple-3",
+          "group": "Choisir italique ou romain",
+          "repere": "Nom d’un voili",
+          "notions": [
+            "G"
+          ],
+          "revision": "75c9f758a644"
+        },
+        "E4": {
+          "id": "ital-simple-4",
+          "group": "Choisir italique ou romain",
+          "repere": "Note de musiqu",
+          "notions": [
+            "G"
+          ],
+          "revision": "b944f4ce740b"
+        },
+        "E5": {
+          "id": "ital-simple-5",
+          "group": "Choisir italique ou romain",
+          "repere": "Unité de mesur",
+          "notions": [
+            "G"
+          ],
+          "revision": "5b3b95c9b3c3"
+        },
+        "D1": {
+          "id": "ital-duo-1",
+          "group": "Le mot et son contexte",
+          "repere": "J’ai mangé un ",
+          "notions": [
+            "G"
+          ],
+          "revision": "46cdb16e6711"
+        },
+        "D2": {
+          "id": "ital-duo-2",
+          "group": "Le mot et son contexte",
+          "repere": "Le mot sandwic",
+          "notions": [
+            "G"
+          ],
+          "revision": "e024dd7bf334"
+        },
+        "D3": {
+          "id": "ital-duo-3",
+          "group": "Le mot et son contexte",
+          "repere": "Je coupe du pa",
+          "notions": [
+            "G"
+          ],
+          "revision": "e3da25f835c8"
+        },
+        "D4": {
+          "id": "ital-duo-4",
+          "group": "Le mot et son contexte",
+          "repere": "Le mot papier ",
+          "notions": [
+            "G"
+          ],
+          "revision": "54873705826d"
+        },
+        "D5": {
+          "id": "ital-duo-5",
+          "group": "Le mot et son contexte",
+          "repere": "Si tu veux, on",
+          "notions": [
+            "G"
+          ],
+          "revision": "bfe350874311"
+        },
+        "D6": {
+          "id": "ital-duo-6",
+          "group": "Le mot et son contexte",
+          "repere": "Elle joue un s",
+          "notions": [
+            "G"
+          ],
+          "revision": "972009f2ad91"
+        },
+        "M1": {
+          "id": "ital-mini-1",
+          "group": "Choisir les mots",
+          "repere": "J’ai lu La rou",
+          "notions": [
+            "G"
+          ],
+          "revision": "b55d76b00128"
+        },
+        "M2": {
+          "id": "ital-mini-2",
+          "group": "Choisir les mots",
+          "repere": "Le voilier se ",
+          "notions": [
+            "G"
+          ],
+          "revision": "d9e33f3b9e99"
+        },
+        "M3": {
+          "id": "ital-mini-3",
+          "group": "Choisir les mots",
+          "repere": "Elle chante un",
+          "notions": [
+            "G"
+          ],
+          "revision": "efcfd96aa21f"
+        },
+        "M4": {
+          "id": "ital-mini-4",
+          "group": "Choisir les mots",
+          "repere": "Le camion est ",
+          "notions": [
+            "G"
+          ],
+          "revision": "4fc29e634405"
+        },
+        "M5": {
+          "id": "ital-mini-5",
+          "group": "Choisir les mots",
+          "repere": "Le film Les ma",
+          "notions": [
+            "G"
+          ],
+          "revision": "e8c18cd95132"
+        },
+        "M6": {
+          "id": "ital-mini-6",
+          "group": "Choisir les mots",
+          "repere": "La boîte pèse ",
+          "notions": [
+            "G"
+          ],
+          "revision": "e01dd551eb61"
+        },
+        "P1": {
+          "id": "ital-advanced-1",
+          "group": "Pour aller plus loin",
+          "repere": "Dans le roman ",
+          "notions": [
+            "G"
+          ],
+          "revision": "4684846e9528"
+        },
+        "P2": {
+          "id": "ital-advanced-2",
+          "group": "Pour aller plus loin",
+          "repere": "Le récit parle",
+          "notions": [
+            "G"
+          ],
+          "revision": "a4f554ee0da4"
+        },
+        "P3": {
+          "id": "ital-advanced-3",
+          "group": "Pour aller plus loin",
+          "repere": "Le mot papier ",
+          "notions": [
+            "G"
+          ],
+          "revision": "8ea41b1e3041"
+        },
+        "EP1": {
+          "id": "ital-steps-1",
+          "group": "Épreuve sans indices",
+          "repere": "Je lis La mais",
+          "notions": [
+            "EP"
+          ],
+          "revision": "e24b5a73b517"
+        },
+        "EP2": {
+          "id": "ital-steps-2",
+          "group": "Épreuve sans indices",
+          "repere": "Le bateau est ",
+          "notions": [
+            "EP"
+          ],
+          "revision": "9abce9553296"
+        },
+        "EP3": {
+          "id": "ital-steps-3",
+          "group": "Épreuve sans indices",
+          "repere": "J’apporte du p",
+          "notions": [
+            "EP"
+          ],
+          "revision": "5c4b779fceed"
+        },
+        "EP4": {
+          "id": "ital-steps-4",
+          "group": "Épreuve sans indices",
+          "repere": "Le mot encre a",
+          "notions": [
+            "EP"
+          ],
+          "revision": "b9042026d78c"
+        },
+        "S1Q1": {
+          "id": "series-1-1",
+          "group": "Série 1",
+          "repere": "Matilda",
+          "notions": [
+            "R1"
+          ],
+          "revision": "95576f3c953a"
+        },
+        "S1Q2": {
+          "id": "series-1-2",
+          "group": "Série 1",
+          "repere": "L’Avare",
+          "notions": [
+            "R1"
+          ],
+          "revision": "3de698f6e3e3"
+        },
+        "S1Q3": {
+          "id": "series-1-3",
+          "group": "Série 1",
+          "repere": "vitrail",
+          "notions": [
+            "R5"
+          ],
+          "revision": "e416d11e9cee"
+        },
+        "S1Q4": {
+          "id": "series-1-4",
+          "group": "Série 1",
+          "repere": "pizza",
+          "notions": [
+            "R3"
+          ],
+          "revision": "6fb2e42e9d76"
+        },
+        "S1Q5": {
+          "id": "series-1-5",
+          "group": "Série 1",
+          "repere": "La dernière vi",
+          "notions": [
+            "R8"
+          ],
+          "revision": "1f23298c816f"
+        },
+        "S1Q6": {
+          "id": "series-1-6",
+          "group": "Série 1",
+          "repere": "La Guerre des ",
+          "notions": [
+            "R1"
+          ],
+          "revision": "ff0a69d25c82"
+        },
+        "S1Q7": {
+          "id": "series-1-7",
+          "group": "Série 1",
+          "repere": "g",
+          "notions": [
+            "R5"
+          ],
+          "revision": "0034b1ef297d"
+        },
+        "S1Q8": {
+          "id": "series-1-8",
+          "group": "Série 1",
+          "repere": "roman/Le Petit",
+          "notions": [
+            "R5",
+            "R1"
+          ],
+          "revision": "7577e7206855"
+        },
+        "S1Q9": {
+          "id": "series-1-9",
+          "group": "Série 1",
+          "repere": "yacht",
+          "notions": [
+            "R3"
+          ],
+          "revision": "51295e0aebe4"
+        },
+        "S1Q10": {
+          "id": "series-1-10",
+          "group": "Série 1",
+          "repere": "Ratatouille",
+          "notions": [
+            "R1"
+          ],
+          "revision": "5cf176a73f28"
+        },
+        "S2Q1": {
+          "id": "series-2-1",
+          "group": "Série 2",
+          "repere": "l",
+          "notions": [
+            "R6"
+          ],
+          "revision": "84e45aa5cb94"
+        },
+        "S2Q2": {
+          "id": "series-2-2",
+          "group": "Série 2",
+          "repere": "kg",
+          "notions": [
+            "R6"
+          ],
+          "revision": "994c14742ec3"
+        },
+        "S2Q3": {
+          "id": "series-2-3",
+          "group": "Série 2",
+          "repere": "(Elle recule d",
+          "notions": [
+            "R7"
+          ],
+          "revision": "7e82040ed9f0"
+        },
+        "S2Q4": {
+          "id": "series-2-4",
+          "group": "Série 2",
+          "repere": "fa/dièse",
+          "notions": [
+            "R6"
+          ],
+          "revision": "9f9f70762009"
+        },
+        "S2Q5": {
+          "id": "series-2-5",
+          "group": "Série 2",
+          "repere": "negative split",
+          "notions": [
+            "R3"
+          ],
+          "revision": "d92e50e43223"
+        },
+        "S2Q6": {
+          "id": "series-2-6",
+          "group": "Série 2",
+          "repere": "Étoile du Nord",
+          "notions": [
+            "R4"
+          ],
+          "revision": "03851abb0aa0"
+        },
+        "S2Q7": {
+          "id": "series-2-7",
+          "group": "Série 2",
+          "repere": "Ford Transit",
+          "notions": [
+            "R4"
+          ],
+          "revision": "93dacf8dc7af"
+        },
+        "S2Q8": {
+          "id": "series-2-8",
+          "group": "Série 2",
+          "repere": "Québec Science",
+          "notions": [
+            "R1"
+          ],
+          "revision": "864bd30142e3"
+        },
+        "S2Q9": {
+          "id": "series-2-9",
+          "group": "Série 2",
+          "repere": "marche",
+          "notions": [
+            "R5"
+          ],
+          "revision": "9d4a3b076d6a"
+        },
+        "S2Q10": {
+          "id": "series-2-10",
+          "group": "Série 2",
+          "repere": "ré",
+          "notions": [
+            "R6"
+          ],
+          "revision": "1f73beb3fbec"
+        },
+        "S3Q1": {
+          "id": "series-3-1",
+          "group": "Série 3",
+          "repere": "étagère/étagèr",
+          "notions": [
+            "R5"
+          ],
+          "revision": "2b19b7e919f1"
+        },
+        "S3Q2": {
+          "id": "series-3-2",
+          "group": "Série 3",
+          "repere": "Les Débrouilla",
+          "notions": [
+            "R1",
+            "R2"
+          ],
+          "revision": "05d16fbc7f5f"
+        },
+        "S3Q3": {
+          "id": "series-3-3",
+          "group": "Série 3",
+          "repere": "(Il baisse la ",
+          "notions": [
+            "R7"
+          ],
+          "revision": "2fa30e80cacb"
+        },
+        "S3Q4": {
+          "id": "series-3-4",
+          "group": "Série 3",
+          "repere": "si/bémol",
+          "notions": [
+            "R6"
+          ],
+          "revision": "8bc45b2a3532"
+        },
+        "S3Q5": {
+          "id": "series-3-5",
+          "group": "Série 3",
+          "repere": "d/m",
+          "notions": [
+            "R6"
+          ],
+          "revision": "49b2b393c99f"
+        },
+        "S3Q6": {
+          "id": "series-3-6",
+          "group": "Série 3",
+          "repere": "L’Aurore",
+          "notions": [
+            "R4"
+          ],
+          "revision": "693363906d33"
+        },
+        "S3Q7": {
+          "id": "series-3-7",
+          "group": "Série 3",
+          "repere": "Les portes ouv",
+          "notions": [
+            "R8"
+          ],
+          "revision": "f84db5fd483a"
+        },
+        "S3Q8": {
+          "id": "series-3-8",
+          "group": "Série 3",
+          "repere": "version approu",
+          "notions": [
+            "R8"
+          ],
+          "revision": "c5cf4c449f0c"
+        },
+        "S3Q9": {
+          "id": "series-3-9",
+          "group": "Série 3",
+          "repere": "Les Misérables",
+          "notions": [
+            "R1"
+          ],
+          "revision": "85d48f066521"
+        },
+        "S3Q10": {
+          "id": "series-3-10",
+          "group": "Série 3",
+          "repere": "méchoui",
+          "notions": [
+            "R3"
+          ],
+          "revision": "ac162eea1897"
+        },
+        "S4Q1": {
+          "id": "series-4-1",
+          "group": "Série 4",
+          "repere": "Roméo et Julie",
+          "notions": [
+            "R1",
+            "R7"
+          ],
+          "revision": "21c22f8baa13"
+        },
+        "S4Q2": {
+          "id": "series-4-2",
+          "group": "Série 4",
+          "repere": "Le Vent du lar",
+          "notions": [
+            "R4",
+            "R1"
+          ],
+          "revision": "e9370b3a0e1f"
+        },
+        "S4Q3": {
+          "id": "series-4-3",
+          "group": "Série 4",
+          "repere": "do/dièse/luthi",
+          "notions": [
+            "R6",
+            "R5"
+          ],
+          "revision": "77ce23bb1c7e"
+        },
+        "S4Q4": {
+          "id": "series-4-4",
+          "group": "Série 4",
+          "repere": "t/s/mesure pro",
+          "notions": [
+            "R6",
+            "R8"
+          ],
+          "revision": "7d1e6de5a62f"
+        },
+        "S4Q5": {
+          "id": "series-4-5",
+          "group": "Série 4",
+          "repere": "« Le quai dése",
+          "notions": [
+            "R2",
+            "R1",
+            "R8"
+          ],
+          "revision": "664af877628b"
+        },
+        "S4Q6": {
+          "id": "series-4-6",
+          "group": "Série 4",
+          "repere": "cold open/pizz",
+          "notions": [
+            "R3"
+          ],
+          "revision": "7842d32b0dfb"
+        },
+        "S4Q7": {
+          "id": "series-4-7",
+          "group": "Série 4",
+          "repere": "Les Choristes",
+          "notions": [
+            "R1"
+          ],
+          "revision": "9f0e1ffd714a"
+        },
+        "S4Q8": {
+          "id": "series-4-8",
+          "group": "Série 4",
+          "repere": "sol/sol",
+          "notions": [
+            "R5",
+            "R6"
+          ],
+          "revision": "f0b8cedf352a"
+        },
+        "S4Q9": {
+          "id": "series-4-9",
+          "group": "Série 4",
+          "repere": "L’entrée est g",
+          "notions": [
+            "R8",
+            "R1"
+          ],
+          "revision": "89ee06bfd20c"
+        },
+        "S4Q10": {
+          "id": "series-4-10",
+          "group": "Série 4",
+          "repere": "(Il consulte l",
+          "notions": [
+            "R7"
+          ],
+          "revision": "f93b70b19e7d"
+        }
+      },
+      "revision": "f5549e2dbd88"
+    },
+    "adressage": {
+      "slug": "adressage",
+      "section": "Adressage",
+      "notions": {
+        "G": "Décisions en contexte",
+        "A": "Associations et ordre",
+        "EP": "Signes dans le texte et en marge",
+        "R1": "Le numéro d’immeuble",
+        "R2": "Le générique et le nom de la voie",
+        "R3": "Le point cardinal",
+        "R4": "L’appartement ou le bureau",
+        "R5": "Municipalité, province et code postal",
+        "R6": "Un bloc postal complet"
+      },
+      "questions": {
+        "E1": {
+          "id": "rp-base-1",
+          "group": "L’essentiel, choix de réponses",
+          "repere": "Dans un texte ",
+          "notions": [
+            "G"
+          ],
+          "revision": "05aaf78ed16b"
+        },
+        "E2": {
+          "id": "rp-base-2",
+          "group": "L’essentiel, choix de réponses",
+          "repere": "Quelle forme d",
+          "notions": [
+            "G"
+          ],
+          "revision": "1b582b3bcdac"
+        },
+        "E3": {
+          "id": "rp-base-3",
+          "group": "L’essentiel, choix de réponses",
+          "repere": "Quel code post",
+          "notions": [
+            "G"
+          ],
+          "revision": "e8c2dfbe97eb"
+        },
+        "E4": {
+          "id": "rp-base-4",
+          "group": "L’essentiel, choix de réponses",
+          "repere": "Quelle forme c",
+          "notions": [
+            "G"
+          ],
+          "revision": "f56b496a4c3f"
+        },
+        "P1": {
+          "id": "rp-advanced-1",
+          "group": "Pour aller plus loin",
+          "repere": "Le bureau est ",
+          "notions": [
+            "G"
+          ],
+          "revision": "b5ceaaa992e0"
+        },
+        "P2": {
+          "id": "rp-advanced-2",
+          "group": "Pour aller plus loin",
+          "repere": "Dans InDesign,",
+          "notions": [
+            "G"
+          ],
+          "revision": "2660ce0de4ed"
+        },
+        "A1": {
+          "id": "order-1",
+          "group": "L’ordre du bloc",
+          "repere": "Ordre de l’adr",
+          "notions": [
+            "A"
+          ],
+          "revision": "192598eac524"
+        },
+        "EP1": {
+          "id": "proof-1",
+          "group": "Épreuve sans indices",
+          "repere": "L’atelier est ",
+          "notions": [
+            "EP"
+          ],
+          "revision": "cdaec4b58264"
+        },
+        "EP2": {
+          "id": "proof-2",
+          "group": "Épreuve sans indices",
+          "repere": "La boutique do",
+          "notions": [
+            "EP"
+          ],
+          "revision": "415afc09f580"
+        },
+        "EP3": {
+          "id": "proof-3",
+          "group": "Épreuve sans indices",
+          "repere": "La livraison p",
+          "notions": [
+            "EP"
+          ],
+          "revision": "b61f2b83d928"
+        },
+        "EP4": {
+          "id": "proof-4",
+          "group": "Épreuve sans indices",
+          "repere": "LAVAL (Québec)",
+          "notions": [
+            "EP"
+          ],
+          "revision": "59b02dbd041f"
+        },
+        "S1Q1": {
+          "id": "series-1-1",
+          "group": "Série 1",
+          "repere": "25 rue des Éra",
+          "notions": [
+            "R1"
+          ],
+          "revision": "21b09089fd6e"
+        },
+        "S1Q2": {
+          "id": "series-1-2",
+          "group": "Série 1",
+          "repere": "406 boulevard ",
+          "notions": [
+            "R1"
+          ],
+          "revision": "8b52d8ace59a"
+        },
+        "S1Q3": {
+          "id": "series-1-3",
+          "group": "Série 1",
+          "repere": "12 670, rue de",
+          "notions": [
+            "R1"
+          ],
+          "revision": "dab3de4b268a"
+        },
+        "S1Q4": {
+          "id": "series-1-4",
+          "group": "Série 1",
+          "repere": "150 A, avenue ",
+          "notions": [
+            "R1"
+          ],
+          "revision": "b14643ae3a6d"
+        },
+        "S1Q5": {
+          "id": "series-1-5",
+          "group": "Série 1",
+          "repere": "Rue des Hirond",
+          "notions": [
+            "R2"
+          ],
+          "revision": "769d53fd7295"
+        },
+        "S1Q6": {
+          "id": "series-1-6",
+          "group": "Série 1",
+          "repere": "avenue des mél",
+          "notions": [
+            "R2"
+          ],
+          "revision": "dead53078de0"
+        },
+        "S1Q7": {
+          "id": "series-1-7",
+          "group": "Série 1",
+          "repere": "8^(e) avenue",
+          "notions": [
+            "R2"
+          ],
+          "revision": "9cdb5a59bc81"
+        },
+        "S1Q8": {
+          "id": "series-1-8",
+          "group": "Série 1",
+          "repere": "rue des Érable",
+          "notions": [
+            "R3"
+          ],
+          "revision": "e5164c07e46a"
+        },
+        "S1Q9": {
+          "id": "series-1-9",
+          "group": "Série 1",
+          "repere": "38, chemin de ",
+          "notions": [
+            "R1"
+          ],
+          "revision": "f72737dd81d8"
+        },
+        "S1Q10": {
+          "id": "series-1-10",
+          "group": "Série 1",
+          "repere": "6^(e) Avenue",
+          "notions": [
+            "R2"
+          ],
+          "revision": "393a42494ed0"
+        },
+        "S2Q1": {
+          "id": "series-2-1",
+          "group": "Série 2",
+          "repere": "bureau 4",
+          "notions": [
+            "R4"
+          ],
+          "revision": "e1ae290a04a0"
+        },
+        "S2Q2": {
+          "id": "series-2-2",
+          "group": "Série 2",
+          "repere": ", #7",
+          "notions": [
+            "R4"
+          ],
+          "revision": "9b1ab4f928c1"
+        },
+        "S2Q3": {
+          "id": "series-2-3",
+          "group": "Série 2",
+          "repere": "150-4 RUE DES ",
+          "notions": [
+            "R4"
+          ],
+          "revision": "2f88a98978a0"
+        },
+        "S2Q4": {
+          "id": "series-2-4",
+          "group": "Série 2",
+          "repere": "APP. 2-75 AVEN",
+          "notions": [
+            "R4"
+          ],
+          "revision": "c7fefe1c7b6e"
+        },
+        "S2Q5": {
+          "id": "series-2-5",
+          "group": "Série 2",
+          "repere": "18 rue de la V",
+          "notions": [
+            "R1"
+          ],
+          "revision": "68a7434a2d32"
+        },
+        "S2Q6": {
+          "id": "series-2-6",
+          "group": "Série 2",
+          "repere": "1590 B, chemin",
+          "notions": [
+            "R1"
+          ],
+          "revision": "121ec836c307"
+        },
+        "S2Q7": {
+          "id": "series-2-7",
+          "group": "Série 2",
+          "repere": "65, rue des Cy",
+          "notions": [
+            "R4"
+          ],
+          "revision": "dcc6edcc1d5c"
+        },
+        "S2Q8": {
+          "id": "series-2-8",
+          "group": "Série 2",
+          "repere": "32-7 RUE DES M",
+          "notions": [
+            "R4"
+          ],
+          "revision": "2e4a32d7ec47"
+        },
+        "S2Q9": {
+          "id": "series-2-9",
+          "group": "Série 2",
+          "repere": "78, rue des Vi",
+          "notions": [
+            "R4"
+          ],
+          "revision": "76b2110bbe94"
+        },
+        "S2Q10": {
+          "id": "series-2-10",
+          "group": "Série 2",
+          "repere": "5-216 RUE DES ",
+          "notions": [
+            "R4"
+          ],
+          "revision": "ed8d498c8e7e"
+        },
+        "S3Q1": {
+          "id": "series-3-1",
+          "group": "Série 3",
+          "repere": "QC",
+          "notions": [
+            "R5"
+          ],
+          "revision": "28161a06f0da"
+        },
+        "S3Q2": {
+          "id": "series-3-2",
+          "group": "Série 3",
+          "repere": "63, RUE DES FO",
+          "notions": [
+            "R1",
+            "R5"
+          ],
+          "revision": "b9f4d8ec4a00"
+        },
+        "S3Q3": {
+          "id": "series-3-3",
+          "group": "Série 3",
+          "repere": "(Québec)H7N 1A",
+          "notions": [
+            "R5"
+          ],
+          "revision": "1534decaff33"
+        },
+        "S3Q4": {
+          "id": "series-3-4",
+          "group": "Série 3",
+          "repere": "H2X-1T3",
+          "notions": [
+            "R5"
+          ],
+          "revision": "c2e47f8a37ff"
+        },
+        "S3Q5": {
+          "id": "series-3-5",
+          "group": "Série 3",
+          "repere": "G1R2K3",
+          "notions": [
+            "R5"
+          ],
+          "revision": "ad579168819f"
+        },
+        "S3Q6": {
+          "id": "series-3-6",
+          "group": "Série 3",
+          "repere": "710, RUE DES M",
+          "notions": [
+            "R1",
+            "R5"
+          ],
+          "revision": "1f0ab20e7178"
+        },
+        "S3Q7": {
+          "id": "series-3-7",
+          "group": "Série 3",
+          "repere": "QC/h8p 2n3",
+          "notions": [
+            "R5"
+          ],
+          "revision": "592f5aeaf88a"
+        },
+        "S3Q8": {
+          "id": "series-3-8",
+          "group": "Série 3",
+          "repere": "(Québec)J6E 3K",
+          "notions": [
+            "R5"
+          ],
+          "revision": "719c71fe6243"
+        },
+        "S3Q9": {
+          "id": "series-3-9",
+          "group": "Série 3",
+          "repere": "LONGUEUIL (Qué",
+          "notions": [
+            "R5"
+          ],
+          "revision": "21d4bcb3a5e7"
+        },
+        "S3Q10": {
+          "id": "series-3-10",
+          "group": "Série 3",
+          "repere": "G6V 3P7",
+          "notions": [
+            "R5"
+          ],
+          "revision": "a8ed3241cd9a"
+        },
+        "S4Q1": {
+          "id": "series-4-1",
+          "group": "Série 4",
+          "repere": "340 B, rue des",
+          "notions": [
+            "R1"
+          ],
+          "revision": "7bbc3eab37dd"
+        },
+        "S4Q2": {
+          "id": "series-4-2",
+          "group": "Série 4",
+          "repere": "13 500, avenue",
+          "notions": [
+            "R1",
+            "R3"
+          ],
+          "revision": "5893566c5801"
+        },
+        "S4Q3": {
+          "id": "series-4-3",
+          "group": "Série 4",
+          "repere": "8^(e)Avenue/MO",
+          "notions": [
+            "R2",
+            "R5"
+          ],
+          "revision": "1bf124005f00"
+        },
+        "S4Q4": {
+          "id": "series-4-4",
+          "group": "Série 4",
+          "repere": "92, rue des Br",
+          "notions": [
+            "R4"
+          ],
+          "revision": "f142581c4675"
+        },
+        "S4Q5": {
+          "id": "series-4-5",
+          "group": "Série 4",
+          "repere": "LÉVIS (Québec)",
+          "notions": [
+            "R5"
+          ],
+          "revision": "f3c93c0cb14f"
+        },
+        "S4Q6": {
+          "id": "series-4-6",
+          "group": "Série 4",
+          "repere": "la province en",
+          "notions": [
+            "R6"
+          ],
+          "revision": "e1b598ec8fdb"
+        },
+        "S4Q7": {
+          "id": "series-4-7",
+          "group": "Série 4",
+          "repere": "rue des Cèdres",
+          "notions": [
+            "R3"
+          ],
+          "revision": "4da27428b7aa"
+        },
+        "S4Q8": {
+          "id": "series-4-8",
+          "group": "Série 4",
+          "repere": "520, RUE DES P",
+          "notions": [
+            "R1",
+            "R5"
+          ],
+          "revision": "a1798b2fd686"
+        },
+        "S4Q9": {
+          "id": "series-4-9",
+          "group": "Série 4",
+          "repere": "4210C, bouleva",
+          "notions": [
+            "R1"
+          ],
+          "revision": "f92787a206ee"
+        },
+        "S4Q10": {
+          "id": "series-4-10",
+          "group": "Série 4",
+          "repere": "6-272 RUE DES ",
+          "notions": [
+            "R4"
+          ],
+          "revision": "02921f27e970"
+        }
+      },
+      "revision": "abc219a388ae"
+    },
+    "correction-epreuves": {
+      "slug": "correction-epreuves",
+      "section": "Correction d’épreuves",
+      "mount": "main",
+      "notions": {
+        "ME": "Méthode et reports",
+        "LE": "Remplacer ou enlever une lettre",
+        "IN": "Ajouter une lettre",
+        "MO": "Corriger les mots",
+        "ES": "Signes des espaces",
+        "MF": "Indications de mise en forme",
+        "RE": "Révision des signes",
+        "AT": "Texte et marges de l’atelier"
+      },
+      "questions": {
+        "ME1": {
+          "id": "course-method-1",
+          "group": "Méthode",
+          "repere": "Question 1",
+          "notions": [
+            "ME"
+          ],
+          "revision": "0dd3d3edbb7e"
+        },
+        "ME2": {
+          "id": "course-method-2",
+          "group": "Méthode",
+          "repere": "Question 2",
+          "notions": [
+            "ME"
+          ],
+          "revision": "49e0792d7a09"
+        },
+        "ME3": {
+          "id": "course-method-3",
+          "group": "Méthode",
+          "repere": "Question 3",
+          "notions": [
+            "ME"
+          ],
+          "revision": "7a0d6143f9c2"
+        },
+        "ME4": {
+          "id": "course-method-4",
+          "group": "Méthode",
+          "repere": "Question 4",
+          "notions": [
+            "ME"
+          ],
+          "revision": "d0d5c958b37c"
+        },
+        "ME5": {
+          "id": "course-method-5",
+          "group": "Méthode",
+          "repere": "Question 5",
+          "notions": [
+            "ME"
+          ],
+          "revision": "fbc3e27ff622"
+        },
+        "LE1": {
+          "id": "course-letters-1",
+          "group": "Lettres, remplacer ou enlever",
+          "repere": "Question 1",
+          "notions": [
+            "LE"
+          ],
+          "revision": "bd7270fee912"
+        },
+        "LE2": {
+          "id": "course-letters-2",
+          "group": "Lettres, remplacer ou enlever",
+          "repere": "Question 2",
+          "notions": [
+            "LE"
+          ],
+          "revision": "70e5893399fd"
+        },
+        "LE3": {
+          "id": "course-letters-3",
+          "group": "Lettres, remplacer ou enlever",
+          "repere": "Question 3",
+          "notions": [
+            "LE"
+          ],
+          "revision": "a6560c40c532"
+        },
+        "LE4": {
+          "id": "course-letters-4",
+          "group": "Lettres, remplacer ou enlever",
+          "repere": "Question 4",
+          "notions": [
+            "LE"
+          ],
+          "revision": "b21942ce417e"
+        },
+        "LE5": {
+          "id": "course-letters-5",
+          "group": "Lettres, remplacer ou enlever",
+          "repere": "Question 5",
+          "notions": [
+            "LE"
+          ],
+          "revision": "fb411f8a9cc5"
+        },
+        "IN1": {
+          "id": "course-insert-1",
+          "group": "Lettres, ajouter",
+          "repere": "Question 1",
+          "notions": [
+            "IN"
+          ],
+          "revision": "5d02a2c990a7"
+        },
+        "IN2": {
+          "id": "course-insert-2",
+          "group": "Lettres, ajouter",
+          "repere": "Question 2",
+          "notions": [
+            "IN"
+          ],
+          "revision": "47cce05b39f2"
+        },
+        "IN3": {
+          "id": "course-insert-3",
+          "group": "Lettres, ajouter",
+          "repere": "Question 3",
+          "notions": [
+            "IN"
+          ],
+          "revision": "1a59a3ad0f58"
+        },
+        "IN4": {
+          "id": "course-insert-4",
+          "group": "Lettres, ajouter",
+          "repere": "Question 4",
+          "notions": [
+            "IN"
+          ],
+          "revision": "d02943d05eef"
+        },
+        "IN5": {
+          "id": "course-insert-5",
+          "group": "Lettres, ajouter",
+          "repere": "Question 5",
+          "notions": [
+            "IN"
+          ],
+          "revision": "26b46f9771a1"
+        },
+        "MO1": {
+          "id": "course-words-1",
+          "group": "Mots",
+          "repere": "Question 1",
+          "notions": [
+            "MO"
+          ],
+          "revision": "d51c5f3c4788"
+        },
+        "MO2": {
+          "id": "course-words-2",
+          "group": "Mots",
+          "repere": "Question 2",
+          "notions": [
+            "MO"
+          ],
+          "revision": "d26a7b20a660"
+        },
+        "MO3": {
+          "id": "course-words-3",
+          "group": "Mots",
+          "repere": "Question 3",
+          "notions": [
+            "MO"
+          ],
+          "revision": "4a46295c5121"
+        },
+        "MO4": {
+          "id": "course-words-4",
+          "group": "Mots",
+          "repere": "Question 4",
+          "notions": [
+            "MO"
+          ],
+          "revision": "8d1cddb4f9bf"
+        },
+        "MO5": {
+          "id": "course-words-5",
+          "group": "Mots",
+          "repere": "Question 5",
+          "notions": [
+            "MO"
+          ],
+          "revision": "5b7b0543c5f1"
+        },
+        "MO6": {
+          "id": "course-words-6",
+          "group": "Mots",
+          "repere": "Question 6",
+          "notions": [
+            "MO"
+          ],
+          "revision": "3a5244b6d9d0"
+        },
+        "ES1": {
+          "id": "course-spaces-1",
+          "group": "Espaces",
+          "repere": "Question 1",
+          "notions": [
+            "ES"
+          ],
+          "revision": "7dfb0a0bf894"
+        },
+        "ES2": {
+          "id": "course-spaces-2",
+          "group": "Espaces",
+          "repere": "Question 2",
+          "notions": [
+            "ES"
+          ],
+          "revision": "039e3cfd07bb"
+        },
+        "ES3": {
+          "id": "course-spaces-3",
+          "group": "Espaces",
+          "repere": "Question 3",
+          "notions": [
+            "ES"
+          ],
+          "revision": "6e6dcdbacfca"
+        },
+        "ES4": {
+          "id": "course-spaces-4",
+          "group": "Espaces",
+          "repere": "Question 4",
+          "notions": [
+            "ES"
+          ],
+          "revision": "48fe208adce2"
+        },
+        "ES5": {
+          "id": "course-spaces-5",
+          "group": "Espaces",
+          "repere": "Question 5",
+          "notions": [
+            "ES"
+          ],
+          "revision": "710211dad8cb"
+        },
+        "ES6": {
+          "id": "course-spaces-6",
+          "group": "Espaces",
+          "repere": "Question 6",
+          "notions": [
+            "ES"
+          ],
+          "revision": "a03ef878ba21"
+        },
+        "MF1": {
+          "id": "course-format-1",
+          "group": "Mise en forme",
+          "repere": "Question 1",
+          "notions": [
+            "MF"
+          ],
+          "revision": "7ce59fc62fb5"
+        },
+        "MF2": {
+          "id": "course-format-2",
+          "group": "Mise en forme",
+          "repere": "Question 2",
+          "notions": [
+            "MF"
+          ],
+          "revision": "e620599355c5"
+        },
+        "MF3": {
+          "id": "course-format-3",
+          "group": "Mise en forme",
+          "repere": "Question 3",
+          "notions": [
+            "MF"
+          ],
+          "revision": "3d73d3e30f36"
+        },
+        "MF4": {
+          "id": "course-format-4",
+          "group": "Mise en forme",
+          "repere": "Question 4",
+          "notions": [
+            "MF"
+          ],
+          "revision": "70471c547aad"
+        },
+        "MF5": {
+          "id": "course-format-5",
+          "group": "Mise en forme",
+          "repere": "Question 5",
+          "notions": [
+            "MF"
+          ],
+          "revision": "b818ae73eed6"
+        },
+        "MF6": {
+          "id": "course-format-6",
+          "group": "Mise en forme",
+          "repere": "Question 6",
+          "notions": [
+            "MF"
+          ],
+          "revision": "35e3aa5f74d2"
+        },
+        "RE1": {
+          "id": "course-review-1",
+          "group": "Révision",
+          "repere": "Question 1",
+          "notions": [
+            "RE"
+          ],
+          "revision": "ea75ca30e318"
+        },
+        "RE2": {
+          "id": "course-review-2",
+          "group": "Révision",
+          "repere": "Question 2",
+          "notions": [
+            "RE"
+          ],
+          "revision": "8140a51a9907"
+        },
+        "RE3": {
+          "id": "course-review-3",
+          "group": "Révision",
+          "repere": "Question 3",
+          "notions": [
+            "RE"
+          ],
+          "revision": "b1da48a36fb2"
+        },
+        "RE4": {
+          "id": "course-review-4",
+          "group": "Révision",
+          "repere": "Question 4",
+          "notions": [
+            "RE"
+          ],
+          "revision": "f014ea177bf2"
+        },
+        "RE5": {
+          "id": "course-review-5",
+          "group": "Révision",
+          "repere": "Question 5",
+          "notions": [
+            "RE"
+          ],
+          "revision": "a63071630986"
+        },
+        "RE6": {
+          "id": "course-review-6",
+          "group": "Révision",
+          "repere": "Question 6",
+          "notions": [
+            "RE"
+          ],
+          "revision": "b8bcd305631c"
+        },
+        "RE7": {
+          "id": "course-review-7",
+          "group": "Révision",
+          "repere": "Question 7",
+          "notions": [
+            "RE"
+          ],
+          "revision": "082015df4356"
+        },
+        "RE8": {
+          "id": "course-review-8",
+          "group": "Révision",
+          "repere": "Question 8",
+          "notions": [
+            "RE"
+          ],
+          "revision": "faa5edb2237b"
+        },
+        "WP1": {
+          "id": "workshop-1",
+          "group": "Atelier pratique",
+          "repere": "Sept corrections",
+          "notions": [
+            "AT"
+          ],
+          "revision": "a45a98bc5361"
+        }
+      },
+      "quizzes": [
+        {
+          "name": "method",
+          "prefix": "",
+          "ids": [
+            "course-method-1",
+            "course-method-2",
+            "course-method-3",
+            "course-method-4",
+            "course-method-5"
+          ]
+        },
+        {
+          "name": "letters",
+          "prefix": "l2-",
+          "ids": [
+            "course-letters-1",
+            "course-letters-2",
+            "course-letters-3",
+            "course-letters-4",
+            "course-letters-5"
+          ]
+        },
+        {
+          "name": "insert",
+          "prefix": "l3-",
+          "ids": [
+            "course-insert-1",
+            "course-insert-2",
+            "course-insert-3",
+            "course-insert-4",
+            "course-insert-5"
+          ]
+        },
+        {
+          "name": "words",
+          "prefix": "l4-",
+          "ids": [
+            "course-words-1",
+            "course-words-2",
+            "course-words-3",
+            "course-words-4",
+            "course-words-5",
+            "course-words-6"
+          ]
+        },
+        {
+          "name": "spaces",
+          "prefix": "study-spaces-",
+          "ids": [
+            "course-spaces-1",
+            "course-spaces-2",
+            "course-spaces-3",
+            "course-spaces-4",
+            "course-spaces-5",
+            "course-spaces-6"
+          ]
+        },
+        {
+          "name": "format",
+          "prefix": "study-format-",
+          "ids": [
+            "course-format-1",
+            "course-format-2",
+            "course-format-3",
+            "course-format-4",
+            "course-format-5",
+            "course-format-6"
+          ]
+        },
+        {
+          "name": "review",
+          "prefix": "study-review-",
+          "ids": [
+            "course-review-1",
+            "course-review-2",
+            "course-review-3",
+            "course-review-4",
+            "course-review-5",
+            "course-review-6",
+            "course-review-7",
+            "course-review-8"
+          ]
+        }
+      ],
+      "revision": "7c6c4f69946b"
+    }
+  }
+}

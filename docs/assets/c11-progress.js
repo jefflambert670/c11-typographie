@@ -1,7 +1,9 @@
 (() => {
   'use strict';
   const assetBase=new URL('.',document.currentScript.src);
-  const key='c11:abreviations:progress:v1', definitions=new Map();
+  const config=JSON.parse(document.getElementById('c11-progress-config').textContent);
+  const key=`c11:${config.slug}:progress:v1`, definitions=new Map();
+  const metadata=new Map(Object.entries(config.questions).map(([code,q])=>[q.id,{...q,code}]));
   let saved={questions:{},positions:{}}, available=true;
   try {
     const raw=JSON.parse(localStorage.getItem(key)||'null');
@@ -21,8 +23,8 @@
     message.textContent=available?`Progression enregistrée dans ce navigateur : ${checked} questions évaluées sur ${definitions.size}. Tu peux fermer la page et revenir ici. Sur un appareil partagé, efface ta progression après avoir remis ton rapport.`:'La sauvegarde dans ce navigateur est indisponible. Garde cette page ouverte et exporte ton rapport avant de la fermer.';
   }
   function register(id,group,prompt,solution,why,definition){
-    const signature=JSON.stringify([definition,solution,why]);
-    definitions.set(id,{group,prompt,solution,why,topics:questionTopics(id,definition),code:questionCode(id),cue:questionCue(id,definition)});
+    const signature=config.slug==='abreviations'?JSON.stringify([definition,solution,why]):metadata.get(id).revision;
+    definitions.set(id,{group,prompt,solution,why,topics:metadata.get(id).notions,code:metadata.get(id).code,cue:metadata.get(id).repere});
     if(saved.questions[id]?.signature!==signature) saved.questions[id]={signature,state:null,attempts:0,hint:false,revealed:false};
     refresh();return saved.questions[id];
   }
@@ -32,29 +34,17 @@
     r.result=state!==null?'unverified':undefined;
     persist();
   }
-  function assess(id,state,{ok,hint=false,attempt=true,detail=''}){
+  function assess(id,state,{ok,hint=false,attempt=true,detail='',aid=false,revealed=true}){
     const r=saved.questions[id],signature=JSON.stringify(state);
     const priorHelp=r.hint||r.revealed;
     const newAttempt=attempt && signature!==r.lastAttempt;
     if(newAttempt){r.attempts++;r.lastAttempt=signature;}
     if(ok && (newAttempt||!r.success))r.success={attempt:r.attempts,help:priorHelp};
-    r.state=structuredClone(state);r.hint=r.hint||hint;
-    r.revealed=r.revealed||!hint;r.result=hint?'pending':ok?'correct':'wrong';
+    r.state=structuredClone(state);r.hint=r.hint||hint||aid;
+    r.revealed=r.revealed||(!hint&&revealed);r.result=hint?'pending':ok?'correct':'wrong';
     r.detail=detail;r.dirty=false;persist();
   }
-  const topics={F:'Former une abréviation',PN:'Pages et numéros',S:'Sigles et capitales',U:'Symboles et unités',P:'Ponctuation des abréviations',R:'Reconnaître les différentes formes'};
-  function questionTopics(id,definition){
-    const ruleTopics={cut:'F',end:'F',single:'F',example:'F',pages:'PN',number:'PN',numbers:'PN',sigle:'S',unit:'U',volt:'U',temp:'U',angle:'U',final:'P',other:'P',etc:'P'};
-    if(id.startsWith('series-'))return [...new Set(definition.parts.map(p=>ruleTopics[p.rule]))];
-    const map={'rp-base':['F','U','F','S','F','PN','P'],'rp-advanced':['PN','U','PN','U','U','P'],middle:['R','R','R'],proof:['PN','U','U','S','U','U']};
-    const match=id.match(/^(.*)-(\d+)$/);
-    return [map[match[1]][Number(match[2])-1]];
-  }
-  function questionCode(id){
-    const series=id.match(/^series-(\d+)-(\d+)$/);
-    if(series)return `S${series[1]}Q${series[2]}`;
-    return id.replace('rp-base-','E').replace('rp-advanced-','P').replace('middle-','A').replace('proof-','EP');
-  }
+  const topics=config.notions;
   function reportRows(){
     const order=id=>id.startsWith('rp-base-')?0:id.startsWith('middle-')?1:id.startsWith('proof-')?2:id.startsWith('rp-advanced-')?3:4;
     return [...definitions].sort(([a],[b])=>order(a)-order(b)).map(([id,d])=>({id,...d,record:saved.questions[id]}));
@@ -88,15 +78,6 @@
     if(margin)review.push(`Report des signes en marge (${margin} à revoir)`);
     return {strong,review,help,unknown};
   }
-  function questionCue(id,definition){
-    if(id.startsWith('series-'))return definition.parts.map(p=>p.choices[p.start]).join('/').replace(/[ᵒᵐᵉˢʳ]+/gu,s=>'^('+s.normalize('NFKC')+')').replace(/\s/gu,' ').slice(0,26);
-    const labels={
-      'rp-base':['Page : p. 7','Symbole : kg','Titre : maître','Sigle : PME','Figure','Numéro','inc. et ?'],
-      'rp-advanced':['Pages : p./pp.','Durée : min','Numéros','Angle / °C','Volt : V/v','Liste : etc.'],
-      middle:['p.','min','PME'],proof:['p.7','6kg','24 v','pME','30 min.','45°']
-    };
-    const [,group,n]=id.match(/^(.*)-(\d+)$/);return labels[group][Number(n)-1];
-  }
   function rowResult(r){
     if(r.dirty)return 'MOD';
     const result=resultFor(r);
@@ -106,8 +87,8 @@
     if(!saved.dossierId){saved.dossierId=crypto.randomUUID();persist();}
     const rows=reportRows(),total=stats(rows),bilan=evaluation(rows);
     const text=(text,style='body')=>({text,style});
-    const content=[text('Abréviations, bilan sommatif','title'),text(`Nom : ${studentName}`,'name'),text(`Date : ${new Date().toLocaleString('fr-CA')} · ${total.justes+total.a_revoir} questions évaluées sur ${total.questions}`)];
-    content.push(text(`Rapport v3 · Dossier : ${saved.dossierId}`,'note'));
+    const content=[text(config.section+', bilan sommatif','title'),text(`Nom : ${studentName}`,'name'),text(`Date : ${new Date().toLocaleString('fr-CA')} · ${total.justes+total.a_revoir} questions évaluées sur ${total.questions}`)];
+    content.push(text(`${config.slug==='abreviations'?'Rapport v3':`Rapport v4 · Section : ${config.slug} · Catalogue : ${config.revision}`} · Dossier : ${saved.dossierId}`,'note'));
     const groups=[...new Set(rows.map(q=>q.group))];
     const lines=groups.map(group=>{const c=stats(rows.filter(q=>q.group===group));return [group,c.justes,c.a_revoir,c.non_evaluees,c.indices,c.essais];});
     lines.push(['TOTAL',total.justes,total.a_revoir,total.non_evaluees,total.indices,total.essais]);
@@ -119,22 +100,24 @@
     for(const [label,items,empty] of [
       ['Bien réussies sans aide',bilan.strong,'Pas encore assez de réussites sans aide pour dégager un point solide.'],
       ['À retravailler',bilan.review,'Aucune erreur non résolue dans les réponses évaluées.'],
-      ['À consolider',bilan.help,total.justes>total.sans_aide?'Des réussites après aide sont aussi présentes dans les notions à retravailler.':'Aucune réussite après aide relevée.']])content.push({text:[{text:label+' : ',bold:true},items.length?items.join('; ')+'.':empty],margin:[0,0,0,6]});
-    if(bilan.unknown.length)content.push(text('À vérifier davantage : '+bilan.unknown.join('; ')+'.'));
+      ['À consolider',bilan.help,total.justes>total.sans_aide?'Des réussites après aide sont aussi présentes dans les notions à retravailler.':'Aucune réussite après aide relevée.']])content.push({text:[{text:label+' : ',bold:true},items.length?items.slice(0,3).join('; ')+(items.length>3?`; et ${items.length-3} autres.`:'.'):empty],margin:[0,0,0,6]});
+    if(bilan.unknown.length)content.push(text('À vérifier davantage : '+bilan.unknown.slice(0,3).join('; ')+(bilan.unknown.length>3?`; et ${bilan.unknown.length-3} autres`:'')+'.'));
     const priority=rows.filter(q=>resultFor(q.record)==='wrong');
     if(priority.length)content.push(text(`Questions à revoir : ${priority.slice(0,10).map(q=>q.code).join(', ')}${priority.length>10?` et ${priority.length-10} autres (voir page 2)`:''}.`));
     content.push(text('Bilan indicatif fondé sur les réponses enregistrées. « Bien réussies » exige au moins deux questions évaluées, toutes réussies sans aide. Les notions non exercées restent à vérifier. Une erreur dans une phrase à plusieurs notions ne précise pas quelle règle pose problème.','note'));
+    if(config.slug!=='abreviations')content.push(text('Lecture pour analyse de groupe : ce PDF contient toutes les données du bilan. Comparer les mêmes codes de question et repères. Calculer les taux de réussite sur J + JA + AR + ARM; exclure NE et MOD, en signalant leur nombre. Distinguer J de JA et les erreurs de marge des autres erreurs. Les essais mesurent des réponses différentes vérifiées. Garder le PDF le plus récent par dossier pour éviter les doublons. Un dossier représente une progression dans un navigateur, pas une identité vérifiée.','note'));
+    if(rows.length>80)content.push(text(Object.entries(topics).map(([id,label])=>`${id} : ${label.slice(0,28)}`).join(' · '),'note'));
     content.push({...text('Résultats par question','heading'),pageBreak:'before'});
     content.push(text('E : choix de réponses · A : associations · EP : épreuve · P : pour aller plus loin · S1Q1 : série 1, question 1.','note'));
-    content.push(text(Object.entries(topics).map(([id,label])=>`${id} : ${label}`).join(' · '),'note'));
+    if(rows.length<=80)content.push(text(Object.entries(topics).map(([id,label])=>`${id} : ${label.slice(0,28)}`).join(' · '),'note'));
     content.push(text('J : juste sans aide · JA : juste après aide · AR : à revoir · ARM : marge seule à revoir · NE : non évaluée · MOD : réponse modifiée, non vérifiée. I : indice; C : corrigé affiché; 1 = oui, 0 = non. ^(…) : lettres en exposant dans le repère.','note'));
     const half=Math.ceil(rows.length/2);
-    const columns=[rows.slice(0,half),rows.slice(half)].map(part=>({table:{headerRows:1,widths:[34,64,27,23,24,9,9],body:[['Question','Repère','Notion','État','Essais','I','C'].map(text=>({text,bold:true,fillColor:'#e4edf6'})),...part.map(q=>[q.code,q.cue,q.topics.join('/'),{text:rowResult(q.record),color:resultFor(q.record)==='correct'?'#246136':resultFor(q.record)==='wrong'?'#a72525':'#555555'},q.record.attempts,q.record.hint?1:0,q.record.revealed?1:0].map(v=>typeof v==='object'?v:{text:String(v)}))]},fontSize:8,layout:{hLineWidth:()=>0.5,vLineWidth:()=>0,hLineColor:()=>'#b9c1ca',paddingLeft:()=>3,paddingRight:()=>3,paddingTop:()=>3,paddingBottom:()=>3}}));
-    content.push({columns,columnGap:12,margin:[0,5,0,8]});
-    content.push(text('Lecture pour analyse de groupe : ce PDF contient toutes les données du bilan. Comparer les mêmes codes de question et repères. Calculer les taux de réussite sur J + JA + AR + ARM; exclure NE et MOD, en signalant leur nombre. Distinguer J de JA et les erreurs de marge des autres erreurs. Les essais mesurent des réponses différentes vérifiées. Garder le PDF le plus récent par dossier pour éviter les doublons. Un dossier représente une progression dans un navigateur, pas une identité vérifiée.','note'));
+    const columns=[rows.slice(0,half),rows.slice(half)].map(part=>({table:{headerRows:1,widths:config.slug==='abreviations'?[34,64,27,23,24,9,9]:[34,56,40,21,22,9,9],body:[['Question','Repère','Notion','État','Essais','I','C'].map(text=>({text,bold:true,fillColor:'#e4edf6'})),...part.map(q=>[q.code,q.cue,q.topics.join('/'),{text:rowResult(q.record),color:resultFor(q.record)==='correct'?'#246136':resultFor(q.record)==='wrong'?'#a72525':'#555555'},q.record.attempts,q.record.hint?1:0,q.record.revealed?1:0].map(v=>typeof v==='object'?v:{text:String(v)}))]},fontSize:config.slug==='abreviations'?8:7.5,layout:{hLineWidth:()=>0.5,vLineWidth:()=>0,hLineColor:()=>'#b9c1ca',paddingLeft:()=>3,paddingRight:()=>3,paddingTop:()=>config.slug==='abreviations'?3:.5,paddingBottom:()=>config.slug==='abreviations'?3:.5}}));
+    content.push({columns,columnGap:12,margin:[0,5,0,0]});
+    if(config.slug==='abreviations')content.push(text('Lecture pour analyse de groupe : ce PDF contient toutes les données du bilan. Comparer les mêmes codes de question et repères. Calculer les taux de réussite sur J + JA + AR + ARM; exclure NE et MOD, en signalant leur nombre. Distinguer J de JA et les erreurs de marge des autres erreurs. Les essais mesurent des réponses différentes vérifiées. Garder le PDF le plus récent par dossier pour éviter les doublons. Un dossier représente une progression dans un navigateur, pas une identité vérifiée.','note'));
     return {pageSize:'A4',pageMargins:[36,32,36,32],defaultStyle:{font:'Roboto',fontSize:10,lineHeight:1.15},
       styles:{title:{fontSize:19,bold:true,color:'#164d80',margin:[0,0,0,10]},name:{fontSize:11,bold:true,margin:[0,0,0,5]},heading:{fontSize:13,bold:true,color:'#164d80',margin:[0,10,0,7]},body:{margin:[0,0,0,7]},note:{fontSize:8.5,color:'#4b5563',margin:[0,0,0,7]}},
-      info:{title:'Bilan sommatif - Abréviations',author:'C11 Typographie'},content,footer:(current,total)=>({text:`C11 Typographie · Abréviations · ${current} / ${total}`,alignment:'center',fontSize:8,color:'#555555',margin:[0,8,0,0]})};
+      info:{title:'Bilan sommatif - '+config.section,author:'C11 Typographie'},content,footer:(current,total)=>({text:`C11 Typographie · ${config.section} · ${current} / ${total}`,alignment:'center',fontSize:8,color:'#555555',margin:[0,8,0,0]})};
   }
   let pdfReady;
   function loadPdf(){
@@ -153,7 +136,7 @@
   function button(text,fn){const b=node('button',text);b.type='button';b.className='rp-btn';b.addEventListener('click',fn);return b;}
   const dialog=node('dialog');dialog.className='c11-export';
   const form=node('form');form.method='dialog';
-  const title=node('h2','Télécharger mon rapport, Abréviations');title.id='c11-export-title';dialog.setAttribute('aria-labelledby',title.id);
+  const title=node('h2','Télécharger mon rapport, '+config.section);title.id='c11-export-title';dialog.setAttribute('aria-labelledby',title.id);
   const label=node('label','Ton nom (seulement sur le PDF)');label.htmlFor='c11-export-name';
   const name=node('input');name.id='c11-export-name';name.type='text';name.maxLength=100;name.required=true;name.autocomplete='off';
   const help=node('p','Inscris ton nom, puis touche « Télécharger mon rapport PDF ». Le fichier sera enregistré dans tes téléchargements. Tu pourras ensuite le remettre à ton enseignant. Ton nom ne sera pas sauvegardé dans le site.');
@@ -170,7 +153,7 @@
       if(token!==exportToken)return;
       const blob=await window.pdfMake.createPdf(buildReport(studentName)).getBlob();
       if(token!==exportToken)return;
-      const url=URL.createObjectURL(blob),a=node('a');a.href=url;a.download='Bilan-Abreviations-'+(studentName.normalize('NFC').replace(/[^\p{L}\p{M}\p{N}]+/gu,'-').replace(/^-+|-+$/g,'').slice(0,80)||'Eleve')+'.pdf';a.click();
+      const url=URL.createObjectURL(blob),a=node('a');a.href=url;a.download='Bilan-'+config.section.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^A-Za-z0-9]+/g,'-')+'-'+(studentName.normalize('NFC').replace(/[^\p{L}\p{M}\p{N}]+/gu,'-').replace(/^-+|-+$/g,'').slice(0,80)||'Eleve')+'.pdf';a.click();
       setTimeout(()=>URL.revokeObjectURL(url),1000);
       name.value='';dialog.close();
       message.textContent='Ton PDF a été téléchargé avec ton nom dans le nom du fichier. Retrouve-le dans tes téléchargements, puis remets-le à ton enseignant.';
@@ -182,11 +165,13 @@
   form.append(title,label,name,help,submit,button('Annuler',()=>dialog.close()),exportStatus);dialog.append(form);document.body.append(dialog);
   dialog.addEventListener('close',()=>{exportToken++;name.value='';name.setCustomValidity('');exportStatus.textContent='';submit.disabled=false;});
   actions.append(button('Télécharger mon rapport PDF',()=>dialog.showModal()),button('Effacer toute ma progression',()=>{
-    if(!confirm('Effacer toutes tes réponses et ton bilan dans Abréviations sur ce navigateur? Exporte ton rapport avant de continuer.'))return;
+    if(!confirm('Effacer toutes tes réponses et ton bilan dans cette section sur ce navigateur? Exporte ton rapport avant de continuer.'))return;
     try{localStorage.removeItem(key);}catch{message.textContent='Impossible d’effacer la sauvegarde. Vérifie les réglages du navigateur.';return;}
     location.reload();
   }));
   panel.append(node('h2','Ma progression et mon rapport'),message,actions);
-  document.querySelector('#pratique').prepend(panel);
+  document.querySelector(config.mount||'#pratique').prepend(panel);
+  for(const [id,meta]of metadata){definitions.set(id,{...meta,cue:meta.repere,topics:meta.notions,prompt:meta.repere});if(!saved.questions[id])saved.questions[id]={state:null,attempts:0,hint:false,revealed:false};}
+  refresh();
   window.C11Progress={register,edit,assess,get:id=>saved.questions[id],answer(id,text){saved.questions[id].answer=text;persist();},position(id,value){if(value===undefined)return saved.positions[id]||0;saved.positions[id]=value;persist();}};
 })();

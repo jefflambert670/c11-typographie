@@ -8,7 +8,7 @@ const sections=['abreviations','adressage','capitales','coupures','espacements',
  const browser=await chromium.launch(exe?{executablePath:exe,args:['--no-sandbox','--single-process']}:{headless:true,channel:'chrome'});
  try{
   const page=await browser.newPage(),errors=[];
-  await page.addInitScript(()=>localStorage.removeItem('c11:abreviations:progress:v1'));
+  await page.addInitScript(()=>Object.keys(localStorage).filter(k=>k.startsWith('c11:')).forEach(k=>localStorage.removeItem(k)));
   page.on('pageerror',error=>errors.push(error.message));
   let checked=0;
   for(const width of [320,1440]){
@@ -104,6 +104,7 @@ const sections=['abreviations','adressage','capitales','coupures','espacements',
       // margin report and a sign placed only on a blank.
       for(const variant of ['missing-letter','extra-punctuation','wrong-style','missing-margin','blank']){
        root.querySelector('.cs-lots button').click();
+       button(root,'Recommencer cette série').click();
        const card=root.querySelectorAll('.cs-lines>li')[5],row=data.series[0][1][5];
        const annotations=marks(row,'split');
        if(variant==='missing-letter')annotations.at(-1).b--;
@@ -118,6 +119,7 @@ const sections=['abreviations','adressage','capitales','coupures','espacements',
      if(data.slug==='adressage'){
       for(const variant of ['wrong-payload','wrong-location','missing-margin']){
        root.querySelectorAll('.cs-lots button')[1].click();
+       button(root,'Recommencer cette série').click();
        const card=root.querySelectorAll('.cs-lines>li')[1];
        const annotations=marks(data.series[1][1][1],'split');
        if(variant==='wrong-payload')annotations[0].payload+='x';

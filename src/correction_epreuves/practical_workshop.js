@@ -1,6 +1,10 @@
 const $=id=>document.getElementById(id), root=$('c11-practical-workshop'), proof=$('wp-proof');
 const cards=Object.fromEntries(DATA.cards.map(c=>[c.id,c]));
-let state={text:{},margin:{}}, history=[], selected=null, erasing=false, zones=false, assessment=null, drag=null, touch=null, suppressClick=false, emptyHintUsed=false;
+const tracking=window.C11Progress;
+const record=tracking?.register('workshop-1','Atelier pratique','Sept corrections','','',DATA.expected);
+let ready=false;
+const snapshot=()=>({state,emptyHintUsed});
+let state=record?.state?.state||{text:{},margin:{}}, history=[], selected=null, erasing=false, zones=false, assessment=null, drag=null, touch=null, suppressClick=false, emptyHintUsed=record?.state?.emptyHintUsed||false;
 const escape=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const announce=message=>{$('wp-live').textContent=message;};
 function clearFeedback(){assessment=null;$('wp-feedback').hidden=true;$('wp-corrected').hidden=true;root.dataset.result='ready';}
@@ -18,6 +22,7 @@ function wordMarkup(word,l,w){
  return `<span class="wp-word ${grade('text',key)}${missing?' wp-missing':''}" data-word-target="${key}"${card?placedAttrs('text',key):''}>${inside}${card?card.glyph:''}</span>`;
 }
 function render(){
+ if(ready)tracking?.edit("workshop-1",snapshot());
  const active=document.activeElement?.dataset.focusTarget;
  let html='<div class="wp-column-label"><span>Extérieur ←</span><span>Texte</span></div><div class="wp-column-label wp-center-label">Épreuve à corriger</div><div class="wp-column-label"><span>Texte</span><span>→ Extérieur</span></div>';
  DATA.lines.forEach((words,l)=>{
@@ -100,7 +105,7 @@ function endTouch(event,cancelled){if(!touch||touch.id!==event.pointerId)return;
 root.addEventListener('pointerup',event=>endTouch(event,false));root.addEventListener('pointercancel',event=>endTouch(event,true));
 function validate(){
  if(!Object.keys(state.text).length&&!Object.keys(state.margin).length&&!emptyHintUsed){
-  emptyHintUsed=true;root.dataset.result='pending';
+  emptyHintUsed=true;tracking?.assess('workshop-1',snapshot(),{hint:true,attempt:false});root.dataset.result='pending';
   const feedback=$('wp-feedback');feedback.className='wp-feedback';
   feedback.innerHTML='<h3>Un indice</h3><p>Relis la commande, puis cherche les lettres, les mots et les espaces à corriger. Pour chaque changement, il faut un signe dans le texte et une indication dans la marge.</p><p>Fais une tentative. Si tu vérifies encore sans rien placer, tu verras les explications du corrigé.</p>';
   feedback.hidden=false;feedback.focus();announce('Un indice est affiché, sans le corrigé.');return;
@@ -134,6 +139,7 @@ function validate(){
   if(orderError){for(const [key] of entries)if(result.margin[key]==='wp-good')result.margin[key]='wp-order-wrong';issues.push(`Ligne ${line+1}, marge de ${side==='left'?'gauche':'droite'} : commence à la case 1 près du texte, sans laisser de trou, et suis l’ordre des erreurs en allant vers l’extérieur.`);}
  }
  const success=correctText===7&&correctMargin===7&&!issues.length;
+ tracking?.assess('workshop-1',snapshot(),{ok:success,attempt:!!(Object.keys(state.text).length||Object.keys(state.margin).length),detail:correctText===7&&!success?'Report en marge à revoir.':'Texte et marges à vérifier.'});
  selected=null;erasing=false;assessment=result;render();root.dataset.result=success?'success':'checked';
  const feedback=$('wp-feedback');feedback.hidden=false;feedback.classList.toggle('success',success);
  feedback.innerHTML='<h3>'+(success?'Tu as corrigé toute l’épreuve!':'Regarde tes placements')+'</h3><p><strong>'+correctText+' / 7 repérages</strong> dans le texte · <strong>'+correctMargin+' / 7 rectifications</strong> sur la bonne ligne.</p>'+(success?'<p>Les indications suivent aussi le bon ordre dans chaque marge.</p>':'<p>Vert : bon emplacement. Rouge : à revoir. Orange : ordre à revoir ou repérage manquant.</p><ul>'+issues.map(s=>'<li>'+escape(s)+'</li>').join('')+'</ul>');
@@ -156,4 +162,4 @@ document.querySelectorAll('[data-practice-view]').forEach(button=>button.addEven
  document.querySelectorAll('[data-practice-view]').forEach(b=>b.setAttribute('aria-pressed',String(b===button)));updateWidth();
 }));
 new MutationObserver(updateWidth).observe(review,{attributes:true,attributeFilter:['hidden']});
-render();updateWidth();
+render();ready=true;updateWidth();

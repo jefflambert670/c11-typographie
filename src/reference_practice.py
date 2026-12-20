@@ -80,6 +80,9 @@ def render_series(slug):
 
 
 def render_reference(slug, source):
+    from report_catalog import section_catalog
+    config=json.dumps(section_catalog(slug),ensure_ascii=False).replace('<','\\u003c')
+    source=source.replace('</head>', '<script id="c11-progress-config" type="application/json">'+config+'</script><link rel="stylesheet" href="../assets/c11-progress.css?v=2"><script defer src="../assets/c11-progress.js?v=5"></script></head>',1)
     if slug == 'italiques':
         series_link, series, series_css = render_series(slug)
         before, remainder = source.split('</head>', 1)
@@ -89,8 +92,6 @@ def render_reference(slug, source):
         return before+css+series_css+'</head>'+remainder
     if slug not in LESSONS:
         return source
-    if slug == 'abreviations':
-        source = source.replace('</head>', '<link rel="stylesheet" href="../assets/c11-progress.css?v=2"><script defer src="../assets/c11-progress.js?v=4"></script></head>', 1)
     src = LESSONS[slug]
     signs = json.loads(re.search(r'const signs=(\{.*?\});', source, re.S)[1])
     practice_start = min(source.index(f'<section id="{key}"') for key in ('signes', 'pratique'))
@@ -162,6 +163,6 @@ def render_reference(slug, source):
 {comparison}{series}<noscript><p>Active JavaScript pour faire les activités. Le mémo et ses détails restent accessibles.</p></noscript></div>
 <p class="num-top"><a href="#memo">Revenir au tableau mémo</a></p>
 <script type="application/json" id="rp-data">{config}</script>
-<script defer src="../assets/{PRACTICE_JS}?v=4"></script>
+<script defer src="../assets/{PRACTICE_JS}?v=5"></script>
 '''
     return before+details+demo+practice+after

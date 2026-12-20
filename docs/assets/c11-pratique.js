@@ -158,20 +158,22 @@
     middle.append(steps("Choisis une réponse pour chaque exemple.", "Touche « Vérifier » à la fin."), grid, actions, note);
   } else {
     const {items, answer, why} = data.order;
-    const selected = [];
+    const orderId='order-1';tracking?.register(orderId,'L’ordre du bloc','Ordre de l’adresse',answer.map(i=>items[i]).join(' / '),why,data.order);
+    const selected = [...(tracking?.get(orderId).state||[])];
     const choices = el("div", "rp-btns");
     const list = el("ol", "rp-order");
     const note = result();
     const commands = el("div", "rp-btns");
     const buttons = items.map((text, i) => control(text, () => {
       if (selected.includes(i)) return;
-      selected.push(i);
+      selected.push(i);tracking?.edit(orderId,selected);
       refresh();
       const next = buttons.find(b => !b.disabled);
       if (next) next.focus(); else check.focus();
     }));
     const check = control("Vérifier", () => {
       const same = selected.length === answer.length && answer.every((n, i) => n === selected[i]);
+      tracking?.assess(orderId,selected,{ok:same});
       output(note, same ? "Le bloc est dans le bon ordre. " + why : "À revoir. " + why, same ? [] : answer.map(i => items[i]), same);
     });
     function refresh() {
@@ -181,7 +183,7 @@
       note.replaceChildren();
     }
     choices.append(...buttons);
-    commands.append(check, control("Recommencer", () => { selected.length = 0; refresh(); buttons[0].focus(); }));
+    commands.append(check, control("Recommencer", () => { selected.length = 0;tracking?.edit(orderId,selected); refresh(); buttons[0].focus(); }));
     middle.append(steps("Touche les lignes une à une dans le bon ordre.", "Touche « Vérifier »."), choices, list, commands, note);
     refresh();
   }

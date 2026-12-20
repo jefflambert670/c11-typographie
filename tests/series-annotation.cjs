@@ -9,7 +9,7 @@ const url=slug=>pathToFileURL(path.resolve(__dirname,'../docs',slug,'index.html'
  const b=await chromium.launch(exe?{executablePath:exe,args:['--no-sandbox','--single-process']}:{headless:true,channel:'chrome'});
  try{
   const p=await b.newPage(),errors=[];
-  await p.addInitScript(()=>localStorage.removeItem('c11:abreviations:progress:v1'));
+  await p.addInitScript(()=>Object.keys(localStorage).filter(k=>k.startsWith('c11:')).forEach(k=>localStorage.removeItem(k)));
   p.on('pageerror',e=>errors.push(e.message));
   for(const width of [320,1440]){
    await p.setViewportSize({width,height:950});
@@ -74,6 +74,7 @@ const url=slug=>pathToFileURL(path.resolve(__dirname,'../docs',slug,'index.html'
     assert.equal(counts,section==='capitales'?8:4);
     const root=p.locator('#series');
     await root.getByRole('button',{name:'Série 1',exact:true}).click();
+    await root.getByRole('button',{name:'Recommencer cette série'}).click();
     const first=root.locator('.cs-sentence').first(),card=root.locator('.cs-lines>li').first();
     await first.press('Enter');assert.equal(await card.locator('.cs-editor').isVisible(),false);
     await root.locator('.cs-bank button').first().click();
@@ -177,6 +178,7 @@ const url=slug=>pathToFileURL(path.resolve(__dirname,'../docs',slug,'index.html'
     }
     if(section==='espacements'){
      await root.getByRole('button',{name:'Série 2',exact:true}).click();
+     await root.getByRole('button',{name:'Recommencer cette série'}).click();
      for(const key of ['space','nbsp','fine']){
       assert.equal(await root.locator(`[data-sign="swap_${key}"] svg`).count(),2);
       assert.equal(await root.locator(`[data-sign="${key}"] svg`).count(),2);

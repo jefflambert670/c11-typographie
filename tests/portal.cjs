@@ -22,7 +22,7 @@ const base=process.env.C11_SITE_URL||'file://'+path.resolve(__dirname,'../docs/'
  }
  await page.setViewportSize({width:1280,height:1000});await page.goto(new URL('correction-epreuves/index.html',base).href);await page.screenshot({path:'test-results/screenshots/course-portal.png'});
  await page.goto(new URL('index.html',base).href);await page.keyboard.press('Tab');assert.equal(await page.locator('.portal-skip').evaluate(e=>e===document.activeElement),true);await page.keyboard.press('Enter');assert.match(page.url(),/#contenu$/);
- assert.deepEqual(errors,[]);assert.deepEqual(external,[]);assert.equal(await page.evaluate(()=>localStorage.length+sessionStorage.length),0);
- const report={homeAndCourseNavigation:true,directWorkshopEntry:true,sixTabsPreserved:true,home320375768NoOverflow:true,course320375768NoOverflow:true,keyboardSkipLink:true,noExternalResources:true,noPersistentStorage:true,pageErrors:errors};
+ assert.deepEqual(errors,[]);assert.deepEqual(external,[]);assert.equal(await page.evaluate(()=>Object.keys(localStorage).filter(k=>!k.startsWith("c11:")).length+sessionStorage.length),0);
+ const report={homeAndCourseNavigation:true,directWorkshopEntry:true,sixTabsPreserved:true,home320375768NoOverflow:true,course320375768NoOverflow:true,keyboardSkipLink:true,noExternalResources:true,localProgressOnly:true,pageErrors:errors};
  fs.writeFileSync('test-results/portal-verification.json',JSON.stringify(report,null,2));console.log(JSON.stringify(report,null,2));await browser.close();
 })().catch(e=>{console.error(e);process.exit(1)});

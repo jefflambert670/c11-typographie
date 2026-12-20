@@ -2,6 +2,8 @@
   "use strict";
   const root = document.getElementById("espaces-justifies");
   if (!root) return;
+  const tracking=window.C11Progress;
+  let question=0;
   const {nearest,geometry,overlay} = window.C11Annotation;
   for (const card of root.querySelectorAll(".cps-card")) {
     const assessment=document.createElement("p");assessment.className="rp-assessment";assessment.hidden=true;
@@ -24,8 +26,12 @@
     const choices = [...card.querySelectorAll("[data-align]")];
     const value = copy.textContent;
     const gaps = [...value.matchAll(/ +/g)].map(m=>[m.index,m.index+m[0].length]);
-    const selected = new Set();
-    let active = -1,hintUsed=false;
+    const id=`paragraph-${++question}`;
+    const record=tracking?.register(id,'Paragraphes justifiés',card.querySelector('h4').textContent,answer.textContent,'Repérer les doubles espaces.',value);
+    const selected = new Set(record?.state?.selected||[]);
+    const snapshot=()=>({selected:[...selected],hintUsed,alignment:card.dataset.alignment});
+    let active = -1,hintUsed=record?.state?.hintUsed||false;
+    if(record?.state?.alignment)card.dataset.alignment=record.state.alignment;
     const dotsShown = () => toggle.getAttribute("aria-pressed")==="true";
     function paint() {
       marks.replaceChildren();
@@ -60,7 +66,7 @@
       if (selected.has(index)) selected.delete(index); else selected.add(index);
       delete card.dataset.result;assessment.hidden=true;
       status.textContent=total(selected.size)+".";
-      paint();
+      paint();tracking?.edit(id,snapshot());
     }
     choices.forEach(button=>button.addEventListener("click",()=>{
       card.dataset.alignment=button.dataset.align;
@@ -88,7 +94,7 @@
     copy.addEventListener("blur",paint);
     check.addEventListener("click",()=>{
       if(!selected.size&&!hintUsed){
-        hintUsed=true;card.dataset.result="pending";assessment.textContent="À essayer";assessment.hidden=false;
+        hintUsed=true;tracking?.assess(id,snapshot(),{hint:true,attempt:false});card.dataset.result="pending";assessment.textContent="À essayer";assessment.hidden=false;
         status.textContent="Un indice. Compare les blancs sur une même ligne, car la justification peut les élargir. Certains paragraphes sont déjà justes. Vérifie encore sans rien marquer pour voir le corrigé.";
         return;
       }
@@ -98,6 +104,7 @@
         if (b-a>1) {if (marked) found++; else missed++;}
         else if (marked) extra++;
       });
+      tracking?.assess(id,snapshot(),{ok:!missed&&!extra,attempt:selected.size>0||!gaps.some(([a,b])=>b-a>1)});
       card.dataset.result=missed||extra?"wrong":"correct";
       assessment.textContent=missed||extra?"À revoir":"Réponse juste";assessment.hidden=false;
       status.textContent=missed||extra ? `Doubles espaces repérées : ${found}. Oubliées : ${missed}. Marques sur des espaces simples : ${extra}.` :
@@ -111,12 +118,13 @@
     toggle.addEventListener("click",()=>{reveal(!dotsShown());paint();});
     card.querySelector("[data-reset]").addEventListener("click",()=>{
       active=-1;selected.clear();check.disabled=false;sign.setAttribute("aria-pressed","false");
-      hintUsed=false;
+      hintUsed=false;tracking?.edit(id,snapshot());
       delete card.dataset.result;assessment.hidden=true;
       reveal(false);toggle.hidden=true;answer.hidden=true;
       status.textContent="Les marques sont effacées.";
       paint();copy.focus({preventScroll:true});
     });
+    if(record?.result&&!record.dirty){card.dataset.result=record.result;assessment.hidden=false;assessment.textContent=record.result==='pending'?'À essayer':record.result==='correct'?'Réponse juste':'À revoir';}
     if (typeof ResizeObserver==="function") new ResizeObserver(paint).observe(paper);
     if (document.fonts) document.fonts.ready.then(paint);
   }

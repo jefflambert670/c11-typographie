@@ -7,7 +7,8 @@ const pages=['abreviations','adressage','capitales','coupures','espacements','no
  const executablePath=process.env.C11_BROWSER;
  const b=await chromium.launch(executablePath?{executablePath,args:['--no-sandbox','--single-process']}:{headless:true,channel:'chrome'});
  try{
-  const p=await b.newPage();const errors=[];p.on('pageerror',e=>errors.push(e.message));
+  const p=await b.newPage();const errors=[];await p.addInitScript(()=>Object.keys(localStorage).filter(k=>k.startsWith('c11:')).forEach(k=>localStorage.removeItem(k)));
+  p.on('pageerror',e=>errors.push(e.message));
   for(const width of [320,1440]){
    await p.setViewportSize({width,height:950});
    for(const section of pages){
