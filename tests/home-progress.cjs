@@ -21,6 +21,7 @@ const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('n
   assert.equal(await p.evaluate(()=>localStorage.length),0,'The dashboard must only read storage');
   const row=slug=>p.locator(`[data-section="${slug}"]`);
   await row('abreviations').getByRole('link').click();
+  await p.waitForFunction(()=>!!window.C11Progress);
   const signatures=await p.evaluate(()=>Object.fromEntries(Object.values(JSON.parse(document.querySelector('#c11-progress-config').textContent).questions).map(q=>[q.id,C11Progress.get(q.id).signature])));
   for(const q of config.find(s=>s.slug==='abreviations').questions)assert.equal(q.signature,signatures[q.id],q.id+' legacy signature');
   const correct=await p.locator('#rp-data').evaluate(n=>JSON.parse(n.textContent).base[0][2]);
