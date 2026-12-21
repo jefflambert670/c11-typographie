@@ -50,7 +50,7 @@ for reference in sorted((SOURCE / 'references').glob('*.html')):
     html = mobile_memo(french_quotes(render_reference(reference.stem, reference.read_text())))
     (destination / 'index.html').write_text(html)
 shutil.copy2(SOURCE / 'site.css', DOCS / 'assets/site.css')
-for asset in (PRACTICE_CSS, PRACTICE_JS, "c11-annotation.js", "c11-series.css", "c11-series.js", "c11-progress.js", "c11-progress.css", "c11-italiques.js", "c11-course-progress.js", "c11-paragraph-spacing.css", "c11-paragraph-spacing.js", "c11-hidden.css", "InDesignHidden-Regular.otf", "InDesignHidden-LICENCE.txt"):
+for asset in (PRACTICE_CSS, PRACTICE_JS, "c11-annotation.js", "c11-series.css", "c11-series.js", "c11-progress.js", "c11-progress.css", "c11-home-progress.js", "c11-home-progress.css", "c11-italiques.js", "c11-course-progress.js", "c11-paragraph-spacing.css", "c11-paragraph-spacing.js", "c11-hidden.css", "InDesignHidden-Regular.otf", "InDesignHidden-LICENCE.txt"):
     shutil.copy2(SOURCE / 'practice' / asset, DOCS / 'assets' / asset)
 shutil.copytree(SOURCE / 'practice' / 'vendor', DOCS / 'assets' / 'vendor', dirs_exist_ok=True)
 shutil.copytree(SOURCE / 'bilan_classe', DOCS / 'bilan-classe', dirs_exist_ok=True)
@@ -78,4 +78,7 @@ catalogs['correction-epreuves']=course_catalog
 (ROOT/'outils/bilan-classe/catalogues.json').write_text(json.dumps({'sections':catalogs},ensure_ascii=False,indent=2)+'\n')
 shutil.copy2(ROOT/'outils/bilan-classe/catalogues.json',DOCS/'bilan-classe/catalogues.json')
 activity.write_text(french_quotes(html))
+from home_progress import attach_home
+home=DOCS/'index.html'
+home.write_text(attach_home(home.read_text(),catalogs,DOCS))
 print('Built docs/index.html and docs/correction-epreuves/index.html')

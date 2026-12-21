@@ -18,6 +18,12 @@ Le bouton « Télécharger mon rapport PDF » enregistre directement le fichier,
 
 Le site contient un accueil et une section de correction d’épreuves : méthode, lettres, mots, espaces, mise en forme et révision. L’atelier permet de placer les signes dans le texte et les deux marges.
 
+## Tableau de progression sur l’accueil
+
+L’accueil affiche les huit sections avec leur nombre d’exercices vérifiés, une barre de progression, les réponses à revoir et les états À commencer, En cours ou Terminée. Une section est terminée quand tous ses exercices ont une réponse vérifiée; les erreurs restent signalées séparément. Les indices ou corrigés seuls ne comptent pas comme exercices faits, et une réponse modifiée doit être vérifiée de nouveau. Le tableau utilise les sauvegardes existantes et ne crée aucune copie. Il se rafraîchit au retour sur l’accueil ou après un changement dans un autre onglet. Les définitions périmées sont exclues.
+
+Cette progression reste propre au navigateur et à l’appareil. Jeff a choisi de conserver ce fonctionnement, sans transfert entre appareils pour l’instant. `node tests/home-progress.cjs` vérifie les états, la reprise réelle, les anciennes signatures d’Abréviations, les changements entre onglets, les données incompatibles ou inaccessibles et les largeurs 320/768/1440 px.
+
 ## Bilan de classe dans le navigateur
 
 [Ouvrir le bilan de classe](https://jefflambert670.github.io/c11-typographie/bilan-classe/). Accessible depuis le lien « Enseignants : bilan de classe » de l’accueil. Sélectionner les PDF des sections souhaitées, créer le bilan et télécharger le fichier Markdown à remettre au LLM. Aucune installation ni compte requis.
