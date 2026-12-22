@@ -29,6 +29,7 @@ def render_paragraph_spacing():
 <div class="cps-paper"><p class="cps-copy" tabindex="0" aria-describedby="cps-keyboard">{escape(sample)}</p><div class="cps-marks" aria-hidden="true"></div></div>
 <div class="rp-btns">
 <button type="button" class="rp-btn" data-close-sign aria-pressed="false">Rapprocher sans joindre</button>
+<button type="button" class="rp-btn" data-unchanged aria-pressed="false">Rien à corriger</button>
 <button type="button" class="rp-btn" data-check>Vérifier mes marques</button>
 <button type="button" class="rp-btn" data-show-spaces aria-pressed="false" hidden>Afficher les espaces</button>
 <button type="button" class="rp-btn" data-reset>Recommencer</button>
@@ -38,10 +39,10 @@ def render_paragraph_spacing():
     return f'''<section class="rp-section cps" id="espaces-justifies" aria-labelledby="cps-title">
 <h3 id="cps-title">Repérer les doubles espaces dans un paragraphe</h3>
 <p>Un paragraphe <strong>justifié</strong> est aligné à gauche et à droite. Le logiciel élargit les blancs entre les mots pour aligner les deux bords. Les espaces peuvent donc être plus larges sur une ligne que sur une autre, sans qu’il y ait d’erreur.</p>
-<ol class="c11-instructions"><li>Compare les blancs entre les mots <strong>sur une même ligne</strong>, pas d’une ligne à l’autre.</li><li>Choisis le signe « Rapprocher sans joindre », puis pose-le sur chaque blanc où tu soupçonnes une double espace. Touche-le de nouveau pour retirer ta marque. Certains paragraphes sont déjà justes.</li><li>Vérifie tes marques. Après la correction seulement, affiche les espaces pour voir ce qu’InDesign montrerait : un point par espace sécable.</li></ol>
+<ol class="c11-instructions"><li>Compare les blancs entre les mots <strong>sur une même ligne</strong>, pas d’une ligne à l’autre.</li><li>Choisis le signe « Rapprocher sans joindre », puis pose-le sur chaque blanc où tu soupçonnes une double espace. Touche-le de nouveau pour retirer ta marque. Si le paragraphe est déjà juste, choisis « Rien à corriger ».</li><li>Vérifie tes marques. Après la correction seulement, affiche les espaces pour voir ce qu’InDesign montrerait : un point par espace sécable.</li></ol>
 <details id="cps-keyboard"><summary>Au clavier</summary><p>Sur le paragraphe, déplace-toi d’un blanc à l’autre avec les flèches. Appuie sur Entrée pour poser ou retirer une marque.</p></details>
 {''.join(cards)}
 <p>Sur papier, un blanc qui paraît large ne suffit pas à prouver qu’une espace a été tapée en trop. <a href="#demo-indesign">Voir la démonstration InDesign</a>.</p>
 <p class="num-sources">Modulo, p.&nbsp;91-93 et 234 · Caractères masqués : <a href="https://www.indiscripts.com/post/2015/10/indesign-hidden-glyphs-as-a-typeface_">InDesign Hidden Regular</a>, Marc Autret, <a href="../assets/InDesignHidden-LICENCE.txt">CC BY-SA</a> · <a href="https://helpx.adobe.com/fr/indesign/desktop/language-and-proofing/glyphs-characters-and-expressions/view-or-show-hidden-characters.html">Adobe : afficher les caractères masqués</a></p>
 <noscript><p>Active JavaScript pour changer l’alignement et afficher les espaces.</p></noscript>
-</section><script defer src="../assets/c11-annotation.js?v=2"></script><script defer src="../assets/c11-div-signs.js?v=3"></script><script defer src="../assets/c11-paragraph-spacing.js?v=7"></script>'''
+</section><script defer src="../assets/c11-annotation.js?v=3"></script><script defer src="../assets/c11-div-signs.js?v=3"></script><script defer src="../assets/c11-paragraph-spacing.js?v=8"></script>'''

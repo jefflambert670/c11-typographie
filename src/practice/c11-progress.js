@@ -25,7 +25,7 @@
   function register(id,group,prompt,solution,why,definition){
     const signature=config.slug==='abreviations'?JSON.stringify([definition,solution,why]):metadata.get(id).revision;
     definitions.set(id,{group,prompt,solution,why,topics:metadata.get(id).notions,code:metadata.get(id).code,cue:metadata.get(id).repere});
-    if(saved.questions[id]?.signature!==signature||window.C11Annotation?.implicitBlankCredit(config.slug,id,saved.questions[id])) saved.questions[id]={signature,state:null,attempts:0,hint:false,revealed:false};
+    if(saved.questions[id]?.signature!==signature||window.C11Annotation?.implicitBlankCredit(id,saved.questions[id])) saved.questions[id]={signature,state:null,attempts:0,hint:false,revealed:false};
     refresh();return saved.questions[id];
   }
   function edit(id,state){

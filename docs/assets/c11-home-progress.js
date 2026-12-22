@@ -15,7 +15,7 @@
       let checked=0,wrong=0,started=false;
       for(const q of section.questions){
         const r=saved?.questions[q.id];
-        if(!r||r.signature!==q.signature||window.C11Annotation.implicitBlankCredit(section.slug,q.id,r))continue;
+        if(!r||r.signature!==q.signature||window.C11Annotation.implicitBlankCredit(q.id,r))continue;
         if(r.state!==null&&r.state!==undefined||r.attempts>0||r.hint||r.revealed)started=true;
         if(r.attempts>0&&!r.dirty&&['correct','wrong'].includes(r.result)){
           checked++;if(r.result==='wrong')wrong++;

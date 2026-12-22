@@ -32,11 +32,20 @@ const renderFeedback=(e,title,rows=[],ok)=>{
  e.replaceChildren(create("p","",title));
  if(rows.length){const ol=create("ol");for(const row of rows){const li=create("li","",row);if(/^(À revoir|Juste|Indice)/u.test(row))li.dataset.result=row.startsWith("Indice")?"pending":row.startsWith("À revoir")?"wrong":"correct";ol.append(li);}e.append(ol);}
 };
-function markResult(node,ok){
+function markResult(node,ok,unanswered=false){
  node.dataset.result=ok===null?"pending":ok?"correct":"wrong";
  let badge=node.querySelector(":scope > .pilot-assessment");
  if(!badge){badge=create("span","pilot-assessment");node.append(badge);}
- badge.textContent=ok===null?"À essayer":ok?"Réponse juste":"À revoir";
+ badge.textContent=unanswered?"Non évaluée":ok===null?"À essayer":ok?"Réponse juste":"À revoir";
+}
+function unchangedButton(label, onChange){
+ const button=control("Rien à corriger",()=>onChange(button.getAttribute("aria-pressed")!=="true"));
+ button.setAttribute("aria-label",label);
+ return button;
+}
+function showDecision(button,confirmed,hasSigns){
+ button.disabled=hasSigns;
+ button.setAttribute("aria-pressed",String(confirmed));
 }
 function clearResult(node){delete node.dataset.result;node.querySelector(":scope > .pilot-assessment")?.remove();}
 const simple=[
@@ -103,12 +112,19 @@ function word(label,index,handler){
 function exercise(host,lines){
  const kind=host.id==='pilot-mini'?'mini':'advanced';
  lines.forEach((q,n)=>tracking?.register(`ital-${kind}-${n+1}`,kind==='mini'?'Choisir les mots':'Pour aller plus loin',q.text,JSON.stringify(q.ital),q.why,q));
- const snapshot=i=>({selected:[...current[i]],hintUsed:hintUsed[i]});
+ const snapshot=i=>({selected:[...current[i]],hintUsed:hintUsed[i],...(confirmed[i]&&{confirmed:true})});
  const current=lines.map((_,i)=>new Set(tracking?.get(`ital-${kind}-${i+1}`).state?.selected||[]));
- const nodes=[],sentences=[],hintUsed=lines.map((_,i)=>tracking?.get(`ital-${kind}-${i+1}`).state?.hintUsed||false);
+ const confirmed=lines.map((_,i)=>Boolean(tracking?.get(`ital-${kind}-${i+1}`).state?.confirmed));
+ const nodes=[],sentences=[],decisions=[],hintUsed=lines.map((_,i)=>tracking?.get(`ital-${kind}-${i+1}`).state?.hintUsed||false);
  const result=feedback(),actions=create("div","pilot-actions");
  for(const [i,line]of lines.entries()){
   const p=create("p","pilot-sentence");sentences.push(p);nodes[i]=[];
+  const update=()=>{
+   if(current[i].size)confirmed[i]=false;
+   showDecision(decisions[i],confirmed[i],current[i].size>0);
+   clearResult(p);result.replaceChildren();tracking?.edit(`ital-${kind}-${i+1}`,snapshot(i));
+  };
+  decisions[i]=unchangedButton(`Phrase ${i+1} : rien à corriger`,value=>{confirmed[i]=value;update();});
   let n=0;
   for(const part of tokens(line.text)){
    if(/^\s+$/u.test(part)){p.append(part);continue;}
@@ -119,29 +135,31 @@ function exercise(host,lines){
     if(current[i].has(k))current[i].delete(k);else current[i].add(k);
     w.dataset.look=current[i].has(k)?"italic":"roman";
     w.setAttribute("aria-pressed",String(current[i].has(k)));
-    clearResult(p);result.replaceChildren();tracking?.edit(`ital-${kind}-${i+1}`,snapshot(i));
+    update();
    });
    w.dataset.look=current[i].has(j)?'italic':'roman';w.setAttribute('aria-pressed',String(current[i].has(j)));
    nodes[i].push(w);placeWord(p,lead,w,tail);
   }
-  host.append(p);
+  showDecision(decisions[i],confirmed[i],current[i].size>0);
+  p.append(" ",decisions[i]);host.append(p);
   const r=tracking?.get(`ital-${kind}-${i+1}`);if(r?.result&&!r.dirty)markResult(p,r.result==='pending'?null:r.result==='correct');
  }
  actions.append(control("Vérifier",()=>{
-  const anyAttempt=current.some(s=>s.size);
   const rows=lines.map((line,i)=>{
-   if(!current[i].size&&(line.ital.length||!anyAttempt)&&!hintUsed[i]){
+   const unanswered=!current[i].size&&!confirmed[i];
+   if(unanswered&&!hintUsed[i]){
     hintUsed[i]=true;markResult(sentences[i],null);tracking?.assess(`ital-${kind}-${i+1}`,snapshot(i),{hint:true,attempt:false});
     return {ok:false,pending:true,message:"Indice. Demande-toi si la phrase parle d’un titre, d’un nom particulier ou d’un mot lui-même. Certaines phrases sont déjà justes. Vérifie encore sans rien choisir pour voir le corrigé."};
    }
-   const ok=line.ital.every(j=>current[i].has(j))&&current[i].size===line.ital.length;
-   markResult(sentences[i],ok);tracking?.assess(`ital-${kind}-${i+1}`,snapshot(i),{ok,attempt:current[i].size>0||!line.ital.length});
-   return {ok,message:`${ok?"Juste":"À revoir"}. ${line.why}`};
+   const ok=!unanswered&&line.ital.every(j=>current[i].has(j))&&current[i].size===line.ital.length;
+   markResult(sentences[i],unanswered?null:ok,unanswered);
+   tracking?.assess(`ital-${kind}-${i+1}`,snapshot(i),{ok,unanswered,attempt:!unanswered});
+   return {ok,unanswered,message:`${unanswered?"Corrigé, phrase non évaluée":ok?"Juste":"À revoir"}. ${line.why}`};
   });
   renderFeedback(result,rows.every(r=>r.ok)?"Toutes tes décisions sont justes.":"Compare tes choix avec ces explications.",rows.map(r=>r.message),rows.every(r=>r.ok));
-  if(rows.every(r=>r.ok||r.pending)&&rows.some(r=>r.pending))result.dataset.result="pending";
+  if(rows.every(r=>r.ok||r.pending||r.unanswered)&&!rows.every(r=>r.ok))result.dataset.result="pending";
  }),control("Recommencer",()=>{
-  for(const s of current)s.clear();hintUsed.fill(false);current.forEach((_,i)=>tracking?.edit(`ital-${kind}-${i+1}`,snapshot(i)));sentences.forEach(clearResult);delete result.dataset.result;
+  for(const s of current)s.clear();hintUsed.fill(false);confirmed.fill(false);decisions.forEach(b=>showDecision(b,false,false));current.forEach((_,i)=>tracking?.edit(`ital-${kind}-${i+1}`,snapshot(i)));sentences.forEach(clearResult);delete result.dataset.result;
   for(const w of nodes.flat()){w.dataset.look="roman";w.setAttribute("aria-pressed","false");}
   result.replaceChildren(create("p","","Texte remis à zéro."));
  }));
@@ -171,9 +189,9 @@ const marks={"ital": {"texte": "<svg class=\"source-underline source-single\" vi
 const proof=document.querySelector("#pilot-proof"),paper=create("div","pilot-paper"),heading=create("div","pilot-line pilot-head");
 heading.append(create("span","","Texte"),create("span","","Marge"));paper.append(heading);
 steps.forEach((q,n)=>tracking?.register(`ital-steps-${n+1}`,'Épreuve sans indices',q.text,JSON.stringify(q.fix),q.why,q));
-const state=steps.map((_,i)=>{const r=tracking?.get(`ital-steps-${i+1}`).state;return {words:new Map(r?.words||[]),margin:new Set(r?.margin||[])};});
-const proofSnapshot=i=>({words:[...state[i].words],margin:[...state[i].margin],hintUsed:proofHintUsed[i]});
-const proofWords=[],margins=[];
+const state=steps.map((_,i)=>{const r=tracking?.get(`ital-steps-${i+1}`).state;return {words:new Map(r?.words||[]),margin:new Set(r?.margin||[]),confirmed:Boolean(r?.confirmed)};});
+const proofSnapshot=i=>({words:[...state[i].words],margin:[...state[i].margin],hintUsed:proofHintUsed[i],...(state[i].confirmed&&{confirmed:true})});
+const proofWords=[],margins=[],proofDecisions=[];
 let mode="";const proofResult=feedback(),alert=create("p","pilot-help");alert.setAttribute("role","status");alert.textContent="Choisis un signe pour commencer.";
 const bank=create("div","pilot-actions");bank.setAttribute("role","group");bank.setAttribute("aria-label","Signes de correction DIV");
 const paint=Object.keys(actionLabels).map(key=>{
@@ -198,8 +216,17 @@ function writeMargin(i){
  for(const value of state[i].margin)el.insertAdjacentHTML("beforeend",marks[value].marge);
  el.setAttribute("aria-label",`Marge, ligne ${i+1}${state[i].margin.size?": "+[...state[i].margin].map(k=>actionLabels[k]).join(", "):""}`);
 }
+function showProofDecision(i){
+ const s=state[i],hasSigns=Boolean(s.words.size||s.margin.size);
+ if(hasSigns)s.confirmed=false;
+ showDecision(proofDecisions[i],s.confirmed,hasSigns);
+}
 for(const [i,line]of steps.entries()){
  const div=create("div","pilot-line"),p=create("p","pilot-line-body");
+ const update=()=>{
+  showProofDecision(i);clearResult(div);proofResult.replaceChildren();tracking?.edit(`ital-steps-${i+1}`,proofSnapshot(i));
+ };
+ proofDecisions[i]=unchangedButton(`Ligne ${i+1} : rien à corriger`,value=>{state[i].confirmed=value;update();});
  proofWords[i]=[];let tick=0;
  for(const part of tokens(line.text)){
   if(/^\s+$/u.test(part)){p.append(part);continue;}
@@ -210,7 +237,7 @@ for(const [i,line]of steps.entries()){
    if(!mode){alert.textContent="Choisis d’abord un signe dans la banque.";return;}
    if(mode==="erase"||state[i].words.get(k)===mode)state[i].words.delete(k);
    else state[i].words.set(k,mode);
-   writeWord(i,k,w);clearResult(div);proofResult.replaceChildren();tracking?.edit(`ital-steps-${i+1}`,proofSnapshot(i));
+   writeWord(i,k,w);update();
   });
   if(line.start.includes(j))w.dataset.look="italic";
   const ink=create("span","pilot-ink");ink.setAttribute("aria-hidden","true");w.append(ink);
@@ -221,31 +248,34 @@ for(const [i,line]of steps.entries()){
   if(mode==="erase")state[i].margin.clear();
   else if(state[i].margin.has(mode))state[i].margin.delete(mode);
   else state[i].margin.add(mode);
-  writeMargin(i);clearResult(div);proofResult.replaceChildren();tracking?.edit(`ital-steps-${i+1}`,proofSnapshot(i));
+  writeMargin(i);update();
  });
+ p.append(" ",proofDecisions[i]);showProofDecision(i);
  m.className="pilot-margin";margins[i]=m;writeMargin(i);div.append(p,m);paper.append(div);proofWords[i].forEach((w,j)=>writeWord(i,j,w));
  const restored=tracking?.get(`ital-steps-${i+1}`);if(restored?.result&&!restored.dirty)markResult(div,restored.result==='pending'?null:restored.result==='correct');
 }
 const proofHintUsed=steps.map((_,i)=>tracking?.get(`ital-steps-${i+1}`).state?.hintUsed||false);
 const proofActions=create("div","pilot-actions");
 proofActions.append(control("Vérifier mes annotations",()=>{
- const anyAttempt=state.some(s=>s.words.size||s.margin.size);
  const rows=steps.map((q,i)=>{
-  if(!state[i].words.size&&!state[i].margin.size&&(Object.keys(q.fix).length||!anyAttempt)&&!proofHintUsed[i]){
+  const s=state[i],unanswered=!s.words.size&&!s.margin.size&&!s.confirmed;
+  if(unanswered&&!proofHintUsed[i]){
    proofHintUsed[i]=true;markResult(paper.children[i],null);tracking?.assess(`ital-steps-${i+1}`,proofSnapshot(i),{hint:true,attempt:false});
    return {ok:false,pending:true,txt:"Indice. Vérifie quels mots doivent être en italique ou en caractères droits. Il faut aussi recopier le signe dans la marge. Certaines lignes sont déjà justes. Vérifie encore sans rien ajouter pour voir le corrigé."};
   }
-  const keys=Object.entries(q.fix),expectedMargin=new Set(Object.values(q.fix)),s=state[i];
+  const keys=Object.entries(q.fix),expectedMargin=new Set(Object.values(q.fix));
   const words=keys.length===s.words.size&&keys.every(([j,k])=>s.words.get(Number(j))===k);
   const margin=expectedMargin.size===s.margin.size&&[...expectedMargin].every(k=>s.margin.has(k));
-  markResult(paper.children[i],words&&margin);tracking?.assess(`ital-steps-${i+1}`,proofSnapshot(i),{ok:words&&margin,attempt:!!(s.words.size||s.margin.size)||!keys.length,detail:words&&!margin?"Report en marge à revoir.":words?"Texte et marge justes.":"Signes dans le texte à revoir."});
-  return {ok:words&&margin,txt:`${words&&margin?"Juste":"À revoir"}. ${q.why}${words&&!margin?" Vérifie le signe en marge.":""}`};
+  const ok=!unanswered&&words&&margin;
+  markResult(paper.children[i],unanswered?null:ok,unanswered);
+  tracking?.assess(`ital-steps-${i+1}`,proofSnapshot(i),{ok,unanswered,attempt:!unanswered,detail:words&&!margin?"Report en marge à revoir.":words?"Texte et marge justes.":"Signes dans le texte à revoir."});
+  return {ok,unanswered,txt:`${unanswered?"Corrigé, ligne non évaluée":ok?"Juste":"À revoir"}. ${q.why}${words&&!margin?" Vérifie le signe en marge.":""}`};
  });
  renderFeedback(proofResult,rows.every(r=>r.ok)?"Toutes les annotations sont justes.":"Voici le corrigé, une ligne à la fois.",rows.map(r=>r.txt),rows.every(r=>r.ok));
- if(rows.every(r=>r.ok||r.pending)&&rows.some(r=>r.pending))proofResult.dataset.result="pending";
+ if(rows.every(r=>r.ok||r.pending||r.unanswered)&&!rows.every(r=>r.ok))proofResult.dataset.result="pending";
 }),control("Recommencer",()=>{
  for(const [i,s]of state.entries()){
-  s.words.clear();s.margin.clear();
+  s.words.clear();s.margin.clear();s.confirmed=false;showProofDecision(i);
   proofWords[i].forEach((w,j)=>writeWord(i,j,w));writeMargin(i);
  }
  mode="";for(const [,btn]of paint)btn.setAttribute("aria-pressed","false");

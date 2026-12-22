@@ -43,15 +43,16 @@ window.C11Annotation = (() => {
       layer.append(mark);
     }
   }
-  // Older versions credited some blank answers when the whole exercise was checked.
-  function implicitBlankCredit(slug, id, record) {
+  // Ignore saved results that the old verification assigned without a response.
+  function implicitBlankCredit(id, record) {
     const state=record?.state;
-    if(record?.result!=="correct"||state?.confirmed)return false;
-    if(slug==="espacements"&&id.startsWith("series-"))
-      return state?.notes?.length===0&&state?.marginNotes?.length===0;
-    if(slug==="nombres"&&id.startsWith("proof-"))
-      return state?.marks?.length===0&&state?.side?.length===0;
-    return false;
+    if(!record?.attempts||!["correct","wrong"].includes(record.result)||!state||state.confirmed)return false;
+    if(id.startsWith("series-"))return state.notes?.length===0&&state.marginNotes?.length===0;
+    if(id.startsWith("proof-"))return state.marks?.length===0&&state.side?.length===0;
+    if(id.startsWith("ital-steps-"))return state.words?.length===0&&state.margin?.length===0;
+    if(id==="workshop-1"&&state.state?.text&&state.state?.margin)
+      return !Object.keys(state.state.text).length&&!Object.keys(state.state.margin).length;
+    return /^(ital-(mini|advanced)-|paragraph-)/u.test(id)&&state.selected?.length===0;
   }
   return { geometry, nearest, overlay, implicitBlankCredit };
 })();

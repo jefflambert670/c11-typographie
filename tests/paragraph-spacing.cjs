@@ -48,6 +48,11 @@ const path=require('node:path');
      assert.equal(await card.getAttribute('data-result'),'pending');
      assert.equal(await card.locator('.cps-answer').isVisible(),false);
      await card.getByRole('button',{name:'Vérifier mes marques'}).click();
+     assert.equal(await card.getAttribute('data-result'),'pending');
+     assert.equal(await card.locator('.cps-answer').isVisible(),true);
+     await card.getByRole('button',{name:'Recommencer'}).click();
+     await card.getByRole('button',{name:'Rien à corriger'}).click();
+     await card.getByRole('button',{name:'Vérifier mes marques'}).click();
     }
     assert.match(await card.locator('.cps-status').textContent(),duplicates?/Toutes les doubles/ : /aucune double/);
     await card.getByRole('button',{name:'Afficher les espaces'}).click();

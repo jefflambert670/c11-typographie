@@ -21,6 +21,7 @@
     });
     const check = card.querySelector("[data-check]");
     const toggle = card.querySelector("[data-show-spaces]");
+    const unchanged = card.querySelector("[data-unchanged]");
     const answer = card.querySelector(".cps-answer");
     const status = card.querySelector(".cps-status");
     const choices = [...card.querySelectorAll("[data-align]")];
@@ -29,7 +30,8 @@
     const id=`paragraph-${++question}`;
     const record=tracking?.register(id,'Paragraphes justifiés',card.querySelector('h4').textContent,answer.textContent,'Repérer les doubles espaces.',value);
     const selected = new Set(record?.state?.selected||[]);
-    const snapshot=()=>({selected:[...selected],hintUsed,alignment:card.dataset.alignment});
+    let confirmed=Boolean(record?.state?.confirmed);
+    const snapshot=()=>({selected:[...selected],hintUsed,alignment:card.dataset.alignment,...(confirmed&&{confirmed})});
     let active = -1,hintUsed=record?.state?.hintUsed||false;
     if(record?.state?.alignment)card.dataset.alignment=record.state.alignment;
     const dotsShown = () => toggle.getAttribute("aria-pressed")==="true";
@@ -60,12 +62,23 @@
       toggle.setAttribute("aria-pressed",String(show));
       toggle.textContent=show?"Masquer les espaces":"Afficher les espaces";
     }
+    function showDecision() {
+      if(selected.size)confirmed=false;
+      unchanged.disabled=selected.size>0||check.disabled;
+      unchanged.setAttribute("aria-pressed",String(confirmed));
+    }
+    unchanged.addEventListener("click",()=>{
+      confirmed=!confirmed;showDecision();
+      delete card.dataset.result;assessment.hidden=true;
+      tracking?.edit(id,snapshot());
+    });
+    showDecision();
     function annotate(index) {
       if (index<0 || check.disabled) return;
       if (sign.getAttribute("aria-pressed")!=="true"){status.textContent="Choisis d’abord le signe « Rapprocher sans joindre ».";return;}
       if (selected.has(index)) selected.delete(index); else selected.add(index);
       delete card.dataset.result;assessment.hidden=true;
-      status.textContent=total(selected.size)+".";
+      showDecision();status.textContent=total(selected.size)+".";
       paint();tracking?.edit(id,snapshot());
     }
     choices.forEach(button=>button.addEventListener("click",()=>{
@@ -93,7 +106,8 @@
     });
     copy.addEventListener("blur",paint);
     check.addEventListener("click",()=>{
-      if(!selected.size&&!hintUsed){
+      const unanswered=!selected.size&&!confirmed;
+      if(unanswered&&!hintUsed){
         hintUsed=true;tracking?.assess(id,snapshot(),{hint:true,attempt:false});card.dataset.result="pending";assessment.textContent="À essayer";assessment.hidden=false;
         status.textContent="Un indice. Compare les blancs sur une même ligne, car la justification peut les élargir. Certains paragraphes sont déjà justes. Vérifie encore sans rien marquer pour voir le corrigé.";
         return;
@@ -104,21 +118,22 @@
         if (b-a>1) {if (marked) found++; else missed++;}
         else if (marked) extra++;
       });
-      tracking?.assess(id,snapshot(),{ok:!missed&&!extra,attempt:selected.size>0||!gaps.some(([a,b])=>b-a>1)});
-      card.dataset.result=missed||extra?"wrong":"correct";
-      assessment.textContent=missed||extra?"À revoir":"Réponse juste";assessment.hidden=false;
-      status.textContent=missed||extra ? `Doubles espaces repérées : ${found}. Oubliées : ${missed}. Marques sur des espaces simples : ${extra}.` :
+      const ok=!unanswered&&!missed&&!extra;
+      tracking?.assess(id,snapshot(),{ok,unanswered,attempt:!unanswered});
+      card.dataset.result=unanswered?"pending":ok?"correct":"wrong";
+      assessment.textContent=unanswered?"Non évalué":ok?"Réponse juste":"À revoir";assessment.hidden=false;
+      status.textContent=unanswered ? "Corrigé affiché. Ce paragraphe reste non évalué." : missed||extra ? `Doubles espaces repérées : ${found}. Oubliées : ${missed}. Marques sur des espaces simples : ${extra}.` :
         found ? "Toutes les doubles espaces sont repérées." : "Bien vu : aucune double espace.";
       answer.hidden=false;
       toggle.hidden=false;
-      check.disabled=true;
+      check.disabled=true;showDecision();
       toggle.focus({preventScroll:true});
       paint();
     });
     toggle.addEventListener("click",()=>{reveal(!dotsShown());paint();});
     card.querySelector("[data-reset]").addEventListener("click",()=>{
       active=-1;selected.clear();check.disabled=false;sign.setAttribute("aria-pressed","false");
-      hintUsed=false;tracking?.edit(id,snapshot());
+      hintUsed=false;confirmed=false;showDecision();tracking?.edit(id,snapshot());
       delete card.dataset.result;assessment.hidden=true;
       reveal(false);toggle.hidden=true;answer.hidden=true;
       status.textContent="Les marques sont effacées.";

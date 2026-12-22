@@ -56,20 +56,17 @@ def render_series(slug):
     rows = [[title,[{**row, 'parts':[{**part,'actions':actions(part,slug)}
                                      for part in row['parts']]} for row in items]] for title,items in rows]
     series_data = json.dumps({'rules': rules, 'series': rows, 'slug': slug}, ensure_ascii=False).replace('<', '\\u003c')
-    script_version = '?v=16' if slug == 'espacements' else '?v=15'
-    decision = '<p>Si une phrase est déjà juste, choisis « Rien à corriger » sous cette phrase.</p>' if slug == 'espacements' else ''
     orientation = '<p>Séries 1 à 4 : les cas courants. Séries 5 à 8 : des cas plus variés, puis un mélange de règles.</p>' if slug == 'capitales' else ''
     if slug == 'coupures':
         orientation = '<p>Le repère ⏎ montre la fin de ligne dans l’épreuve. Il ne fait pas partie du texte imprimé.</p>'
     if slug in {'espacements', 'adressage', 'coupures', 'nombres', 'abreviations'}:
         guide = '#demo-indesign' if slug == 'espacements' else '../espacements/#demo-indesign'
         orientation += f'<p><strong>Comme sur papier :</strong> annote seulement les défauts visibles. Un blanc normal ou un groupe qui tient sur la ligne ne suffit pas pour conclure qu’une espace est du mauvais type. <a href="{guide}">Voir la différence avec InDesign</a>.</p>'
-    annotation_version = 2 if slug == 'nombres' else 1
-    shared = '' if slug == "espacements" else (f'<script defer src="../assets/c11-annotation.js?v={annotation_version}"></script>'
+    shared = '' if slug == "espacements" else ('<script defer src="../assets/c11-annotation.js?v=3"></script>'
         '<script defer src="../assets/c11-div-signs.js?v=3"></script>')
     series = f'''<section class="rp-section" id="series" aria-labelledby="series-title">
 <h3 id="series-title">Séries de 10 phrases</h3>
-<p>Relis dix phrases à la fois. Certaines sont déjà justes.</p>{decision}{orientation}
+<p>Relis dix phrases à la fois. Certaines sont déjà justes.</p><p>Si une phrase est déjà juste, choisis « Rien à corriger » sous cette phrase.</p>{orientation}
 <p>Sur ordinateur, la petite palette suit la phrase que tu pointes ou utilises. Les noms des signes restent dans la banque au début de la série.<span class="cs-palette-mobile-help">Sur petit écran, la palette reste en haut. Fais-la glisser pour voir les autres signes.</span></p>
 <ol class="c11-instructions"><li>Repère une erreur et choisis un signe DIV.</li><li>Pose le signe dans le texte. Pour un passage plus long, sélectionne-le ou utilise « Étendre la sélection ».</li><li>Reporte les signes dans la marge de la même phrase, dans l’ordre du texte. Pour les déplacer, glisse-les ou touche un signe et utilise les flèches.</li><li>Vérifie la série. Le corrigé et les références apparaissent sous chaque phrase.</li></ol>
 <details id="cs-keys"><summary>Au clavier</summary><p>Sur une phrase, utilise les flèches pour parcourir le texte (Maj pour étendre la sélection), puis Entrée pour passer aux commandes.</p></details>
@@ -77,15 +74,14 @@ def render_series(slug):
 <p><a href="../correction-epreuves/">Revoir les signes de correction DIV</a></p>
 <p class="cs-status" role="status" tabindex="-1"></p><div class="cs-host"></div>
 <noscript>Active JavaScript pour faire les séries.</noscript></section>
-<script type="application/json" id="series-data">{series_data}</script>{shared}<script defer src="../assets/c11-series.js{script_version}"></script>'''
+<script type="application/json" id="series-data">{series_data}</script>{shared}<script defer src="../assets/c11-series.js?v=17"></script>'''
     return series_link, series, f'<link rel="stylesheet" href="../assets/c11-series.css?v=15">' + ('<link rel="stylesheet" href="../assets/c11-hidden.css?v=3">' if slug == "espacements" else "")
 
 
 def render_reference(slug, source):
     from report_catalog import section_catalog
     config=json.dumps(section_catalog(slug),ensure_ascii=False).replace('<','\\u003c')
-    progress_version = 6 if slug in {'espacements', 'nombres'} else 5
-    source=source.replace('</head>', '<script id="c11-progress-config" type="application/json">'+config+f'</script><link rel="stylesheet" href="../assets/c11-progress.css?v=2"><script defer src="../assets/c11-progress.js?v={progress_version}"></script></head>',1)
+    source=source.replace('</head>', '<script id="c11-progress-config" type="application/json">'+config+'</script><link rel="stylesheet" href="../assets/c11-progress.css?v=2"><script defer src="../assets/c11-progress.js?v=7"></script></head>',1)
     if slug == 'italiques':
         series_link, series, series_css = render_series(slug)
         before, remainder = source.split('</head>', 1)
@@ -144,7 +140,6 @@ def render_reference(slug, source):
         comparison_link = '<a href="#espaces-justifies">Paragraphes justifiés</a>'
         comparison = render_paragraph_spacing()
         demo = render_hidden_demo()
-    decision = '<p>Si une ligne est déjà juste, choisis « Rien à corriger » sous cette ligne.</p>' if slug == 'nombres' else ''
     practice = f'''
 <div class="rp-workshop" aria-labelledby="exercices">
 <header class="rp-workshop-head">
@@ -157,7 +152,7 @@ def render_reference(slug, source):
 <div class="rp-card"><h4>1. Choisis la bonne réponse</h4><ol class="c11-instructions"><li>Choisis une réponse.</li><li>Lis l’explication.</li><li>Touche « Exemple suivant ».</li></ol><div id="rp-base"></div></div>
 <div class="rp-card"><h4>2. {title2}</h4><div id="rp-middle"></div></div></section>
 <section class="rp-section" id="signes" aria-labelledby="rp-proof-title"><h3 id="rp-proof-title">Épreuve sans indices</h3>
-<p>Comme sur papier, annote seulement les défauts visibles. Certaines lignes sont déjà correctes.</p>{decision}
+<p>Comme sur papier, annote seulement les défauts visibles. Certaines lignes sont déjà correctes.</p><p>Si une ligne est déjà juste, choisis « Rien à corriger » sous cette ligne.</p>
 {f'<p>{additional}</p>' if additional else ''}
 <ol class="c11-instructions"><li>Lis l’épreuve et repère ce qui doit être corrigé.</li><li>Choisis un signe de correction.</li><li>Touche l’endroit à corriger dans le texte.</li><li>Reporte le même signe dans la marge de cette ligne.</li><li>Quand tu as terminé, touche « Vérifier mes annotations ».</li></ol>
 <details class="c11-instruction-help"><summary>Au clavier</summary><ul class="c11-instructions"><li>Tab pour atteindre une ligne ou sa marge.</li><li>← et → pour te déplacer dans la ligne.</li><li>Entrée pour poser le signe.</li></ul></details>
@@ -167,6 +162,6 @@ def render_reference(slug, source):
 {comparison}{series}<noscript><p>Active JavaScript pour faire les activités. Le mémo et ses détails restent accessibles.</p></noscript></div>
 <p class="num-top"><a href="#memo">Revenir au tableau mémo</a></p>
 <script type="application/json" id="rp-data">{config}</script>
-<script defer src="../assets/{PRACTICE_JS}?v={6 if slug == "nombres" else 5}"></script>
+<script defer src="../assets/{PRACTICE_JS}?v=7"></script>
 '''
     return before+details+demo+practice+after

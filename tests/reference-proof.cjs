@@ -17,7 +17,7 @@ const pages=['abreviations','adressage','capitales','coupures','espacements','no
     for(let i=0;i<config.proof.length;i++){
      const {key,pos}=config.proof[i];
      if(!key){
-      if(section==='nombres')await p.getByRole('button',{name:`Ligne ${i+1} : rien à corriger`}).click();
+      await p.getByRole('button',{name:`Ligne ${i+1} : rien à corriger`}).click();
       continue;
      }
      await p.locator('[data-rp-mode="'+key+'"]').click();

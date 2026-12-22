@@ -21,23 +21,16 @@ const url=slug=>pathToFileURL(path.resolve(__dirname,'../docs',slug,'index.html'
    assert.equal(await root.locator('.cs-feedback strong').first().textContent(),'Un indice');
    await root.getByRole('button',{name:'Vérifier la série',exact:true}).click();
    const states=await root.evaluate(root=>{
-    const data=JSON.parse(document.querySelector('#series-data').textContent);
-    return [...root.querySelectorAll('.cs-lines>li')].map((card,i)=>({
-     actual:card.dataset.result,expected:data.slug==='espacements'?'pending':data.series[0][1][i].parts.some(p=>p.actions.length)?'wrong':'correct',
+    return [...root.querySelectorAll('.cs-lines>li')].map(card=>({
+     actual:card.dataset.result,
      badge:card.querySelector('.cs-assessment').textContent,visible:!card.querySelector('.cs-assessment').hidden,
      background:getComputedStyle(card).backgroundColor,
     }));
    });
-   const outcomes={
-    pending:['Non évaluée','rgb(255, 248, 230)'],
-    wrong:['À revoir','rgb(255, 241, 240)'],
-    correct:['Réponse juste','rgb(240, 248, 242)'],
-   };
    for(const state of states){
-    assert.equal(state.actual,state.expected);assert.equal(state.visible,true);
-    assert.deepEqual([state.badge,state.background],outcomes[state.expected]);
+    assert.deepEqual(state,{actual:'pending',badge:'Non évaluée',visible:true,background:'rgb(255, 248, 230)'});
    }
-   if(section==='espacements')assert.ok(await root.locator('.cs-solution-signs').count());
+   assert.ok(await root.locator('.cs-solution-signs').count());
    await root.getByRole('button',{name:'Recommencer cette série',exact:true}).click();
    assert.equal(await root.locator('.cs-lines>li[data-result]').count(),0);
    assert.equal(await root.locator('.cs-assessment:visible').count(),0);
@@ -47,11 +40,8 @@ const url=slug=>pathToFileURL(path.resolve(__dirname,'../docs',slug,'index.html'
     assert.ok(await proof.locator('.rp-row[data-result=pending]').count());
     assert.equal(await proof.locator('.rp-row[data-result=wrong]').count(),0);
     await proof.getByRole('button',{name:'Vérifier mes annotations',exact:true}).click();
-    const statuses=await page.evaluate(requireDecision=>{
-     const data=JSON.parse(document.querySelector('#rp-data').textContent);
-     return [...document.querySelectorAll('#rp-proof .rp-row:not(.rp-head)')].map((row,i)=>[row.dataset.result,requireDecision?'pending':data.proof[i].key?'wrong':'correct']);
-    },section==='nombres');
-    for(const [actual,expected]of statuses)assert.equal(actual,expected);
+    assert.equal(await proof.locator('.rp-row[data-result=pending]').count(),await proof.locator('.rp-line').count());
+    assert.match(await proof.locator('.rp-result').textContent(),/Corrigé, ligne non évaluée/);
     await proof.getByRole('button',{name:'Recommencer',exact:true}).click();
     assert.equal(await proof.locator('.rp-row[data-result]').count(),0);
     const data=await page.locator('#rp-data').evaluate(node=>JSON.parse(node.textContent));
@@ -67,7 +57,8 @@ const url=slug=>pathToFileURL(path.resolve(__dirname,'../docs',slug,'index.html'
     assert.ok(await mini.locator('[data-result=pending]').count());
     assert.equal(await mini.locator('[data-result=wrong]').count(),0);
     await mini.getByRole('button',{name:'Vérifier',exact:true}).click();
-    assert.ok(await mini.locator('[data-result=wrong]').count());
+    assert.match(await mini.locator('.pilot-result').textContent(),/Corrigé, phrase non évaluée/);
+    assert.equal(await mini.locator('[data-result=wrong]').count(),0);
     assert.ok(await mini.locator('.pilot-assessment').count());
     await mini.getByRole('button',{name:'Recommencer',exact:true}).click();
     assert.equal(await mini.locator('.pilot-sentence[data-result]').count(),0);
@@ -75,7 +66,8 @@ const url=slug=>pathToFileURL(path.resolve(__dirname,'../docs',slug,'index.html'
     await proof.getByRole('button',{name:'Vérifier mes annotations',exact:true}).click();
     assert.ok(await proof.locator('.pilot-line[data-result=pending]').count());
     await proof.getByRole('button',{name:'Vérifier mes annotations',exact:true}).click();
-    assert.ok(await proof.locator('.pilot-line[data-result=wrong]').count());
+    assert.equal(await proof.locator('.pilot-line[data-result=pending]').count(),4);
+    assert.match(await proof.locator('.pilot-result').textContent(),/Corrigé, ligne non évaluée/);
    }
    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),section+' '+width);
    if(section==='espacements'){
@@ -84,8 +76,8 @@ const url=slug=>pathToFileURL(path.resolve(__dirname,'../docs',slug,'index.html'
     assert.equal(await paragraph.getAttribute('data-result'),'pending');
     assert.equal(await paragraph.locator('.cps-answer').isVisible(),false);
     await paragraph.getByRole('button',{name:'Vérifier mes marques',exact:true}).click();
-    assert.equal(await paragraph.getAttribute('data-result'),'wrong');
-    assert.equal(await paragraph.locator('.rp-assessment').textContent(),'À revoir');
+    assert.equal(await paragraph.getAttribute('data-result'),'pending');
+    assert.equal(await paragraph.locator('.rp-assessment').textContent(),'Non évalué');
     await paragraph.getByRole('button',{name:'Recommencer',exact:true}).click();
     assert.equal(await paragraph.getAttribute('data-result'),null);
    }

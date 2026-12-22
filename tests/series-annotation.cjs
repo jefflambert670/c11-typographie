@@ -44,7 +44,7 @@ const url=slug=>pathToFileURL(path.resolve(__dirname,'../docs',slug,'index.html'
         const part=row.parts[Number(piece.slice(1,-1))], old=part.choices[part.start];
         ann.push(...part.actions.map(m=>({...m,a:pos+m.a,b:pos+m.b})));pos+=old.length;
        }
-       if(data.slug==='espacements'&&!ann.length)button(card,'Rien à corriger').click();
+       if(!ann.length)button(card,'Rien à corriger').click();
        for(const m of ann.sort((a,b)=>a.a-b.a||a.b-b.b)){
         const tool=document.querySelector(`.cs-bank [data-sign="${m.kind}"]`);
         if(!tool?.querySelector("svg,img"))throw Error('Signe non DIV');

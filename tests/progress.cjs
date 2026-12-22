@@ -70,7 +70,7 @@ const key='c11:abreviations:progress:v1';
   await reopened.goto(url);
   await reopened.locator('#rp-proof .rp-mark').first().waitFor({state:'attached'});
   assert.equal(await reopened.locator('#rp-proof .rp-mark').count(),1);
-  assert.equal(await reopened.locator('#rp-proof .rp-row[data-result=correct]').count(),3);
+  assert.equal(await reopened.locator('#rp-proof .rp-row[data-result=correct]').count(),1);
   assert.match(await reopened.locator('#rp-base .rp-counter').textContent(),/Exemple 2/);
   await reopened.close();
   // The PDF downloads directly, with no print dialog and no saved name.

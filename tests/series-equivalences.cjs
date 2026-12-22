@@ -92,7 +92,7 @@ const sections=['abreviations','adressage','capitales','coupures','espacements',
        const cards=[...root.querySelectorAll('.cs-lines>li')];
        rows.forEach((row,i)=>{
         const annotations=marks(row,mode);
-        if(data.slug==='espacements'&&!annotations.length)button(cards[i],'Rien à corriger').click();
+        if(!annotations.length)button(cards[i],'Rien à corriger').click();
         annotate(cards[i],annotations);
        });
        button(root,'Vérifier la série').click();

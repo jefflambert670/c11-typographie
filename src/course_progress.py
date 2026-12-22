@@ -31,7 +31,7 @@ def attach_course(html):
                        'RE':'Révision des signes','AT':'Texte et marges de l’atelier'},'questions':questions,'quizzes':quizzes}
     config['revision']=revision(config)
     payload=json.dumps(config,ensure_ascii=False).replace('<','\\u003c')
-    before='<script type="application/json" id="c11-progress-config">'+payload+'</script><script src="../assets/c11-progress.js?v=5"></script>'
+    before='<script type="application/json" id="c11-progress-config">'+payload+'</script><script src="../assets/c11-annotation.js?v=3"></script><script src="../assets/c11-progress.js?v=7"></script>'
     html=html.replace('<script>',before+'<script>',1)
     html=html.replace('</head>','<link rel="stylesheet" href="../assets/c11-pratique.css?v=4"><link rel="stylesheet" href="../assets/c11-progress.css?v=2"></head>',1)
     html=html.replace('</body>','<script defer src="../assets/c11-course-progress.js?v=2"></script></body>',1)

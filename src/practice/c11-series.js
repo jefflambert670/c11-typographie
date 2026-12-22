@@ -7,7 +7,6 @@
   const host=root.querySelector(".cs-host"), status=root.querySelector(".cs-status"), controls=root.querySelector(".cs-lots");
   const keys=new Set(data.series.flatMap(([,rows])=>rows.flatMap(row=>row.parts.flatMap(part=>part.actions.flatMap(a=>a.other?[a.kind,a.other[0]]:[a.kind])))));
   const tracking=window.C11Progress;
-  const requireDecision=data.slug==="espacements";
   const questionId=(lot,row)=>`series-${lot+1}-${row+1}`;
   let observer,index=0,paletteCleanup;
   const el=(tag,text,cls)=>{
@@ -179,12 +178,12 @@
       let ready=false;
       let confirmed=Boolean(restored?.confirmed);
       const snapshot=()=>({notes,marginNotes,hintUsed:progress.hintUsed,...(confirmed&&{confirmed})});
-      const unchanged=requireDecision?button("Rien à corriger",()=>{
+      const unchanged=button("Rien à corriger",()=>{
         confirmed=!confirmed;
         feedback.hidden=true;
         renderNotes();
-      }):null;
-      unchanged?.setAttribute("aria-label",`Phrase ${rowIndex+1} : rien à corriger`);
+      });
+      unchanged.setAttribute("aria-label",`Phrase ${rowIndex+1} : rien à corriger`);
       function saveProgress(){
         if(!ready||!tracking)return;
         tracking.edit(id,snapshot());
@@ -263,12 +262,10 @@
       paper.paint=paint;observer?.observe(paper);
       function close(){selected=base=undefined;extending=false;editor.hidden=true;paint();if(activeClose===close)activeClose=null;}
       function renderNotes(){
-        if(unchanged){
-          const hasSigns=Boolean(notes.length||marginNotes.length);
-          if(hasSigns)confirmed=false;
-          unchanged.disabled=hasSigns;
-          unchanged.setAttribute("aria-pressed",String(confirmed));
-        }
+        const hasSigns=Boolean(notes.length||marginNotes.length);
+        if(hasSigns)confirmed=false;
+        unchanged.disabled=hasSigns;
+        unchanged.setAttribute("aria-pressed",String(confirmed));
         saveProgress();
         if(feedback.hidden){delete item.dataset.result;assessment.hidden=true;}
         notes.sort((a,b)=>a.a-b.a||a.b-b.b);
@@ -461,20 +458,17 @@
         if(["Enter"," "].includes(e.key)) (editor.querySelector("textarea")||editor.querySelector("button"))?.focus();
       });
       editor.addEventListener("keydown",e=>{if(e.key==="Escape"){e.preventDefault();close();line.focus({preventScroll:true});}});
-      item.append(assessment,layout,editor,notesList);
-      if(unchanged)item.append(unchanged);
-      item.append(feedback);list.append(item);
+      item.append(assessment,layout,editor,notesList,unchanged,feedback);list.append(item);
       return {id,snapshot,item,assessment,model,feedback,close,progress,confirmed:()=>confirmed,notes:()=>notes,margin:()=>marginNotes};
     });
     const check=button("Vérifier la série",()=>{
       let count=0,pending=0;
-      const anyAttempt=states.some(state=>state.notes().length||state.margin().length);
       states.forEach(({id,snapshot,item,assessment,model,feedback,close,progress,confirmed,notes,margin},n)=>{
         close();
         const placed=notes();
         const hasSigns=Boolean(placed.length||margin().length);
-        const unanswered=requireDecision&&!hasSigns&&!confirmed();
-        if(!hasSigns&&(requireDecision?unanswered:model.marks.length||!anyAttempt)&&!progress.hintUsed){
+        const unanswered=!hasSigns&&!confirmed();
+        if(unanswered&&!progress.hintUsed){
           progress.hintUsed=true;pending++;item.dataset.result="pending";
           assessment.textContent="À essayer";assessment.hidden=false;
           feedback.replaceChildren(el("strong","Un indice"),el("p",hints[data.slug]),
@@ -534,7 +528,7 @@
         if(refs.children.length)feedback.append(refs);
         if(!ok&&!model.marks.length)feedback.append(el("p","La phrase de départ était déjà juste."));
         feedback.hidden=false;
-        tracking?.assess(id,snapshot(),{ok,unanswered,attempt:!unanswered&&(hasSigns||confirmed()||!model.marks.length),detail:!textOK?'Signes dans le texte à revoir.':!marginOK?'Report en marge à revoir.':'Texte et marge justes.'});
+        tracking?.assess(id,snapshot(),{ok,unanswered,attempt:!unanswered,detail:!textOK?'Signes dans le texte à revoir.':!marginOK?'Report en marge à revoir.':'Texte et marge justes.'});
         if(tracking){tracking.get(id).feedback=[...feedback.children].map(n=>n.textContent);tracking.answer(id,tracking.get(id).answer||'Aucune annotation (phrase laissée telle quelle).');}
       });
       status.textContent=`${count} phrases justes sur ${rows.length}. ${pending?`${pending} phrases ont un indice sans leur réponse. `:""}Les phrases à revoir sont indiquées en rouge. Le corrigé apparaît sous les phrases évaluées.`;

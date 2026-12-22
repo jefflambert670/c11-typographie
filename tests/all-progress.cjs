@@ -6,9 +6,50 @@ const http=require('node:http');
 const {pathToFileURL}=require('node:url');
 const slugs=['abreviations','capitales','nombres','espacements','italiques','adressage','coupures','correction-epreuves'];
 const partialCases={
- espacements:{id:'series-1-1',blankIds:['series-1-9','series-1-10'],code:'S1Q1',total:63},
- nombres:{id:'proof-1',blankIds:['proof-4'],code:'EP1',total:54},
+ espacements:{id:'series-1-1',total:63},
+ nombres:{id:'proof-1',total:54},
 };
+const blankProofLines={abreviations:5,capitales:1,espacements:6,adressage:4,coupures:1};
+async function evaluatedIds(page){
+ return page.evaluate(()=>Object.values(JSON.parse(document.querySelector('#c11-progress-config').textContent).questions)
+  .filter(q=>['correct','wrong'].includes(C11Progress.get(q.id).result)).map(q=>q.id));
+}
+async function verifyBlankDecisions(page,slug,initialId){
+ const ids=[initialId];
+ const specs=[];
+ if(slug!=='espacements')specs.push(['#series','Phrase 9 : rien à corriger','Vérifier la série','series-1-9']);
+ if(blankProofLines[slug]){
+  const line=blankProofLines[slug];
+  specs.push(['#rp-proof',`Ligne ${line} : rien à corriger`,'Vérifier mes annotations',`proof-${line}`]);
+ }
+ if(slug==='italiques'){
+  specs.push(['#pilot-mini','Phrase 4 : rien à corriger','Vérifier','ital-mini-4']);
+  specs.push(['#pilot-proof','Ligne 3 : rien à corriger','Vérifier mes annotations','ital-steps-3']);
+  const advanced=page.locator('#pilot-advanced').getByRole('button',{name:'Vérifier',exact:true});
+  await advanced.click();await advanced.click();
+  assert.deepEqual(await evaluatedIds(page),ids);
+ }
+ if(slug==='espacements'){
+  const paragraph=page.locator('.cps-card').nth(3);
+  const check=paragraph.getByRole('button',{name:'Vérifier mes marques'});
+  await check.click();await check.click();
+  assert.deepEqual(await evaluatedIds(page),ids);
+  await paragraph.getByRole('button',{name:'Recommencer'}).click();
+  await paragraph.getByRole('button',{name:'Rien à corriger'}).click();
+  await check.click();
+  ids.push('paragraph-4');
+ }
+ for(const [selector,choice,verify,id] of specs){
+  const host=page.locator(selector);
+  await host.getByRole('button',{name:choice,exact:true}).click();
+  const check=host.getByRole('button',{name:verify,exact:true});
+  await check.click();await check.click();
+  ids.push(id);
+  assert.deepEqual((await evaluatedIds(page)).sort(),[...ids].sort(),slug+' '+selector);
+  assert.equal(await page.evaluate(id=>C11Progress.get(id).attempts,id),1);
+ }
+ return ids;
+}
 async function checkOneAnnotation(page,slug){
  const isSeries=slug==='espacements';
  if(isSeries){
@@ -42,8 +83,7 @@ async function checkOneAnnotation(page,slug){
  for(let n=0;n<2;n++){
   await check.click();
   assert.match(await progress.textContent(),new RegExp(`: 1 questions évaluées sur ${total}\\.`));
-  const credit=await page.evaluate(()=>Object.values(JSON.parse(document.querySelector('#c11-progress-config').textContent).questions)
-   .filter(q=>['correct','wrong'].includes(C11Progress.get(q.id).result)).map(q=>q.id));
+  const credit=await evaluatedIds(page);
   assert.deepEqual(credit,[id],slug+' : une seule réponse évaluée');
  }
 }
@@ -62,13 +102,18 @@ async function checkOneAnnotation(page,slug){
    let id;
    if(slug==='italiques'){
     id='ital-simple-1';await page.locator('#pilot-simple').getByRole('button',{name:'Italique',exact:true}).click();
-    await page.locator('#pilot-mini .pilot-word').first().click();
-    await page.locator('#pilot-mini').getByRole('button',{name:'Vérifier',exact:true}).click();
    }else if(slug==='correction-epreuves'){
     id='course-method-1';await page.locator('#c11-start').click();
     await page.locator('#options button').nth(0).click();await page.locator('#options button').nth(1).click();
     await page.locator('#next').click();
     await page.locator('#c11-tab-review').click();
+    await page.locator('[data-wp-card]').first().click();
+    await page.locator('#wp-proof [data-letter-target]').first().click();
+    await page.locator('#wp-check').click();
+    assert.equal(await page.evaluate(()=>C11Progress.get('workshop-1').result),'wrong');
+    await page.locator('#wp-reset').click();
+    await page.locator('#wp-check').click();await page.locator('#wp-check').click();
+    assert.equal(await page.evaluate(()=>C11Progress.get('workshop-1').result),'pending');
     await page.locator('[data-wp-card]').first().click();
     await page.locator('#wp-proof [data-letter-target]').first().click();
    }else if(partialCases[slug]){
@@ -78,27 +123,30 @@ async function checkOneAnnotation(page,slug){
     id='rp-base-1';
     const correct=await page.locator('#rp-data').evaluate(n=>JSON.parse(n.textContent).base[0][2]);
     await page.locator('#rp-base .rp-options button').nth(correct).click();
-    if(slug==='adressage')await page.locator('#rp-middle .rp-btns').first().locator('button').first().click();
    }
    const before=await page.evaluate(key=>JSON.parse(localStorage.getItem(key)),key);
    assert.ok(before.questions[id].attempts>0,slug);
    await page.reload();
    const after=await page.evaluate(key=>JSON.parse(localStorage.getItem(key)),key);
    assert.deepEqual(after.questions[id],before.questions[id],slug+' restoration');
-   if(slug==='italiques')assert.equal(await page.locator('#pilot-mini .pilot-word[aria-pressed=true]').count(),1);
-   if(partialCases[slug]){
-    const {blankIds,total}=partialCases[slug];
-    // Recreate blank successes saved by the previous version, alongside the genuine mark.
-    await page.evaluate(({key,blankIds,slug})=>{
+   const credited=slug==='correction-epreuves'?[]:await verifyBlankDecisions(page,slug,id);
+   if(credited.length){
+    // Simulate a previously credited blank series row, and a blank proof where applicable.
+    const legacy=[['series-1-10',{notes:[],marginNotes:[]}]];
+    if(slug==='nombres')legacy.push(['proof-4',{marks:[],side:[]}]);
+    if(slug==='italiques')legacy.push(['ital-mini-6',{selected:[]}]);
+    const total=Object.keys(config.questions).length;
+    await page.evaluate(({key,legacy})=>{
      const save=JSON.parse(localStorage.getItem(key));
-     for(const id of blankIds)Object.assign(save.questions[id],{attempts:1,result:'correct',
-      state:slug==='espacements'?{notes:[],marginNotes:[]}:{marks:[],side:[]}});
+     for(const [id,state] of legacy)Object.assign(save.questions[id],{attempts:1,result:'correct',state});
      localStorage.setItem(key,JSON.stringify(save));
-    },{key,blankIds,slug});
+    },{key,legacy});
     await page.goto(process.env.C11_SITE_URL||pathToFileURL(path.resolve(__dirname,'../docs/index.html')).href);
-    assert.equal(await page.locator(`[data-section="${slug}"] .home-progress-count`).textContent(),`1 / ${total}`);
+    assert.equal(await page.locator(`[data-section="${slug}"] .home-progress-count`).textContent(),`${credited.length} / ${total}`);
     await page.locator(`[data-section="${slug}"] a`).click();
-    assert.match(await page.locator('.c11-progress [role=status]').first().textContent(),new RegExp(`: 1 questions évaluées sur ${total}\\.`));
+    await page.locator('.cs-lines > li').first().waitFor({state:'attached'});
+    if(slug!=='italiques')await page.locator('.rp-line').first().waitFor({state:'attached'});
+    assert.deepEqual((await evaluatedIds(page)).sort(),[...credited].sort(),slug+' : reprise');
    }
    if(slug==='correction-epreuves'){
     assert.equal(await page.locator('#wp-proof [data-wp-placement=text]').count(),1);
@@ -117,6 +165,10 @@ async function checkOneAnnotation(page,slug){
     assert.equal(await page.locator('#options button.correct').count(),1);
     assert.equal(await page.locator('#options button.wrong').count(),0);
     assert.equal(await page.locator('#wp-proof [data-wp-placement=text]').count(),1);
+    await page.locator('#c11-tab-review').click();
+    await page.locator('#wp-reset').click();
+    await page.locator('#wp-check').click();await page.locator('#wp-check').click();
+    assert.equal(await page.evaluate(()=>C11Progress.get('workshop-1').result),'pending');
    }
    await page.locator('.c11-progress button').first().click();
    await page.locator('#c11-export-name').fill('Essai fictif');
@@ -124,16 +176,18 @@ async function checkOneAnnotation(page,slug){
    const file=await download;await file.saveAs('/tmp/all-'+slug+'.pdf');
    const pdf=fs.readFileSync('/tmp/all-'+slug+'.pdf').toString('latin1');
    assert.equal((pdf.match(/\/Type \/Page\b/g)||[]).length,2,slug+' PDF pages');
-   if(partialCases[slug]){
+   const questions=Object.entries(config.questions);
+   if(credited.length){
     const loading=pdfjs.getDocument({data:new Uint8Array(fs.readFileSync('/tmp/all-'+slug+'.pdf'))});
     try{
      const pdfDocument=await loading.promise;
      const summary=(await (await pdfDocument.getPage(1)).getTextContent()).items.map(item=>item.str).join(' ');
-     assert.match(summary,new RegExp(`\\b1 questions évaluées sur ${partialCases[slug].total}\\b`));
-     assert.match(summary,/Parmi les 1 bonnes réponses/);
+     assert.match(summary,new RegExp(`\\b${credited.length} questions évaluées sur ${questions.length}\\b`));
+     assert.ok(summary.includes(`Parmi les ${credited.length} bonnes réponses`));
     }finally{await loading.destroy();}
    }
-   manifest[slug]={questions:Object.keys(config.questions).length,filename:file.suggestedFilename()};
+   manifest[slug]={questions:questions.length,title:config.section,
+    codes:questions.filter(([,q])=>credited.includes(q.id)).map(([code])=>code),filename:file.suggestedFilename()};
    assert.ok(!JSON.stringify(after).includes('Essai fictif'));
    console.log(slug+': '+manifest[slug].questions+' questions, reprise et PDF OK');
   }
@@ -159,16 +213,21 @@ async function checkOneAnnotation(page,slug){
    const text=await teacher.locator('#preview').textContent();
    assert.equal((text.match(/^\| (?:[A-Z]+\d+|S\d+Q\d+) \|/gm)||[]).length,Object.values(manifest).reduce((n,s)=>n+s.questions,0));
    for(const title of ['Abréviations','Capitales','Nombres','Espacements','Italiques','Adressage','Coupures','Correction d’épreuves'])assert.ok(text.includes('Bilan de classe, '+title));
-   for(const [slug,title] of [['espacements','Espacements'],['nombres','Nombres']]){
-    const {code,total}=partialCases[slug];
+   for(const {title,codes,questions} of Object.values(manifest)){
+    if(!codes.length)continue;
     const section=text.split('# Bilan de classe, '+title+'\n')[1].split('\n# Bilan de classe, ')[0];
     const summary=section.split('## Résumé')[1].split('## Analyse')[0].split('\n').filter(line=>/^\| \d/u.test(line));
     assert.equal(summary.length,1);
     const counts=summary[0].split('|').slice(1,-1).map(Number);
-    assert.deepEqual(counts.slice(0,6),[1,0,0,0,total-1,0]);
-    const line=section.split('\n').find(row=>row.startsWith(`| ${code} |`));
-    assert.deepEqual(line.split('|').slice(4,11).map(Number),[1,0,0,0,0,0,1]);
+    const afterHelp=codes.includes('DS4')?1:0;
+    assert.deepEqual(counts.slice(0,6),[codes.length-afterHelp,afterHelp,0,0,questions-codes.length,0],title);
+    for(const code of codes){
+     const line=section.split('\n').find(row=>row.startsWith(`| ${code} |`));
+     assert.deepEqual(line.split('|').slice(4,11).map(Number),code==='DS4'?[0,1,0,0,0,0,1]:[1,0,0,0,0,0,1],title+' '+code);
+    }
    }
+   const workshop=text.split('\n').find(row=>row.startsWith('| WP1 |'));
+   assert.deepEqual(workshop.split('|').slice(4,11).map(Number),[0,0,0,0,1,0,0]);
    assert.doesNotMatch(text,/Essai fictif|[0-9a-f]{8}-[0-9a-f-]{27}|\.pdf/i);
    assert.ok(requests.every(r=>r.method==='GET'&&r.body===null));
    assert.equal(await teacher.evaluate(()=>localStorage.length+sessionStorage.length),0);

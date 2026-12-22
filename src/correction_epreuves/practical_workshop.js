@@ -139,7 +139,7 @@ function validate(){
   if(orderError){for(const [key] of entries)if(result.margin[key]==='wp-good')result.margin[key]='wp-order-wrong';issues.push(`Ligne ${line+1}, marge de ${side==='left'?'gauche':'droite'} : commence à la case 1 près du texte, sans laisser de trou, et suis l’ordre des erreurs en allant vers l’extérieur.`);}
  }
  const success=correctText===7&&correctMargin===7&&!issues.length;
- tracking?.assess('workshop-1',snapshot(),{ok:success,attempt:!!(Object.keys(state.text).length||Object.keys(state.margin).length),detail:correctText===7&&!success?'Report en marge à revoir.':'Texte et marges à vérifier.'});
+ tracking?.assess('workshop-1',snapshot(),{ok:success,unanswered:showAnswer,attempt:!showAnswer,detail:correctText===7&&!success?'Report en marge à revoir.':'Texte et marges à vérifier.'});
  selected=null;erasing=false;assessment=result;render();root.dataset.result=success?'success':'checked';
  const feedback=$('wp-feedback');feedback.hidden=false;feedback.classList.toggle('success',success);
  feedback.innerHTML='<h3>'+(success?'Tu as corrigé toute l’épreuve!':'Regarde tes placements')+'</h3><p><strong>'+correctText+' / 7 repérages</strong> dans le texte · <strong>'+correctMargin+' / 7 rectifications</strong> sur la bonne ligne.</p>'+(success?'<p>Les indications suivent aussi le bon ordre dans chaque marge.</p>':'<p>Vert : bon emplacement. Rouge : à revoir. Orange : ordre à revoir ou repérage manquant.</p><ul>'+issues.map(s=>'<li>'+escape(s)+'</li>').join('')+'</ul>');
