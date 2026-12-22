@@ -15,7 +15,11 @@ const pages=['abreviations','adressage','capitales','coupures','espacements','no
     await p.goto(pathToFileURL(path.resolve(__dirname,'../docs',section,'index.html')).href+'#signes');
     const config=await p.locator('#rp-data').evaluate(e=>JSON.parse(e.textContent));
     for(let i=0;i<config.proof.length;i++){
-     const {key,pos}=config.proof[i];if(!key)continue;
+     const {key,pos}=config.proof[i];
+     if(!key){
+      if(section==='nombres')await p.getByRole('button',{name:`Ligne ${i+1} : rien à corriger`}).click();
+      continue;
+     }
      await p.locator('[data-rp-mode="'+key+'"]').click();
      const row=p.locator('.rp-line').nth(i);
      const metrics=await row.evaluate((el,{pos,key})=>{

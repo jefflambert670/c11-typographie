@@ -25,7 +25,7 @@
   function register(id,group,prompt,solution,why,definition){
     const signature=config.slug==='abreviations'?JSON.stringify([definition,solution,why]):metadata.get(id).revision;
     definitions.set(id,{group,prompt,solution,why,topics:metadata.get(id).notions,code:metadata.get(id).code,cue:metadata.get(id).repere});
-    if(saved.questions[id]?.signature!==signature) saved.questions[id]={signature,state:null,attempts:0,hint:false,revealed:false};
+    if(saved.questions[id]?.signature!==signature||window.C11Annotation?.implicitBlankCredit(config.slug,id,saved.questions[id])) saved.questions[id]={signature,state:null,attempts:0,hint:false,revealed:false};
     refresh();return saved.questions[id];
   }
   function edit(id,state){
@@ -34,14 +34,14 @@
     r.result=state!==null?'unverified':undefined;
     persist();
   }
-  function assess(id,state,{ok,hint=false,attempt=true,detail='',aid=false,revealed=true}){
+  function assess(id,state,{ok,hint=false,attempt=true,detail='',aid=false,revealed=true,unanswered=false}){
     const r=saved.questions[id],signature=JSON.stringify(state);
     const priorHelp=r.hint||r.revealed;
     const newAttempt=attempt && signature!==r.lastAttempt;
     if(newAttempt){r.attempts++;r.lastAttempt=signature;}
     if(ok && (newAttempt||!r.success))r.success={attempt:r.attempts,help:priorHelp};
     r.state=structuredClone(state);r.hint=r.hint||hint||aid;
-    r.revealed=r.revealed||(!hint&&revealed);r.result=hint?'pending':ok?'correct':'wrong';
+    r.revealed=r.revealed||(!hint&&revealed);r.result=hint||unanswered?'pending':ok?'correct':'wrong';
     r.detail=detail;r.dirty=false;persist();
   }
   const topics=config.notions;

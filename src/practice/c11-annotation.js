@@ -43,5 +43,15 @@ window.C11Annotation = (() => {
       layer.append(mark);
     }
   }
-  return { geometry, nearest, overlay };
+  // Older versions credited some blank answers when the whole exercise was checked.
+  function implicitBlankCredit(slug, id, record) {
+    const state=record?.state;
+    if(record?.result!=="correct"||state?.confirmed)return false;
+    if(slug==="espacements"&&id.startsWith("series-"))
+      return state?.notes?.length===0&&state?.marginNotes?.length===0;
+    if(slug==="nombres"&&id.startsWith("proof-"))
+      return state?.marks?.length===0&&state?.side?.length===0;
+    return false;
+  }
+  return { geometry, nearest, overlay, implicitBlankCredit };
 })();

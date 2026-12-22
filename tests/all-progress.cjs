@@ -5,9 +5,52 @@ const fs=require('node:fs');
 const http=require('node:http');
 const {pathToFileURL}=require('node:url');
 const slugs=['abreviations','capitales','nombres','espacements','italiques','adressage','coupures','correction-epreuves'];
+const partialCases={
+ espacements:{id:'series-1-1',blankIds:['series-1-9','series-1-10'],code:'S1Q1',total:63},
+ nombres:{id:'proof-1',blankIds:['proof-4'],code:'EP1',total:54},
+};
+async function checkOneAnnotation(page,slug){
+ const isSeries=slug==='espacements';
+ if(isSeries){
+  const first=page.locator('.cs-lines>li').first();
+  await page.locator('.cs-bank [data-sign="join"]').click();
+  await first.locator('.cs-sentence').evaluate(line=>{
+   const at=line.textContent.indexOf(' ,');
+   if(at<0)throw Error('Espace avant la virgule introuvable');
+   const range=document.createRange();
+   range.setStart(line.firstChild,at);range.setEnd(line.firstChild,at+1);
+   getSelection().removeAllRanges();getSelection().addRange(range);
+   line.click();
+  });
+  await first.getByRole('button',{name:'Poser le signe',exact:true}).click();
+  await first.getByRole('button',{name:'Reporter le signe, marge de la phrase 1',exact:true}).click();
+ }else{
+  const first=page.locator('#rp-proof .rp-row').nth(1);
+  await page.locator('[data-rp-mode="nbsp"]').click();
+  await first.locator('.rp-line').evaluate(line=>{
+   const node=line.querySelector('.rp-text').firstChild;
+   const at=node.textContent.indexOf('kg');
+   const range=document.createRange();range.setStart(node,at);range.setEnd(node,at+1);
+   const box=range.getBoundingClientRect();
+   line.dispatchEvent(new MouseEvent('click',{bubbles:true,clientX:box.left+.2,clientY:(box.top+box.bottom)/2}));
+  });
+  await first.locator('.rp-margin').click();
+ }
+ const check=page.getByRole('button',{name:isSeries?'Vérifier la série':'Vérifier mes annotations',exact:true});
+ const {id,total}=partialCases[slug];
+ const progress=page.locator('.c11-progress [role=status]').first();
+ for(let n=0;n<2;n++){
+  await check.click();
+  assert.match(await progress.textContent(),new RegExp(`: 1 questions évaluées sur ${total}\\.`));
+  const credit=await page.evaluate(()=>Object.values(JSON.parse(document.querySelector('#c11-progress-config').textContent).questions)
+   .filter(q=>['correct','wrong'].includes(C11Progress.get(q.id).result)).map(q=>q.id));
+  assert.deepEqual(credit,[id],slug+' : une seule réponse évaluée');
+ }
+}
 (async()=>{
  const browser=await chromium.launch({channel:'chrome',headless:true});
  try{
+  const pdfjs=await import('pdfjs-dist/legacy/build/pdf.mjs');
   const page=await browser.newPage(),errors=[];
   page.on('pageerror',e=>errors.push(e.message));
   const manifest={};
@@ -28,15 +71,14 @@ const slugs=['abreviations','capitales','nombres','espacements','italiques','adr
     await page.locator('#c11-tab-review').click();
     await page.locator('[data-wp-card]').first().click();
     await page.locator('#wp-proof [data-letter-target]').first().click();
+   }else if(partialCases[slug]){
+    id=partialCases[slug].id;
+    await checkOneAnnotation(page,slug);
    }else{
     id='rp-base-1';
     const correct=await page.locator('#rp-data').evaluate(n=>JSON.parse(n.textContent).base[0][2]);
     await page.locator('#rp-base .rp-options button').nth(correct).click();
     if(slug==='adressage')await page.locator('#rp-middle .rp-btns').first().locator('button').first().click();
-    if(slug==='espacements'){
-     const card=page.locator('.cps-card').first();await card.locator('[data-close-sign]').click();
-     await card.locator('.cps-copy').press('Home');await card.locator('.cps-copy').press('Enter');
-    }
    }
    const before=await page.evaluate(key=>JSON.parse(localStorage.getItem(key)),key);
    assert.ok(before.questions[id].attempts>0,slug);
@@ -44,7 +86,20 @@ const slugs=['abreviations','capitales','nombres','espacements','italiques','adr
    const after=await page.evaluate(key=>JSON.parse(localStorage.getItem(key)),key);
    assert.deepEqual(after.questions[id],before.questions[id],slug+' restoration');
    if(slug==='italiques')assert.equal(await page.locator('#pilot-mini .pilot-word[aria-pressed=true]').count(),1);
-   if(slug==='espacements')assert.equal(await page.locator('.cps-card').first().locator('.cps-stroke').count(),1);
+   if(partialCases[slug]){
+    const {blankIds,total}=partialCases[slug];
+    // Recreate blank successes saved by the previous version, alongside the genuine mark.
+    await page.evaluate(({key,blankIds,slug})=>{
+     const save=JSON.parse(localStorage.getItem(key));
+     for(const id of blankIds)Object.assign(save.questions[id],{attempts:1,result:'correct',
+      state:slug==='espacements'?{notes:[],marginNotes:[]}:{marks:[],side:[]}});
+     localStorage.setItem(key,JSON.stringify(save));
+    },{key,blankIds,slug});
+    await page.goto(process.env.C11_SITE_URL||pathToFileURL(path.resolve(__dirname,'../docs/index.html')).href);
+    assert.equal(await page.locator(`[data-section="${slug}"] .home-progress-count`).textContent(),`1 / ${total}`);
+    await page.locator(`[data-section="${slug}"] a`).click();
+    assert.match(await page.locator('.c11-progress [role=status]').first().textContent(),new RegExp(`: 1 questions évaluées sur ${total}\\.`));
+   }
    if(slug==='correction-epreuves'){
     assert.equal(await page.locator('#wp-proof [data-wp-placement=text]').count(),1);
     assert.match(await page.locator('#count').textContent(),/Question 2/);
@@ -69,6 +124,15 @@ const slugs=['abreviations','capitales','nombres','espacements','italiques','adr
    const file=await download;await file.saveAs('/tmp/all-'+slug+'.pdf');
    const pdf=fs.readFileSync('/tmp/all-'+slug+'.pdf').toString('latin1');
    assert.equal((pdf.match(/\/Type \/Page\b/g)||[]).length,2,slug+' PDF pages');
+   if(partialCases[slug]){
+    const loading=pdfjs.getDocument({data:new Uint8Array(fs.readFileSync('/tmp/all-'+slug+'.pdf'))});
+    try{
+     const pdfDocument=await loading.promise;
+     const summary=(await (await pdfDocument.getPage(1)).getTextContent()).items.map(item=>item.str).join(' ');
+     assert.match(summary,new RegExp(`\\b1 questions évaluées sur ${partialCases[slug].total}\\b`));
+     assert.match(summary,/Parmi les 1 bonnes réponses/);
+    }finally{await loading.destroy();}
+   }
    manifest[slug]={questions:Object.keys(config.questions).length,filename:file.suggestedFilename()};
    assert.ok(!JSON.stringify(after).includes('Essai fictif'));
    console.log(slug+': '+manifest[slug].questions+' questions, reprise et PDF OK');
@@ -95,6 +159,16 @@ const slugs=['abreviations','capitales','nombres','espacements','italiques','adr
    const text=await teacher.locator('#preview').textContent();
    assert.equal((text.match(/^\| (?:[A-Z]+\d+|S\d+Q\d+) \|/gm)||[]).length,Object.values(manifest).reduce((n,s)=>n+s.questions,0));
    for(const title of ['Abréviations','Capitales','Nombres','Espacements','Italiques','Adressage','Coupures','Correction d’épreuves'])assert.ok(text.includes('Bilan de classe, '+title));
+   for(const [slug,title] of [['espacements','Espacements'],['nombres','Nombres']]){
+    const {code,total}=partialCases[slug];
+    const section=text.split('# Bilan de classe, '+title+'\n')[1].split('\n# Bilan de classe, ')[0];
+    const summary=section.split('## Résumé')[1].split('## Analyse')[0].split('\n').filter(line=>/^\| \d/u.test(line));
+    assert.equal(summary.length,1);
+    const counts=summary[0].split('|').slice(1,-1).map(Number);
+    assert.deepEqual(counts.slice(0,6),[1,0,0,0,total-1,0]);
+    const line=section.split('\n').find(row=>row.startsWith(`| ${code} |`));
+    assert.deepEqual(line.split('|').slice(4,11).map(Number),[1,0,0,0,0,0,1]);
+   }
    assert.doesNotMatch(text,/Essai fictif|[0-9a-f]{8}-[0-9a-f-]{27}|\.pdf/i);
    assert.ok(requests.every(r=>r.method==='GET'&&r.body===null));
    assert.equal(await teacher.evaluate(()=>localStorage.length+sessionStorage.length),0);

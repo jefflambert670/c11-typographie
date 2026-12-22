@@ -189,6 +189,8 @@
   }
 
   const proof = document.getElementById("rp-proof");
+  const progressConfig=document.getElementById("c11-progress-config");
+  const requireDecision=progressConfig&&JSON.parse(progressConfig.textContent).slug==="nombres";
   const paper = el("div", "rp-paper");
   const head = el("div", "rp-row rp-head");
   head.append(el("span", "", "Texte"), el("span", "", "Marge"));
@@ -297,8 +299,16 @@
     for (const key of m.side) m.margin.insertAdjacentHTML("beforeend", signs[key].marge);
     m.margin.setAttribute("aria-label", `Marge, ligne ${m.index+1}${m.side.size ? ": " + [...m.side].map(k => signs[k].label).join(", ") : ""}`);
   }
-  function proofSnapshot(m){return {marks:[...m.marks],side:[...m.side],hintUsed:m.hintUsed};}
+  function proofSnapshot(m){return {marks:[...m.marks],side:[...m.side],hintUsed:m.hintUsed,...(m.confirmed&&{confirmed:true})};}
+  function updateDecision(m){
+    if(!m.unchanged)return;
+    const hasSigns=Boolean(m.marks.size||m.side.size);
+    if(hasSigns)m.confirmed=false;
+    m.unchanged.disabled=hasSigns;
+    m.unchanged.setAttribute("aria-pressed",String(m.confirmed));
+  }
   function saveProof(m){
+    updateDecision(m);
     tracking?.edit(m.id,proofSnapshot(m));
     tracking?.answer(m.id,[...m.marks.values()].map(x=>`${signs[x.key].label} sur « ${m.text.slice(x.point.a,x.point.b)||'point d’insertion '+x.point.a} »`).join('; ')+`. Marge : ${[...m.side].map(k=>signs[k].label).join(', ')||'aucun report'}`);
   }
@@ -341,7 +351,18 @@
       margin(m);saveProof(m);
       feedback.replaceChildren();
     }, "rp-margin");
+    if(requireDecision){
+      m.confirmed=Boolean(record?.state?.confirmed);
+      m.unchanged=control("Rien à corriger",()=>{
+        m.confirmed=!m.confirmed;
+        delete m.row.dataset.result;m.assessment.hidden=true;
+        feedback.replaceChildren();saveProof(m);
+      });
+      m.unchanged.setAttribute("aria-label",`Ligne ${index+1} : rien à corriger`);
+      body.append(m.unchanged);
+    }
     body.addEventListener("click", event => {
+      if(event.target.closest("button"))return;
       m.keyboard = false;
       if (!mode) { status.textContent = "Choisis d’abord un signe."; return; }
       const point = nearest(m, mode, event.clientX, event.clientY);
@@ -349,6 +370,7 @@
       change(m, point);
     });
     body.addEventListener("keydown", event => {
+      if(event.target.closest("button"))return;
       if (!["ArrowLeft","ArrowRight","Home","End","Enter"," "].includes(event.key)) return;
       if (!mode) { if (event.key === "Enter" || event.key === " ") status.textContent = "Choisis d’abord un signe."; return; }
       event.preventDefault();
@@ -370,7 +392,7 @@
     body.addEventListener("blur", () => { m.keyboard = false; drawCaret(m); });
     if(record?.state){m.marks=new Map(record.state.marks);m.side=new Set(record.state.side);m.hintUsed=record.state.hintUsed;}
     if(record?.result && !record.dirty){m.row.dataset.result=record.result;m.assessment.hidden=false;m.assessment.textContent=record.result==='pending'?'À essayer':record.result==='correct'?'Réponse juste':'À revoir';}
-    margin(m);
+    margin(m);updateDecision(m);
     models.push(m);
     row.append(body,m.margin);
     paper.append(row);
@@ -380,7 +402,9 @@
     const anyAttempt=models.some(m=>m.marks.size||m.side.size);
     const rows = data.proof.map((line,i)=>{
       const m = models[i];
-      if(!m.marks.size&&!m.side.size&&(line.key||!anyAttempt)&&!m.hintUsed){
+      const hasSigns=Boolean(m.marks.size||m.side.size);
+      const unanswered=requireDecision&&!hasSigns&&!m.confirmed;
+      if(!hasSigns&&(requireDecision?unanswered:line.key||!anyAttempt)&&!m.hintUsed){
         m.hintUsed=true;m.row.dataset.result="pending";
         tracking?.assess(m.id,proofSnapshot(m),{hint:true,attempt:false});
         m.assessment.textContent="À essayer";m.assessment.hidden=false;
@@ -388,18 +412,19 @@
       }
       const mark = !line.key ? !m.marks.size : m.marks.size === 1 && m.marks.get(line.pos)?.key === line.key;
       const marginOk = !line.key ? !m.side.size : m.side.size === 1 && m.side.has(line.key);
-      tracking?.assess(m.id,proofSnapshot(m),{ok:mark&&marginOk,attempt:Boolean(m.marks.size||m.side.size)||!line.key,detail:!mark?'Signes dans le texte à revoir.':!marginOk?'Report en marge à revoir.':'Texte et marge justes.'});
+      const ok=mark&&marginOk&&!unanswered;
+      tracking?.assess(m.id,proofSnapshot(m),{ok,unanswered,attempt:!unanswered&&(hasSigns||m.confirmed||!line.key),detail:!mark?'Signes dans le texte à revoir.':!marginOk?'Report en marge à revoir.':'Texte et marge justes.'});
       if(tracking&&!tracking.get(m.id).answer)tracking.answer(m.id,'Aucune annotation (ligne laissée telle quelle).');
-      m.row.dataset.result=mark&&marginOk?"correct":"wrong";
-      m.assessment.textContent=mark&&marginOk?"Réponse juste":"À revoir";m.assessment.hidden=false;
-      return {ok:mark && marginOk, text:`${mark && marginOk ? "Juste" : "À revoir"}. ${line.why}${mark && !marginOk ? " Vérifie le signe en marge." : ""}`};
+      m.row.dataset.result=unanswered?"pending":ok?"correct":"wrong";
+      m.assessment.textContent=unanswered?"Non évaluée":ok?"Réponse juste":"À revoir";m.assessment.hidden=false;
+      return {ok, text:`${unanswered?"Corrigé, ligne non évaluée":ok?"Juste":"À revoir"}. ${line.why}${mark && !marginOk ? " Vérifie le signe en marge." : ""}`};
     });
     output(feedback, rows.every(x=>x.ok) ? "Toutes les annotations sont justes." : rows.some(x=>x.pending)?"Un indice pour les lignes sans tentative. Leur réponse n’est pas encore affichée.":"Voici le corrigé, une ligne à la fois.", rows.map(x=>x.text), rows.every(x=>x.ok));
     if(rows.every(x=>x.ok||x.pending)&&rows.some(x=>x.pending))feedback.dataset.result="pending";
   }), control("Recommencer", () => {
     for (const m of models) {
       m.marks.clear();m.side.clear();m.cursor=0;m.keyboard=false;
-      m.hintUsed=false;
+      m.hintUsed=false;m.confirmed=false;
       delete m.row.dataset.result;m.assessment.hidden=true;
       drawMarks(m);drawCaret(m);margin(m);saveProof(m);
     }

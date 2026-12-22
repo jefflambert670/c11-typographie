@@ -90,7 +90,11 @@ const sections=['abreviations','adressage','capitales','coupures','espacements',
        root.querySelectorAll('.cs-lots button')[lot].click();
        button(root,'Recommencer cette série').click();
        const cards=[...root.querySelectorAll('.cs-lines>li')];
-       rows.forEach((row,i)=>annotate(cards[i],marks(row,mode)));
+       rows.forEach((row,i)=>{
+        const annotations=marks(row,mode);
+        if(data.slug==='espacements'&&!annotations.length)button(cards[i],'Rien à corriger').click();
+        annotate(cards[i],annotations);
+       });
        button(root,'Vérifier la série').click();
        for(const [i,card] of cards.entries()){
         const feedback=card.querySelector('.cs-feedback strong').textContent;
