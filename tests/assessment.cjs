@@ -23,16 +23,21 @@ const url=slug=>pathToFileURL(path.resolve(__dirname,'../docs',slug,'index.html'
    const states=await root.evaluate(root=>{
     const data=JSON.parse(document.querySelector('#series-data').textContent);
     return [...root.querySelectorAll('.cs-lines>li')].map((card,i)=>({
-     actual:card.dataset.result,expected:data.series[0][1][i].parts.some(p=>p.actions.length)?'wrong':'correct',
+     actual:card.dataset.result,expected:data.slug==='espacements'?'pending':data.series[0][1][i].parts.some(p=>p.actions.length)?'wrong':'correct',
      badge:card.querySelector('.cs-assessment').textContent,visible:!card.querySelector('.cs-assessment').hidden,
      background:getComputedStyle(card).backgroundColor,
     }));
    });
+   const outcomes={
+    pending:['Non évaluée','rgb(255, 248, 230)'],
+    wrong:['À revoir','rgb(255, 241, 240)'],
+    correct:['Réponse juste','rgb(240, 248, 242)'],
+   };
    for(const state of states){
     assert.equal(state.actual,state.expected);assert.equal(state.visible,true);
-    assert.equal(state.badge,state.expected==='wrong'?'À revoir':'Réponse juste');
-    assert.equal(state.background,state.expected==='wrong'?'rgb(255, 241, 240)':'rgb(240, 248, 242)');
+    assert.deepEqual([state.badge,state.background],outcomes[state.expected]);
    }
+   if(section==='espacements')assert.ok(await root.locator('.cs-solution-signs').count());
    await root.getByRole('button',{name:'Recommencer cette série',exact:true}).click();
    assert.equal(await root.locator('.cs-lines>li[data-result]').count(),0);
    assert.equal(await root.locator('.cs-assessment:visible').count(),0);
@@ -42,10 +47,10 @@ const url=slug=>pathToFileURL(path.resolve(__dirname,'../docs',slug,'index.html'
     assert.ok(await proof.locator('.rp-row[data-result=pending]').count());
     assert.equal(await proof.locator('.rp-row[data-result=wrong]').count(),0);
     await proof.getByRole('button',{name:'Vérifier mes annotations',exact:true}).click();
-    const statuses=await page.evaluate(()=>{
+    const statuses=await page.evaluate(requireDecision=>{
      const data=JSON.parse(document.querySelector('#rp-data').textContent);
-     return [...document.querySelectorAll('#rp-proof .rp-row:not(.rp-head)')].map((row,i)=>[row.dataset.result,data.proof[i].key?'wrong':'correct']);
-    });
+     return [...document.querySelectorAll('#rp-proof .rp-row:not(.rp-head)')].map((row,i)=>[row.dataset.result,requireDecision?'pending':data.proof[i].key?'wrong':'correct']);
+    },section==='nombres');
     for(const [actual,expected]of statuses)assert.equal(actual,expected);
     await proof.getByRole('button',{name:'Recommencer',exact:true}).click();
     assert.equal(await proof.locator('.rp-row[data-result]').count(),0);
