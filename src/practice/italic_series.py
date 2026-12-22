@@ -60,7 +60,7 @@ SERIES = [
         row('Une fanfare termine le concert avec un morceau en {0} mineur.', s('ré', 'note', True, True)),
     ]),
     ('Distinguer deux rôles dans la même phrase', [
-        row('La fiche oppose le mot {0}, qui contient deux accents, à la {1} sur laquelle on pose les livres.', s('étagère', 'word'), s('étagère', 'ordinary', False)),
+        row('La fiche oppose le mot {0}, où se placent deux accents, à l’{1} sur laquelle on pose les livres.', s('étagère', 'word'), s('étagère', 'ordinary', False)),
         row('La revue {0} publie l’article {1} dans son numéro de septembre.', s('Les Débrouillards', 'title'), s('« Un jardin sur le toit »', 'part', False)),
         row('Dans le conducteur, {0} indique le geste, tandis que {1} est la réplique.', s('(Il baisse la voix.)', 'stage'), s('Je reviens ce soir.', 'reply', False)),
         row('Pour le concert, le cor doit jouer en {0} {1}, puis attendre le signal.', s('si', 'note'), s('bémol', 'alteration', False)),

@@ -52,6 +52,15 @@ def cue(text):
     return text.replace('⏎','/').replace('\u00ad','-')[:14]
 def revision(value):
     return hashlib.sha256(json.dumps(value,ensure_ascii=False,sort_keys=True).encode()).hexdigest()[:12]
+# Ces retouches de texte conservent les réponses, les signes et le barème.
+# Garder la révision publiée pour que les progrès et les PDF restent valides.
+EQUIVALENT_QUESTION_REVISIONS = {
+    ('espacements', 'rp-advanced-3', '1a709360ef27'): '52b6ce1804c9',
+    ('espacements', 'proof-5', '79527c8e766d'): 'e4c025ef4d21',
+    ('nombres', 'rp-advanced-1', 'd8eb3fddc508'): '5be73dc116e2',
+    ('italiques', 'series-3-1', 'a6474ba3b2a0'): '2b19b7e919f1',
+}
+
 def js_array(source,name):
     raw=re.search(r'const '+name+r'\s*=\s*(\[.*?\n\]);',source,re.S)[1]
     return json.loads(re.sub(r'([{,])\s*(\w+)\s*:',r'\1"\2":',raw))
@@ -80,7 +89,9 @@ def section_catalog(slug):
     topics={'G':'Décisions en contexte','A':'Associations et ordre','EP':'Signes dans le texte et en marge'}
     questions={}
     def add(code,id,group,text,tags,definition):
-        questions[code]={'id':id,'group':group,'repere':cue(text),'notions':list(dict.fromkeys(tags)), 'revision':revision(definition)}
+        question_revision = revision(definition)
+        published_revision = EQUIVALENT_QUESTION_REVISIONS.get((slug, id, question_revision), question_revision)
+        questions[code]={'id':id,'group':group,'repere':cue(text),'notions':list(dict.fromkeys(tags)), 'revision':published_revision}
     rules,series=SERIES_BY_SECTION[slug]
     for key,(number,_,why) in rules.items():
         tag='R'+str(number) if str(number).isdigit() else 'EP'

@@ -2,11 +2,11 @@
 RULES = {
     'little': (1, '247', 'Dans une phrase ordinaire du C11, écris les nombres de un à dix en lettres. Le manuel présente cette limite comme un choix possible, et non comme la seule règle.'),
     'start': (3, '252-253', 'Au début d’une phrase, écris le nombre en lettres. Tu peux aussi changer l’ordre de la phrase pour placer le nombre plus loin.'),
-    'groups': (4, '257-258', 'Pour une quantité, sépare les chiffres par groupes de trois. Commence à la virgule.'),
+    'groups': (4, '257-258', 'Dans cette quantité, sépare les chiffres par groupes de trois avec une fine insécable. Commence à la virgule. Pour quatre chiffres, le regroupement est facultatif en texte courant.'),
     'id': (5, '258', 'Ce numéro sert à reconnaître un élément, pas à compter une quantité. Garde ses chiffres ensemble, sans espaces.'),
     'year': (12, '258', 'Écris l’année d’un seul bloc, sans espaces entre les chiffres.'),
     'price': (6, '257-258', 'En français, utilise une virgule pour les décimales. Place le symbole du dollar après le montant, avec une espace insécable pour les garder ensemble.'),
-    'hours': (10, '250-252', 'Dans une phrase, écris h en minuscule pour l’heure. Une espace insécable garde le nombre d’heures avec ce symbole.'),
+    'hours': (10, '250-252', 'En texte courant, écris h en minuscule pour l’heure. Une espace insécable garde le nombre d’heures avec ce symbole.'),
     'date': (10, '118 et 251', 'Seul le premier jour du mois prend les lettres en exposant : 1ᵉʳ. Pour les autres jours, écris le nombre seul.'),
     'unit': (11, '120-121', 'Devant un symbole d’unité, écris le nombre en chiffres. Une espace insécable les garde sur la même ligne. Le symbole ne prend pas de s au pluriel.'),
     'percent': (11, '256', 'Dans ces exemples, une espace insécable garde le nombre et le symbole % sur la même ligne.'),

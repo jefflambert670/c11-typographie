@@ -11,13 +11,13 @@ RULES = {
     'colon_print': (2, '234', 'Les consignes de ce travail demandent une fine, comme le tableau du Modulo. Dans le cours, une insécable de largeur normale est aussi acceptée si tu utilises la même partout dans le document.'),
     'symbol_fine': (3, '235', 'Pour ce document imprimé, mets la fine insécable demandée avant le symbole. Le nombre et le symbole doivent rester ensemble.'),
     'high_web': (4, '234', 'Sur le Web dans ce cours, colle ce signe au mot. Le tableau imprimé du Modulo utilise une fine insécable. Ne mets pas d’espace sécable avant le signe.'),
-    'high_print': (4, '234', 'Pour ce travail imprimé préparé dans InDesign, mets une fine insécable avant ce signe, comme dans le tableau du Modulo.'),
+    'high_print': (4, '234', 'Pour ce travail, applique la convention DIV pour l’imprimé. Mets une fine insécable avant ce signe.'),
     'decimal': (5, '234', 'La virgule qui sépare les décimales se colle aux chiffres avant et après elle.'),
     'apostrophe': (5, '234', 'L’apostrophe qui remplace des lettres, comme dans l’école, se colle aux caractères de chaque côté.'),
     'paren': (5, '234-235', 'Ne mets pas d’espace juste à l’intérieur des parenthèses. Si une virgule suit la parenthèse fermante, colle-la à cette parenthèse.'),
     'time': (5, '235', 'Dans une heure écrite au format numérique, colle le deux-points aux chiffres de chaque côté.'),
     'url': (5, '233 et 235', 'Une adresse Web ne contient pas d’espaces, même autour du deux-points ou des barres obliques.'),
-    'incise': (7, '218-219 et 234', 'Une incise est une information ajoutée au milieu d’une phrase. Dans le cours, mets une espace avant le tiret long qui la délimite. Le Modulo présente aussi d’autres usages du tiret.'),
+    'incise': (7, '218-219 et 234', 'Dans cette phrase, ajoute l’espace ordinaire qui manque avant le premier tiret. Le texte continue après l’incise, et les autres espaces sont déjà en place. Vérifie le contexte chaque fois que tu rencontres un tiret.'),
 }
 
 N = '\u00a0'

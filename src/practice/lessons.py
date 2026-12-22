@@ -21,17 +21,17 @@ LESSONS = {
  'advanced':[
  q('Sur l’affiche imprimée du festival, le symbole % se retrouve seul au début d’une ligne. Une espace sécable le sépare du nombre. Le devis demande un blanc étroit. Que fais-tu?', ['Remplacer l’espace sécable par une fine insécable','Forcer un retour avant le symbole'],0,'La fine garde le nombre et le symbole ensemble sans imposer un retour.'),
  q('Un cartel indique la largeur d’une sculpture, mais cm tombe seul à la ligne. Que fais-tu ?', ['Garder l’espace sécable','Mettre une espace insécable'],1,'Si la ligne est trop courte, la mesure entière passe à la suivante.'),
- q('Une affiche imprimée invite les passants à entrer : « Venez découvrir le marché de nuit! » Que mets-tu avant le point d’exclamation dans InDesign ?', ['Rien','Une fine insécable'],1,'En mise en page pour l’impression, utilise une fine insécable avant le point d’exclamation, le point d’interrogation et le point-virgule.'),
+ q('Une affiche imprimée invite les passants à entrer : « Venez découvrir le marché de nuit! » Que mets-tu avant le point d’exclamation dans InDesign ?', ['Rien','Une fine insécable'],1,'Pour les travaux imprimés du cours, la convention DIV demande une fine insécable avant le point d’exclamation, le point d’interrogation et le point-virgule.'),
  q('La dernière diapo demande « Qui souhaite prendre la parole? » Ton logiciel ne permet pas la fine. Que mets-tu avant le point d’interrogation ?', ['Rien','Une espace sécable'],0,'Colle le point d’interrogation au mot. Une espace sécable peut rejeter le signe à la ligne suivante.'),
  q('Sur la page d’un refuge, tu écris « La promenade est ouverte; la terrasse est fermée. » Que mets-tu avant le point-virgule ?', ['Une fine insécable','Rien'],1,'Dans ce cours, on colle le point-virgule au mot sur le Web.'),
  q('Dans un dépliant, certains deux-points sont précédés d’une fine insécable, d’autres d’une insécable de largeur normale. Que fais-tu ?', ['Je garde le mélange','J’uniformise avec l’une ou l’autre'],1,'Les deux espaces sont acceptées, mais garde la même devant les deux-points du document.')],
- 'proof_intro':'Tu relis le programme imprimé d’une exposition. Le devis demande un blanc fin avant le symbole %. Annote seulement les écarts visibles.',
+ 'proof_intro':'Tu relis le programme imprimé d’une exposition. Le devis suit la convention DIV pour l’imprimé. Il demande une fine insécable avant % et avant les signes ;, ? et !. Annote seulement les écarts visibles.',
  'proof':[
  row('Samedi, la galerieouvrira ses portes dès le début de l’après-midi.','space','galerie|ouvrira','Ajoute une espace sécable entre galerie et ouvrira.'),
  row('Une projection de 4m de large occupe le mur du fond.','nbsp','4|m','Ajoute une insécable entre 4 et m.'),
  row('Les abonnés profitent d’un rabais de 15% à la billetterie.','fine','15|%','Le devis demande une fine insécable avant %.'),
  row('Après la visite , une médiatrice répondra aux questions du public.','join','visite| ,','Retire l’espace avant la virgule avec le signe joindre.'),
- row('Tu veux entendre les histoires derrière les portraits?','fine','portraits|?','Pour l’impression, ajoute une fine insécable avant le point d’interrogation.'),
+ row('Tu veux entendre les histoires derrière les portraits?','fine','portraits|?','Le devis demande une fine insécable avant le point d’interrogation.'),
  row('Le projecteur de secours pèse 24 kg.',why='Le nombre et son unité sont sur la même ligne et le blanc paraît normal. Sur papier, rien ne justifie une annotation.')],
  'detail':{
   'regle-1':['« La bibliothèquerouvre bientôt » devient « La bibliothèque rouvre bientôt ». Une espace déjà correcte ne reçoit aucun signe.'],
@@ -82,7 +82,7 @@ LESSONS = {
   ['Dossier 12500',1,'Le numéro désigne un dossier; on ne groupe pas ses chiffres.'],
   ['En 2026',2,'On écrit les quatre chiffres de l’année ensemble.']]),
  'advanced':[
- q('Deux ateliers tirent entre six et douze affiches. Quelle forme facilite la comparaison ?', ['de six à 12 affiches','de 6 à 12 affiches'],1,'Ici, tu compares deux quantités : l’une est plus petite que dix et l’autre plus grande. Utilise les chiffres pour les deux.'),
+ q('Deux ateliers tirent entre six et douze affiches. Quelle forme facilite la comparaison ?', ['de six à 12 affiches','de 6 à 12 affiches'],1,'Les chiffres facilitent la comparaison. Tu peux aussi écrire les deux nombres en lettres, comme dans « de six à douze affiches ».'),
  q('La fiche indique une rotation et une température. Quelle ligne est juste ?', ['Tourner de 90°. Conserver à 20 °C.','Tourner de 90 °. Conserver à 20°C.'],0,'Le degré d’angle se colle au nombre. On sépare °C du nombre par une insécable.'),
  q('Quel passage respecte les dates et les titres ?', ['Le 1ᵉʳ juin, le roman paraît.','Le 1 juin, le roman paraît.'],0,'Pour le premier jour, écris 1ᵉʳ, avec les lettres surélevées. Pour les autres jours, écris le nombre seul.')],
  'proof_intro':'Le devis d’impression demande une fine insécable avant les symboles % et $.',
