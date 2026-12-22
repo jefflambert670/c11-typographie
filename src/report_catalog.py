@@ -59,7 +59,19 @@ EQUIVALENT_QUESTION_REVISIONS = {
     ('espacements', 'proof-5', '79527c8e766d'): 'e4c025ef4d21',
     ('nombres', 'rp-advanced-1', 'd8eb3fddc508'): '5be73dc116e2',
     ('italiques', 'series-3-1', 'a6474ba3b2a0'): '2b19b7e919f1',
+    ('italiques', 'series-3-3', '9dd465af1292'): '2fa30e80cacb',
+    ('italiques', 'series-4-8', 'dbb3c3171ab6'): 'f0b8cedf352a',
+    ('italiques', 'series-4-10', 'f41c4d7a5f15'): 'f93b70b19e7d',
+    ('capitales', 'rp-advanced-2', '3e54cb8937db'): '5274fed484da',
+    ('adressage', 'rp-base-2', '0c1420f17bbf'): '1b582b3bcdac',
+    ('correction-epreuves', 'course-spaces-1', '8fbc1892854a'): '7dfb0a0bf894',
+    ('correction-epreuves', 'course-format-4', '61eede5d5eec'): '70471c547aad',
+    ('correction-epreuves', 'course-format-5', '7562db35b32d'): 'b818ae73eed6',
 }
+
+def question_revision(slug, id, definition):
+    current = revision(definition)
+    return EQUIVALENT_QUESTION_REVISIONS.get((slug, id, current), current)
 
 def js_array(source,name):
     raw=re.search(r'const '+name+r'\s*=\s*(\[.*?\n\]);',source,re.S)[1]
@@ -89,9 +101,7 @@ def section_catalog(slug):
     topics={'G':'Décisions en contexte','A':'Associations et ordre','EP':'Signes dans le texte et en marge'}
     questions={}
     def add(code,id,group,text,tags,definition):
-        question_revision = revision(definition)
-        published_revision = EQUIVALENT_QUESTION_REVISIONS.get((slug, id, question_revision), question_revision)
-        questions[code]={'id':id,'group':group,'repere':cue(text),'notions':list(dict.fromkeys(tags)), 'revision':published_revision}
+        questions[code]={'id':id,'group':group,'repere':cue(text),'notions':list(dict.fromkeys(tags)), 'revision':question_revision(slug,id,definition)}
     rules,series=SERIES_BY_SECTION[slug]
     for key,(number,_,why) in rules.items():
         tag='R'+str(number) if str(number).isdigit() else 'EP'

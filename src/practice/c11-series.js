@@ -76,6 +76,18 @@
     if(part.choice_labels?.[i])wrap.append(document.createTextNode(` (${part.choice_labels[i]})`));
     return wrap;
   }
+  function ruleReferences(row){
+    const refs=el("ul");
+    for(const part of row.parts.filter(p=>p.start!==0)){
+      const [number,page,why]=data.rules[part.rule],detail=el("li");
+      detail.append(form(part,part.start),document.createTextNode(" → "),form(part,0),document.createTextNode(" : "+why+" "));
+      const link=el("a",number==="report"?"Signes de report sur le site":`Règle ${number} du site`);
+      link.href=number==="report"?"#report":"#regle-"+number;
+      detail.append(el("span",page?`Modulo, p. ${page} · `:"Convention DIV · "),link);
+      refs.append(detail);
+    }
+    return refs;
+  }
   const norm=s=>s.normalize("NFC").replace(/'/g,"’");
   function units(mark,text){
     const style=mark.kind==="ital"||mark.kind==="roman";
@@ -362,7 +374,21 @@
       if(record?.result && !record.dirty){
         item.dataset.result=record.result;assessment.hidden=false;
         assessment.textContent=record.result==='pending'?'À essayer':record.result==='correct'?'Réponse juste':'À revoir';
-        if(record.feedback){feedback.replaceChildren(...record.feedback.map(text=>el("p",text)));feedback.hidden=false;}
+        if(record.feedback){
+          const cached=record.feedback;
+          const current=cached.includes(model.fixed)&&row.parts.filter(p=>p.start!==0)
+            .every(p=>cached.some(text=>text.includes(data.rules[p.rule][2])));
+          if(current||cached[0]==="Un indice"){
+            feedback.replaceChildren(...cached.map(text=>el("p",text)));
+          }else{
+            const solution=el("p",undefined,"cs-preserve");
+            show(solution,model.fixed,model.fixedStyles);
+            feedback.replaceChildren(el("strong","Corrigé mis à jour."),solution);
+            const refs=ruleReferences(row);
+            if(refs.children.length)feedback.append(refs);
+          }
+          feedback.hidden=false;
+        }
       }
       function candidates(){
         if(mode==="delete"||mode==="replace_char")return individual;
@@ -516,15 +542,7 @@
           }
           feedback.append(solutionSigns);
         }
-        const refs=el("ul");
-        for(const part of rows[n].parts.filter(p=>p.start!==0)){
-          const [number,page,why]=data.rules[part.rule],detail=el("li");
-          detail.append(form(part,part.start),document.createTextNode(" → "),form(part,0),document.createTextNode(" : "+why+" "));
-          const link=el("a",number==="report"?"Signes de report sur le site":`Règle ${number} du site`);
-          link.href=number==="report"?"#report":"#regle-"+number;
-          detail.append(el("span",page?`Modulo, p. ${page} · `:"Convention DIV · "),link);
-          refs.append(detail);
-        }
+        const refs=ruleReferences(rows[n]);
         if(refs.children.length)feedback.append(refs);
         if(!ok&&!model.marks.length)feedback.append(el("p","La phrase de départ était déjà juste."));
         feedback.hidden=false;

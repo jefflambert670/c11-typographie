@@ -52,6 +52,7 @@ def render_series(slug):
     if slug not in SERIES_BY_SECTION:
         return '', '', ''
     rules, rows = SERIES_BY_SECTION[slug]
+    script_version = 18 if slug in {'adressage', 'capitales', 'italiques'} else 17
     series_link = '<a href="#series">Séries de 10 phrases</a>'
     rows = [[title,[{**row, 'parts':[{**part,'actions':actions(part,slug)}
                                      for part in row['parts']]} for row in items]] for title,items in rows]
@@ -74,7 +75,7 @@ def render_series(slug):
 <p><a href="../correction-epreuves/">Revoir les signes de correction DIV</a></p>
 <p class="cs-status" role="status" tabindex="-1"></p><div class="cs-host"></div>
 <noscript>Active JavaScript pour faire les séries.</noscript></section>
-<script type="application/json" id="series-data">{series_data}</script>{shared}<script defer src="../assets/c11-series.js?v=17"></script>'''
+<script type="application/json" id="series-data">{series_data}</script>{shared}<script defer src="../assets/c11-series.js?v={script_version}"></script>'''
     return series_link, series, f'<link rel="stylesheet" href="../assets/c11-series.css?v=15">' + ('<link rel="stylesheet" href="../assets/c11-hidden.css?v=3">' if slug == "espacements" else "")
 
 

@@ -19,7 +19,7 @@ def make_content(a, letter_sign, delete_sign):
             label=f'{left}{gap}{right} '+('Le signe joindre entoure l’espace à supprimer. Le même signe est dans la marge.' if stage==2 else '')
         else:
             left=left or 'Le';right=right or 'chat dort.';symbol=symbol or 'hash'
-            gap=({'fine':'\u2009','nbsp':'\u00a0'}.get(symbol,' ')) if stage==3 else ''
+            gap=({'fine':'\u202f','nbsp':'\u00a0'}.get(symbol,' ')) if stage==3 else ''
             text=left+f'<span class="study-gap">{gap}{insert if stage in (1,2) else ""}</span>'+right
             margin=INSERT_SIGN+a[symbol] if stage==2 else ''
             label=f'{left}{gap}{right} '+('Le signe d’insertion se trouve entre les deux parties. La marge précise '+{'fine':'une espace fine, par un carré avec un X.','nbsp':'une espace insécable, par un carré avec un dièse.','hash':'une espace sécable, par un dièse.'}[symbol] if stage==2 else '')
@@ -29,9 +29,9 @@ def make_content(a, letter_sign, delete_sign):
         return f'<img class="source-label" src="{a["labels"][kind]}" alt="" aria-hidden="true">'
 
     def format_scene(kind,word=None,stage=2,prefix=None,suffix=None):
-        defaults={'caps':('paris','Nous visiterons '),'italic':('Roméo et Juliette','La troupe répète la pièce '),'bold':('important','C’est '),'lower':('Chat','Le mot '),'roman':('Titre','Le mot ')}
+        defaults={'caps':('paris','Nous visiterons '),'italic':('Roméo et Juliette','La troupe répète la pièce '),'bold':('important','C’est '),'lower':('Chat','Le '),'roman':('clair','Le message est ')}
         word=word or defaults[kind][0];prefix=defaults[kind][1] if prefix is None else prefix
-        suffix=(' en juin.' if kind=='caps' else '.') if suffix is None else suffix
+        suffix={'caps':' en juin.','lower':' dort.'}.get(kind,'.') if suffix is None else suffix
         content=word
         if kind=='roman' and stage!=3: content=f'<em>{word}</em>'
         if stage==3:
@@ -48,15 +48,15 @@ def make_content(a, letter_sign, delete_sign):
             else: content+=a[kind]
         text=prefix+f'<span class="study-styled-word {"study-result" if stage==3 else ""}">{content}</span>'+suffix
         action={'caps':'capitales','italic':'italique','bold':'gras','lower':'bas-de-casse, ou minuscules','roman':'romain, en caractères droits'}[kind]
-        readable=word[0].upper()+word[1:] if kind=='caps' and stage==3 else word
+        readable={'caps':word[0].upper()+word[1:],'lower':word.lower()}.get(kind,word) if stage==3 else word
         return scene(text,label(kind) if stage==2 else '',f'{prefix}{readable}{suffix} '+('Mise en '+action+' demandée dans la marge.' if stage==2 else ''),'Texte corrigé' if stage==3 else 'Épreuve annotée' if stage==2 else 'Texte à modifier')
 
     def small_card(title,text,visual,result):
         return f'<article class="study-card"><h3>{title}</h3><p>{text}</p>{visual}<p class="study-card-result">Résultat : {result}</p></article>'
 
-    spaces_cards='<div class="study-cards">'+small_card('Espace fine','Le carré avec un X indique une espace plus étroite.',space_scene(left='Deux',right='mots',symbol='fine'),'Deux\u2009mots')+small_card('Espace insécable','Le carré avec un dièse indique une espace qui garde les deux éléments sur la même ligne.',space_scene(left='10',right='kg',symbol='nbsp'),'10\u00a0kg')+'</div>'
+    spaces_cards='<div class="study-cards">'+small_card('Espace fine','Le carré avec un X indique une espace fine insécable. Le blanc est étroit et les deux mots restent sur la même ligne.',space_scene(left='Deux',right='mots',symbol='fine'),'Deux\u202fmots')+small_card('Espace insécable','Le carré avec un dièse indique une espace qui garde les deux éléments sur la même ligne.',space_scene(left='10',right='kg',symbol='nbsp'),'10\u00a0kg')+'</div>'
     spaces_questions=[
-        dict(q='Que signifie ce carré avec un X?',visual=scene(a['fine'],'','Carré contenant un X, extrait du PDF.'),a=['Une espace insécable','Une espace fine','Un mot à enlever'],ok=1,why='Le carré avec un X indique une espace fine, plus étroite que l’espace courante.',hints=['L’espace insécable est représentée ici par un carré avec un dièse.','','Ce signe désigne une espace, pas un enlèvement de mot.']),
+        dict(q='Que signifie ce carré avec un X?',visual=scene(a['fine'],'','Carré contenant un X, extrait du PDF.'),a=['Une espace insécable','Une espace fine','Un mot à enlever'],ok=1,why='Le carré avec un X indique une espace fine insécable. Elle est étroite et garde les deux éléments sur la même ligne.',hints=['L’espace insécable est représentée ici par un carré avec un dièse.','','Ce signe désigne une espace, pas un enlèvement de mot.']),
         dict(q='Que demande ce carré avec un dièse?',visual=scene(a['nbsp'],'','Carré contenant un dièse, extrait du PDF.'),a=['Une espace insécable','Une espace fine','Une mise en gras'],ok=0,why='Le carré avec un dièse indique une espace insécable. Les éléments qu’elle sépare restent sur la même ligne.',hints=['','L’espace fine utilise le carré avec un X.','Le signe du gras est un soulignement ondulé accompagné de « gr. » dans la marge.']),
         dict(q='Quelle correction demande cette annotation?',visual=space_scene(),a=['Remplacer le c de « chat »','Ajouter une espace après « dort »','Ajouter une espace entre « Le » et « chat »'],ok=2,why='Le signe d’insertion indique l’endroit de l’ajout. Le dièse dans la marge désigne l’espace à insérer.',hints=['Aucune lettre n’est barrée. Le signe se place entre les deux parties.','Observe l’endroit marqué, avant « chat ».','']),
         dict(q='Quel texte obtient-on en appliquant le signe joindre?',visual=space_scene('join'),a=['Je dis bonjour.','Je dis bon jour.','Je dis bondjour.'],ok=0,why='Le signe joindre demande de supprimer l’espace entre « bon » et « jour ».',hints=['','L’espace est encore présente dans cette proposition.','La correction ne demande pas d’ajouter de lettre.']),
@@ -68,13 +68,13 @@ def make_content(a, letter_sign, delete_sign):
         dict(id='join',name='Joindre',scenes=[space_scene('join',stage=i) for i in range(4)],steps=[['Repérer l’espace à enlever','On veut réunir « bon » et « jour » pour écrire « bonjour ».'],['Marquer le rapprochement','On place le signe joindre autour de l’espace à supprimer.'],['Reprendre le signe dans la marge','Le même signe dans la marge demande de joindre les deux parties.'],['Lire le résultat','L’espace a été enlevée : « Je dis bonjour. ».']])
     ],'cardsTitle':'Deux autres espaces à reconnaître','cards':spaces_cards,'questions':spaces_questions,'quizIntro':'Six questions sur les espaces courantes, fines et insécables, puis sur le signe joindre.','previous':'words','next':'format','source':'Page 1 : espace sécable, espace fine, espace insécable et joindre. Les deux symboles retenus sont le carré avec un X et le carré avec un dièse.'}
 
-    forms_cards='<div class="study-cards">'+small_card('Bas-de-casse : bdc','Bas-de-casse signifie minuscules. Ici, il faut changer seulement le C en c.',format_scene('lower'),'Le mot chat.')+small_card('Romain : rom.','Cette mention demande des caractères droits. Ici, le mot est d’abord en italique.',format_scene('roman'),'Le mot Titre.')+'</div>'
+    forms_cards='<div class="study-cards">'+small_card('Bas-de-casse : bdc','Bas-de-casse signifie minuscules. Ici, il faut changer seulement le C en c.',format_scene('lower'),'Le chat dort.')+small_card('Romain : rom.','Cette mention demande des caractères droits. Ici, le mot est d’abord en italique.',format_scene('roman'),'Le message est clair.')+'</div>'
     forms_questions=[
         dict(q='Quelle forme du nom demande cette annotation?',visual=format_scene('caps'),a=['PARIS','Paris','paris'],ok=1,why='Les trois traits visent seulement le p. Le nom Paris prend une capitale initiale.',hints=['Les autres lettres ne sont pas soulignées.','','Le p doit passer en capitale.']),
         dict(q='Quelle mise en forme est demandée pour le titre du roman?',visual=format_scene('italic',word='Le Petit Prince',prefix='Le club de lecture a choisi le roman '),a=['Le gras','L’italique','Les capitales'],ok=1,why='Le soulignement simple et la mention « ital. » dans la marge demandent l’italique.',hints=['Le gras utilise le soulignement ondulé et la mention « gr. ».','','Les capitales utilisent trois traits et « cap. ».']),
         dict(q='Choisis le résultat qui correspond à la marge.',visual=format_scene('bold'),a=['En italique','En romain maigre','En gras'],examples=['<em>important</em>','important','<strong>important</strong>'],ok=2,why='Le soulignement ondulé et « gr. » demandent le gras.',hints=['La marge indique « gr. », et non « ital. ».','La correction demande un mot en gras.','']),
         dict(q='Que devient ce mot après la consigne bdc?',visual=format_scene('lower'),a=['CHAT','Chat','chat'],ok=2,why='« bdc » signifie bas-de-casse, c’est-à-dire minuscules. Le C devient c.',hints=['Cette proposition met le mot en capitales.','Le C est encore une capitale.','']),
-        dict(q='Quel résultat correspond à la consigne rom.?',visual=format_scene('roman'),a=['Garder le mot en italique','Mettre le mot en caractères droits','Mettre le mot en capitales'],examples=['<em>Titre</em>','Titre','TITRE'],ok=1,why='« rom. » demande une mise en romain, avec des caractères droits.',hints=['La correction demande de quitter l’italique.','','rom. demande des caractères droits. Il ne demande pas de changer les majuscules ou les minuscules.']),
+        dict(q='Quel résultat correspond à la consigne rom.?',visual=format_scene('roman'),a=['Garder le mot en italique','Mettre le mot en caractères droits','Mettre le mot en capitales'],examples=['<em>clair</em>','clair','CLAIR'],ok=1,why='« rom. » demande une mise en romain, avec des caractères droits.',hints=['La correction demande de quitter l’italique.','','rom. demande des caractères droits. Il ne demande pas de changer les majuscules ou les minuscules.']),
         dict(q='Applique la consigne à ce nom de ville.',visual=format_scene('caps',word='montréal',prefix='Le train pour ',suffix=' part à midi.'),a=['MONTRÉAL','montréal','Montréal'],ok=2,why='Seul le m est souligné. On écrit Montréal.',hints=['Les autres lettres restent en minuscules.','Le m doit passer en capitale.','']),
     ]
     forms={'id':'format','number':5,'title':'Mise en forme','intro':'Observe cinq façons de présenter les lettres : capitales, minuscules, italique, romain et gras. Une capitale est une lettre comme A; une minuscule, comme a. L’italique est incliné, le romain est droit et le gras est plus épais. Apprends d’abord à lire les signes qui demandent ces changements.','cases':[

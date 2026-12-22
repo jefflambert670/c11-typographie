@@ -62,7 +62,7 @@ SERIES = [
     ('Distinguer deux rôles dans la même phrase', [
         row('La fiche oppose le mot {0}, où se placent deux accents, à l’{1} sur laquelle on pose les livres.', s('étagère', 'word'), s('étagère', 'ordinary', False)),
         row('La revue {0} publie l’article {1} dans son numéro de septembre.', s('Les Débrouillards', 'title'), s('« Un jardin sur le toit »', 'part', False)),
-        row('Dans le conducteur, {0} indique le geste, tandis que {1} est la réplique.', s('(Il baisse la voix.)', 'stage'), s('Je reviens ce soir.', 'reply', False)),
+        row('Dans le conducteur, {0} indique le geste. On lit : « {1} »', s('(Il baisse la voix.)', 'stage'), s('Je reviens ce soir.', 'reply', False)),
         row('Pour le concert, le cor doit jouer en {0} {1}, puis attendre le signal.', s('si', 'note'), s('bémol', 'alteration', False)),
         row('Sur le plan, la variable {0} désigne une distance exprimée en {1}.', s('d', 'variable'), s('m', 'symbol', False)),
         row('Le guide montre où le navire baptisé {0} a accosté après la tempête.', s('L’Aurore', 'vehicle')),
@@ -79,9 +79,9 @@ SERIES = [
         row('Le chapitre {0} est extrait du roman fictif {1}. La fiche reprend aussi cette phrase de la libraire : « {2} »', s('« Le quai désert »', 'part', False), s('Les lumières du port', 'title'), s('Je le conseille aux lecteurs curieux.', 'quote', False)),
         row('Dans la chronique de cinéma, Ariane conserve le terme anglais {0} pour parler d’une scène qui précède le générique. Dans la scène, les personnages mangent une {1}.', s('cold open', 'foreign'), s('pizza', 'loan', False)),
         row('As-tu vu le film {0}?', s('Les Choristes', 'punct')),
-        row('Dans le lexique, {0} désigne la surface sur laquelle on marche; dans le compte rendu du concert, {1} est le nom de la note jouée par la violoniste.', s('sol', 'word'), s('sol', 'note')),
+        row('Dans le lexique, {0} désigne la surface sur laquelle on marche. Ce samedi, la violoniste joue un {1}.', s('sol', 'word'), s('sol', 'note')),
         row('Le conservateur écrit : « {0} » Le vernissage est annoncé dans le quotidien {1}.', s('L’entrée est gratuite samedi.', 'quote', False, True), s('Le Devoir', 'title', True, True)),
-        row('Le texte de la pièce contient la consigne {0} avant la réplique {1}', s('(Il consulte le plan.)', 'stage', True, True), s('On peut commencer.', 'reply', False, True)),
+        row('Le texte de la pièce contient la consigne {0} avant la phrase « {1} »', s('(Il consulte le plan.)', 'stage', True, True), s('On peut commencer.', 'reply', False, True)),
     ]),
 ]
 

@@ -1,7 +1,7 @@
 """Add reporting to the finished course without replacing its teaching engines."""
 import json
 import re
-from report_catalog import TITLES, cue, revision
+from report_catalog import TITLES, question_revision, revision
 
 def attach_course(html):
     questions={};quizzes=[]
@@ -14,7 +14,7 @@ def attach_course(html):
         ids=[]
         for n,q in enumerate(rows,1):
             code=f'{tag}{n}';id=f'course-{name}-{n}';ids.append(id)
-            questions[code]={'id':id,'group':label,'repere':f'Question {n}', 'notions':[tag], 'revision':revision(q)}
+            questions[code]={'id':id,'group':label,'repere':f'Question {n}', 'notions':[tag], 'revision':question_revision('correction-epreuves',id,q)}
         quizzes.append({'name':name,'prefix':prefix,'ids':ids})
     add_quiz('method','',value(scripts[0],'items'),'ME','Méthode')
     add_quiz('letters','l2-',value(scripts[2],'data')['questions'],'LE','Lettres, remplacer ou enlever')

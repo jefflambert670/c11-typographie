@@ -3,7 +3,7 @@ from .number_series import row
 
 RULES = {
     'ministry': (1, '160-161', 'Dans le nom complet d’un ministère canadien, le mot ministère commence par une minuscule. Garde les majuscules prévues dans le reste du nom officiel.'),
-    'short': (1, '160-161', 'Tu peux écrire le Ministère pour reprendre le nom d’un ministère déjà donné, si le lecteur sait lequel. Après notre ou votre, garde la minuscule.'),
+    'short': (1, '160-161', 'Quand le contexte identifie le ministère, le ministère et le Ministère sont admis. Après notre ou votre, garde la minuscule.'),
     'org': (1, '154-155', 'Dans le nom officiel de cet organisme, le premier mot prend une majuscule. Si tu ne donnes pas son nom, garde la minuscule.'),
     'title': (2, '172-173', 'Dans ces titres, mets une majuscule au premier mot et aux noms propres. Les autres noms communs gardent leur minuscule.'),
     'day': (3, '250-251', 'Au milieu d’une phrase ou dans une date, le jour et le mois commencent par une minuscule. Au début d’une phrase, le premier mot prend une majuscule.'),

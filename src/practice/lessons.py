@@ -157,7 +157,7 @@ LESSONS = {
  ['rue des Érables',2,'Le type de voie reste en minuscule; Érables est le nom distinctif.']]),
  'advanced':[
  q('Tu nommes le ministère dans un texte. Quelle forme choisis-tu ?', ['le Ministère de la Culture et des Communications','le ministère de la Culture et des Communications'],1,'Ministère reste générique; les éléments distinctifs prennent la capitale.'),
- q('Le ministère de la Justice a déjà été nommé. Quelle phrase peut désigner ce ministère précis sans répéter le nom au complet ?', ['Le Ministère publiera la décision lundi.','Notre Ministère publiera la décision lundi.'],0,'Le Ministère peut reprendre le nom officiel si le contexte est clair. Avec notre, écris notre ministère.'),
+ q('Le ministère de la Justice a déjà été nommé. Quelle phrase peut désigner ce ministère précis sans répéter le nom au complet ?', ['Le Ministère publiera la décision lundi.','Notre Ministère publiera la décision lundi.'],0,'Après le nom complet, tu peux écrire le ministère ou le Ministère si le contexte est clair. Avec notre, garde la minuscule : notre ministère.'),
  q('Tu écris directement à la directrice. Quelle formule choisis-tu ?', ['Madame la Directrice,','Madame la directrice,'],0,'Dans la formule d’appel, le titre de fonction prend la capitale.'),
  q('Dans un rapport, tu nommes un organisme. Quelle forme convient ?', ['Bibliothèque et Archives Nationales du Québec','Bibliothèque et Archives nationales du Québec'],1,'Dans ce nom officiel, Bibliothèque, Archives et Québec prennent la capitale; nationales reste en minuscule.'),
  q('Le récit inventé commence par le mot Les. Quelle est la bonne casse du titre ?', ['Les nuits de Québec','Les Nuits de Québec'],0,'Selon la règle générale du cours, on met la capitale au premier mot du titre et au nom propre Québec, pas à nuits.'),
@@ -202,7 +202,7 @@ LESSONS = {
 'adressage':{
  'base':[
  q('Dans un texte courant, que mets-tu après le numéro ?', ['25, rue des Érables','25 rue des Érables'],0,'Une virgule sépare le numéro d’immeuble de la voie.'),
- q('Quelle forme de province garde-t-on dans le cours ?', ['Laval Québec','Laval (Québec)'],1,'Québec s’écrit au long, entre parenthèses.'),
+ q('Quelle forme de province garde-t-on dans le cours ?', ['Laval Québec','Laval (Québec)'],1,'Sur la papeterie du CFPV et dans les exercices du C11, écris (Québec) au long, entre parenthèses.'),
  q('Quel code postal est bien composé ?', ['H7N-1A1','H7N 1A1'],1,'Sépare les deux groupes par une espace insécable, pas un trait d’union.'),
  q('Quelle forme convient quand le nom de la voie commence par un ordinal ?', ['8ᵉ avenue','8ᵉ Avenue'],1,'Avenue prend la capitale et reste sur la même ligne que l’ordinal.')],
  'middle_title':'Remets le bloc d’adresse en ordre',
